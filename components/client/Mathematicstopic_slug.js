@@ -17,6 +17,7 @@ import "aos/dist/aos.css";
 import FormSection from "@/components/FormGeneral";
 import PageNotFound from "@/app/not-found";
 import DynamicFAQSection from "@/components/DynamicFAQSection";
+import SquareRootOf7Content from "@/components/client/SquareRootOf7Content";
 
 const MathHeading = ({ text, className = "mb-2 text-slate-800 text-[1.4em] font-semibold", defaultTag = "h2" }) => {
   if (!text) return null;
@@ -195,6 +196,14 @@ const DataTable = ({ params, initialData = [] }) => {
                 const isPrimeFactorization =
                   (slug && slug.toLowerCase().replace(/-+$/, "") === "prime-factorization") ||
                   (item?.slug && item.slug.toLowerCase().replace(/-+$/, "") === "prime-factorization");
+
+                const isSquareRootOf7 =
+                  (slug && slug.toLowerCase().replace(/-+$/, "") === "square-root-of-7") ||
+                  (item?.slug && item.slug.toLowerCase().replace(/-+$/, "") === "square-root-of-7");
+
+                if (isSquareRootOf7) {
+                  return <SquareRootOf7Content key={item.id} item={item} slug={slug} />;
+                }
 
                 if (isPrimeFactorization) {
                   return (
