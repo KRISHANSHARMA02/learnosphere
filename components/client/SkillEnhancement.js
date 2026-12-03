@@ -56,29 +56,29 @@ const SkillEnhancement = () => {
   const dropdownRef = useRef(null);
   const faqs = [
     {
-      question: "1. How does the Skill Enhancement program benefit teachers?",
+      question: "1. What is a skill enhancement program?",
       answer:
-        "The Skill Enhancement program by LearnOsphere is designed to help teachers improve their teaching techniques, classroom management skills, and subject expertise. It provides access to the latest educational strategies, innovative teaching tools, and interactive methodologies to create an engaging learning environment for students.",
+        "A skill enhancement program helps individuals improve their existing abilities and develop new skills through learning, practice and professional guidance.",
     },
     {
-      question: "2. Is the program available online or offline?",
+      question: "2. How does LearnOsphere support teacher skill development?",
       answer:
-        "LearnOsphere offers the program in both online and offline formats. Teachers can attend live virtual sessions, recorded webinars, and in-person workshops based on their convenience. The online modules are accessible anytime, allowing flexible learning at their own pace.",
+        "LearnOsphere supports teacher skill development through educational resources, modern teaching methodologies, practical learning activities and skill assessment.",
     },
     {
-      question: "3. What topics are covered in this program?",
+      question: "3. Why is skill development important for teachers?",
       answer:
-        "This program covers a wide range of topics, including classroom engagement strategies, modern teaching methodologies, technology integration in education, effective assessment techniques, and skill development workshops. It also focuses on helping teachers adapt to digital learning tools and student-centered approaches.",
+        "Skill development helps teachers improve communication, classroom management, subject knowledge and teaching techniques to create an effective learning environment.",
     },
     {
-      question: "4. Who can enroll in this program?",
+      question: "4. What skills can teachers improve through skill enhancement?",
       answer:
-        "Any educator, whether a new teacher or an experienced professional, can enroll in the LearnOsphere Skill Enhancement program. The program is suitable for teachers across different educational levels and subjects who wish to upgrade their teaching skills and stay updated with modern educational trends.",
+        "Teachers can improve teaching skills, communication, classroom management, digital literacy, lesson planning and student engagement techniques.",
     },
     {
-      question: "5. How can I register for the Skill Enhancement program?",
+      question: "5. What is a skill test for teachers?",
       answer:
-        "Registration is simple. Teachers can visit the LearnOsphere website, go to the Skill Enhancement section, and fill out the enrollment form. After registration, they will receive access to the program schedule and learning materials.",
+        "A skill test for teachers evaluates their subject knowledge, teaching methods and classroom management abilities while identifying areas for improvement.",
     },
   ];
   // When a country is selected
@@ -544,16 +544,14 @@ const SkillEnhancement = () => {
       <div className=" flex flex-col-reverse sm:flex-row gap-20 mt-20 bg-white rounded-2xl w-[98vw] m-auto p-8">
         <div className="p-1 lg:p-5 flex flex-col gap-4">
           <h1 className="font-bold text-[1.1em] lg:text-[1.5em] mt-2 lg:mt-4 ">
-            How To Upgrade Skill at Learn
+            Skill Enhancement Program: Develop Your Skills with Learn
             <span className=" text-orange-600">O</span>sphere
           </h1>
           <p className="font-semibold text-[.8em] lg:text-[1em] mt-1 lg:mt-2">
-            Upgrading your skills at LearnOsphere is simple. Explore courses and
-            apply your knowledge through projects
+            Skill development plays an important role in personal and professional growth. Whether you are a teacher looking to improve your teaching abilities or an educator interested in learning modern educational techniques, continuous learning helps you stay updated and confident. LearnOsphere provides opportunities for skill enhancement and professional development through expert guidance, practical learning and skill assessment.
           </p>
           <p className="font-semibold text-[.8em] lg:text-[1em] mt-1 lg:mt-2">
-            Grow with expert guidance and achieve success by earning
-            certifications.
+            Our Skill Enhancement program focuses on improving subject knowledge, teaching strategies, communication skills and classroom management. It encourages educators to explore innovative learning methods and apply new techniques to create a better learning experience.
           </p>
           <div className="flex gap-2 mt-8">
             <p className="text-[.7em] sm:text-[.9em] lg:text-[1.1em] flex gap-1 font-semibold items-center">
@@ -588,80 +586,113 @@ const SkillEnhancement = () => {
       </div>
       <div className="mt-8 flex flex-col w-[95vw] m-auto p-8 justify-center items-center">
         <h2 className="font-bold text-[1.2em] md:text-[1.5em] text-center ">
-          Master New Skills with Learn
+          Improve Your Professional Skills with Learn
           <span className=" text-orange-600">O</span>sphere
         </h2>
         <IoRemoveOutline size={50} className="mt-2" />
-        <p className="font-semibold text-center  text-[.9em] md:text-[1em] mt-4">
-          Unlock your potential by gaining in-demand skills through expert-led
-          courses and practical learning. Whether you're looking to improve
-          technical expertise, develop soft skills, or explore new career
-          opportunities, LearnOsphere provides the right platform. Engage with
-          hands-on projects, real-world case studies, and mentorship to stay
-          ahead in your field. Keep learning, keep growing, and take your skills
-          to the next level!
+        <p className="font-semibold text-center text-[.9em] md:text-[1em] mt-4 max-w-4xl">
+          Developing new skills helps educators adapt to changing educational requirements. LearnOsphere encourages continuous learning through practical activities, interactive sessions and modern educational resources.
         </p>
-        <div className="grid sm:grid-cols-2 grid-cols-1 lg:grid-cols-3 mt-8 gap-4 rounded-2xl   p-2 m-auto">
-          <div className="bg-white flex flex-col border border-gray-200  gap-3  p-4 rounded-xl">
-            <VscRemoteExplorer className=" text-purple-600 " size={30} />
-            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.3em]  font-semibold">
-              {" "}
+        <p className="font-semibold text-center text-[.9em] md:text-[1em] mt-2 max-w-4xl">
+          Whether you are starting your teaching journey or have years of experience, improving your professional skills can help you become a more effective educator.
+        </p>
+
+        <h2 className="font-bold text-[1.2em] md:text-[1.5em] text-center mt-10">
+          Key Areas of Skill Development
+        </h2>
+        <div className="grid sm:grid-cols-2 grid-cols-1 lg:grid-cols-3 mt-6 gap-4 rounded-2xl p-2 m-auto">
+          <div className="bg-white flex flex-col border border-gray-200 gap-3 p-4 rounded-xl">
+            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.2em] font-semibold">
+              1. Teaching Skills Development
+            </h3>
+            <p className="text-[.75em] md:text-[.85em] lg:text-[.9em] text-gray-600 mt-1">
+              Improve your teaching abilities by exploring effective teaching methodologies, lesson planning techniques and student-focused learning strategies. Develop better ways to explain concepts and make lessons more engaging.
+            </p>
+          </div>
+          <div className="bg-white flex flex-col border border-gray-200 gap-3 p-4 rounded-xl">
+            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.2em] font-semibold">
+              2. Communication Skills
+            </h3>
+            <p className="text-[.75em] md:text-[.85em] lg:text-[.9em] text-gray-600 mt-1">
+              Effective communication helps teachers explain ideas clearly and build positive relationships with students. Develop presentation, listening and interaction skills for a better learning environment.
+            </p>
+          </div>
+          <div className="bg-white flex flex-col border border-gray-200 gap-3 p-4 rounded-xl">
+            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.2em] font-semibold">
+              3. Classroom Management Skills
+            </h3>
+            <p className="text-[.75em] md:text-[.85em] lg:text-[.9em] text-gray-600 mt-1">
+              Learn how to organize classroom activities, maintain student participation and create a supportive learning environment. Strong classroom management helps make teaching and learning more effective.
+            </p>
+          </div>
+          <div className="bg-white flex flex-col border border-gray-200 gap-3 p-4 rounded-xl">
+            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.2em] font-semibold">
+              4. Digital Skills and Technology Integration
+            </h3>
+            <p className="text-[.75em] md:text-[.85em] lg:text-[.9em] text-gray-600 mt-1">
+              Explore modern educational tools and digital learning resources. Understand how technology can support interactive lessons, online teaching and better knowledge sharing.
+            </p>
+          </div>
+          <div className="bg-white flex flex-col border border-gray-200 gap-3 p-4 rounded-xl">
+            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.2em] font-semibold">
+              5. Practical Learning and Implementation
+            </h3>
+            <p className="text-[.75em] md:text-[.85em] lg:text-[.9em] text-gray-600 mt-1">
+              Apply your knowledge through practical activities, projects and real-world teaching examples. Practical implementation helps educators understand how new teaching strategies work in different learning situations.
+            </p>
+          </div>
+        </div>
+
+        <h2 className="font-bold text-[1.2em] md:text-[1.5em] text-center mt-10">
+          How to Upgrade Your Skills at LearnOsphere
+        </h2>
+        <p className="font-semibold text-center text-[.9em] md:text-[1em] mt-2">
+          LearnOsphere follows a simple learning approach that encourages continuous improvement and professional growth.
+        </p>
+        <div className="grid sm:grid-cols-2 grid-cols-1 lg:grid-cols-3 mt-6 gap-4 rounded-2xl p-2 m-auto">
+          <div className="bg-white flex flex-col border border-gray-200 gap-3 p-4 rounded-xl">
+            <VscRemoteExplorer className="text-purple-600" size={30} />
+            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.3em] font-semibold">
               Explore
             </h3>
-            <p className="text-[.7em] md:text-[.7em] lg:text-[.9em] text-gray-600  mt-1">
-              Discover innovative teaching methods, advanced digital tools, and
-              subject-specific resources to enhance your skills. Stay updated
-              with the latest educational trends and explore new ways to make
-              learning more engaging and effective for your students.
+            <p className="text-[.7em] md:text-[.7em] lg:text-[.9em] text-gray-600 mt-1">
+              Discover new educational resources, teaching methods and learning opportunities that match your professional interests.
             </p>
           </div>
-          <div className="bg-white flex flex-col border border-gray-200  gap-3  p-4 rounded-xl">
-            <ImBooks className=" text-red-600 " size={30} />
-            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.3em]  font-semibold">
+          <div className="bg-white flex flex-col border border-gray-200 gap-3 p-4 rounded-xl">
+            <ImBooks className="text-red-600" size={30} />
+            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.3em] font-semibold">
               Learn
             </h3>
-            <p className="text-[.7em] md:text-[.7em] lg:text-[.9em] text-gray-600  mt-1">
-              Upgrade your teaching skills with expert-led courses, interactive
-              lessons, and practical workshops. Gain in-depth knowledge of
-              modern educational techniques to create a more effective and
-              engaging learning environment.
+            <p className="text-[.7em] md:text-[.7em] lg:text-[.9em] text-gray-600 mt-1">
+              Improve your knowledge through expert guidance, interactive lessons and skill development activities.
             </p>
           </div>
-          <div className="bg-white flex flex-col border border-gray-200  gap-3  p-4 rounded-xl">
-            <FaChartSimple className=" text-blue-600 " size={30} />
-            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.3em]  font-semibold">
+          <div className="bg-white flex flex-col border border-gray-200 gap-3 p-4 rounded-xl">
+            <FaChartSimple className="text-blue-600" size={30} />
+            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.3em] font-semibold">
               Implement
             </h3>
-            <p className="text-[.7em] md:text-[.7em] lg:text-[.9em] text-gray-600  mt-1">
-              Apply modern teaching strategies in your classroom to enhance
-              student engagement and learning outcomes. Use interactive tools,
-              real-world examples, and innovative methods to make lessons more
-              effective and impactful.
+            <p className="text-[.7em] md:text-[.7em] lg:text-[.9em] text-gray-600 mt-1">
+              Apply your learning through practical exercises, teaching strategies and real-world examples.
             </p>
           </div>
-          <div className="bg-white flex flex-col border border-gray-200  gap-3  p-4 rounded-xl">
-            <FaUsers className=" text-orange-600 " size={30} />
-
-            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.3em]  font-semibold">
+          <div className="bg-white flex flex-col border border-gray-200 gap-3 p-4 rounded-xl">
+            <FaUsers className="text-orange-600" size={30} />
+            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.3em] font-semibold">
               Engage
             </h3>
-            <p className="text-[.7em] md:text-[.7em] lg:text-[.9em] text-gray-600  mt-1">
-              Connect with fellow educators, participate in discussions, and
-              share insights to enhance your teaching approach. Collaborate,
-              seek feedback, and stay inspired through a community of lifelong
-              learners.
+            <p className="text-[.7em] md:text-[.7em] lg:text-[.9em] text-gray-600 mt-1">
+              Connect with other educators, exchange ideas and learn from different teaching experiences.
             </p>
           </div>
-          <div className="bg-white flex flex-col border border-gray-200  gap-3  p-4 rounded-xl">
-            <GiAchievement className=" text-green-600 " size={30} />
-            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.3em]  font-semibold">
+          <div className="bg-white flex flex-col border border-gray-200 gap-3 p-4 rounded-xl">
+            <GiAchievement className="text-green-600" size={30} />
+            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.3em] font-semibold">
               Achieve
             </h3>
-            <p className="text-[.7em] md:text-[.7em] lg:text-[.9em] text-gray-600  mt-1">
-              Enhance your teaching expertise, earn certifications, and make a
-              lasting impact on your students. Grow professionally, gain
-              recognition, and take your career to new heights with continuous
-              learning and innovation.{" "}
+            <p className="text-[.7em] md:text-[.7em] lg:text-[.9em] text-gray-600 mt-1">
+              Evaluate your progress, identify improvement areas and continue developing your professional skills.
             </p>
           </div>
         </div>
@@ -671,13 +702,11 @@ const SkillEnhancement = () => {
           Skill Test for Teachers
         </h2>
         <IoRemoveOutline size={50} className="mt-2" />
-        <p className="font-semibold text-center  text-[.9em] md:text-[1em] mt-4">
-          The Skill Test for Teachers is designed to assess educators'
-          knowledge, teaching strategies, and classroom management skills. It
-          evaluates their ability to engage students, deliver effective lessons,
-          and adapt to diverse learning needs. This test ensures that teachers
-          meet the required standards for quality education and professional
-          growth
+        <p className="font-semibold text-center text-[.9em] md:text-[1em] mt-4 max-w-4xl">
+          A skill test helps teachers evaluate their subject knowledge, teaching abilities and understanding of classroom management. LearnOsphere&apos;s Skill Test for Teachers is designed to assess important teaching competencies and identify areas where educators can improve.
+        </p>
+        <p className="font-semibold text-center text-[.9em] md:text-[1em] mt-2 max-w-4xl">
+          Through skill assessment, teachers can better understand their strengths, improve their teaching approaches and work towards professional development.
         </p>
         {!showForm ? (
           <div className="flex flex-col-reverse sm:flex-row bg-gradient-to-r from-blue-300 to-purple-300 justify-between mt-5 items-center gap-6 w-full p-8 rounded-lg">
@@ -938,6 +967,36 @@ const SkillEnhancement = () => {
           </div>
         )}
       </div>
+      <div className="mt-8 w-[95vw] max-w-5xl mx-auto p-6 bg-white rounded-2xl border border-gray-200 space-y-6">
+        <div>
+          <h2 className="font-bold text-[1.1em] md:text-[1.4em] text-gray-900 mb-2">
+            Why Is Skill Enhancement Important for Teachers?
+          </h2>
+          <p className="text-gray-700 mb-2">
+            Skill enhancement helps educators remain updated with modern teaching practices and changing educational needs. It supports:
+          </p>
+          <ul className="list-disc pl-6 space-y-1 text-gray-700">
+            <li>Better teaching and communication abilities.</li>
+            <li>Improved classroom management.</li>
+            <li>Understanding of modern teaching methodologies.</li>
+            <li>Effective use of digital learning tools.</li>
+            <li>Continuous professional development.</li>
+            <li>Better student engagement and participation.</li>
+          </ul>
+        </div>
+        <div>
+          <h2 className="font-bold text-[1.1em] md:text-[1.4em] text-gray-900 mb-2">
+            Start Your Skill Development Journey with LearnOsphere
+          </h2>
+          <p className="text-gray-700 mb-2">
+            Learning should never stop. With LearnOsphere, educators can explore new teaching approaches, improve their professional abilities and work towards continuous growth. Take the opportunity to enhance your knowledge, assess your skills and develop more effective teaching practices.
+          </p>
+          <p className="text-gray-700">
+            Explore Skill Enhancement at LearnOsphere and take the next step towards professional learning and development.
+          </p>
+        </div>
+      </div>
+
       <div className="mt-6 flex flex-col justify-center items-center gap-4 p-4">
         <h2 className="font-bold text-[1em] md:text-[1.3em] lg:text-[1.5em] ">
           Frequently Asked Questions

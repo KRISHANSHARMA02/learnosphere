@@ -2,8 +2,8 @@ import { buildCanonicalUrl } from "@/src/utils/canonicalHelper";
 import ClientPage from '@/components/client/CBSE_Class-7';
 
 export const metadata = {
-  title: "Class 7 CBSE Guide | Chapters & Important Topics | Learnosphere",
-  description: "Find useful Class 7 CBSE learning guides, chapter information and important topics to support regular study, concept clarity and exam readiness.",
+  title: "CBSE Class 7 Syllabus: Subjects & Chapter List | Learnosphere",
+  description: "Explore the CBSE Class 7 syllabus and subject list with updated NCERT textbooks, chapter-wise details for English, Hindi, Maths, Science and Social Science.",
   alternates: {
     canonical: buildCanonicalUrl("CBSE/Class-7"),
   },

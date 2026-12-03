@@ -14,7 +14,10 @@ const cbseResourceCustomTitles = {
   "ncert-solutions-class-9-maths": "NCERT Solutions for Class 9 Maths – Chapter-Wise Exercise Solutions | Learnosphere",
   "cbse-class-10-maths-objective-questions": "CBSE Class 10 Maths Objective Questions & Practice | Learnosphere",
   "ncert-solutions-class-10-science": "NCERT Solutions Class 10 Science – Chapter Wise Answers | Learnosphere",
-  "ncert-solutions-class-10-maths": "NCERT Solutions for Class 10 Maths – Chapter-Wise Questions and Answers | Learnosphere"
+  "ncert-solutions-class-10-maths": "NCERT Solutions for Class 10 Maths – Chapter-Wise Questions and Answers | Learnosphere",
+  "economics-notes-class-10": "Class 10 Economics Notes – CBSE NCERT Chapter-Wise Notes",
+  "science-notes-class-4": "Science Notes for Class 4 | CBSE Science Study Material",
+  "cbse-class-7-science-notes": "CBSE Class 7 Science Notes | Chapter-Wise Study Material"
 };
 
 const cbseResourceCustomDescriptions = {
@@ -27,7 +30,10 @@ const cbseResourceCustomDescriptions = {
   "ncert-solutions-class-10-science": "Explore NCERT Solutions Class 10 Science with chapter-wise answers, detailed explanations and study resources for CBSE board exam preparation.",
   "chemistry-notes-for-class-12": "Explore Class 12 Chemistry Notes with important formulas, reactions, chapter-wise explanations and study material for CBSE students.",
   "cbse-class-7-maths": "Explore CBSE Class 7 Maths study material, NCERT solutions, chapter-wise notes, formulas and practice questions on Learnosphere.",
-  "ncert-solutions-class-10-maths": "NCERT Solutions for Class 10 Maths provide step-by-step answers to textbook questions, helping students understand concepts and prepare for CBSE board exams."
+  "ncert-solutions-class-10-maths": "NCERT Solutions for Class 10 Maths provide step-by-step answers to textbook questions, helping students understand concepts and prepare for CBSE board exams.",
+  "economics-notes-class-10": "Explore CBSE Class 10 Economics notes with chapter-wise explanations, important concepts, key terms and revision material for board exam preparation.",
+  "science-notes-class-4": "Explore Science Notes for Class 4 with easy explanations, important topics, practice questions and study material to improve your understanding of science.",
+  "cbse-class-7-science-notes": "Explore CBSE Class 7 Science Notes with easy explanations, important topics, chapter-wise study material and practice questions for better learning."
 };
 
 import { notFound } from "next/navigation";

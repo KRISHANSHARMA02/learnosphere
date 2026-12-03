@@ -1,5 +1,5 @@
 "use client";
-import { APP_BACKEND_URL } from "@/src/helper/appbackend_api";
+import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useState, useRef } from "react";
 import axios from "axios";
@@ -49,7 +49,7 @@ export default function SubjectPage() {
       // 🔹 Normalize "class-12" → "12"
       const normalizedClass = slug.replace("class-", "");
       axios
-        .get(`${APP_BACKEND_URL}/api/route/getSubjectByClass`, {
+        .get(`${WEB_BACKEND_URL}/api/route/getSubjectByClass`, {
           params: { className: normalizedClass, subject: subjectSlug },
         })
         .then((res) => setSubjectData(res.data))
@@ -80,15 +80,26 @@ export default function SubjectPage() {
         <FloatingMenu />
         <div className="w-full bg-white relative ">
           {/* Subject Heading */}
-          <motion.h1
-            className="text-3xl md:text-4xl font-bold text-center py-6 px-2 text-orange-900 "
-            initial={{ opacity: 0, y: -30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            {subjectData.title} – Class {slug.replace("class-", "")} CBSE
-            Syllabus 2025-26
-          </motion.h1>
+          {subjectData?.importance?.sections ? (
+            <motion.h1
+              className="text-2xl md:text-4xl font-bold text-center py-6 px-4 text-orange-900"
+              initial={{ opacity: 0, y: -30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              {subjectData.heading}
+            </motion.h1>
+          ) : (
+            <motion.h1
+              className="text-3xl md:text-4xl font-bold text-center py-6 px-2 text-orange-900 "
+              initial={{ opacity: 0, y: -30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              {subjectData.title} – Class {slug.replace("class-", "")} CBSE
+              Syllabus 2025-26
+            </motion.h1>
+          )}
         </div>
 
       <div className="flex flex-col lg:flex-row max-w-6xl  mx-auto py-4 mb-6 gap-4 p-2 md:p-4 ">
@@ -275,6 +286,59 @@ export default function SubjectPage() {
               <p className="mt-2 py-4 text-base md:text-lg">
                 {subjectData.description4}{" "}
               </p>
+
+              {Array.isArray(subjectData?.importance?.sections) && (
+                <div className="mt-6 space-y-6">
+                  {subjectData.importance.sections
+                    .filter((sec) => !/Chapters|Important Topics/i.test(sec.heading || ""))
+                    .map((sec, sIdx) => (
+                      <div key={sIdx} className="border-t border-gray-200 pt-5">
+                        {sec.heading && (
+                          <h2 className="text-2xl font-semibold text-orange-700 mb-3">
+                            {sec.heading}
+                          </h2>
+                        )}
+                        {sec.paragraphs?.map((p, pIdx) => (
+                          <p key={pIdx} className="text-gray-800 mb-2 leading-relaxed">
+                            {p}
+                          </p>
+                        ))}
+                        {sec.list?.length > 0 && (
+                          <ul className="list-disc pl-6 my-2 space-y-1 text-gray-800">
+                            {sec.list.map((li, lIdx) => (
+                              <li key={lIdx}>{li}</li>
+                            ))}
+                          </ul>
+                        )}
+                        {sec.orderedList?.length > 0 && (
+                          <ol className="list-decimal pl-6 my-2 space-y-1 text-gray-800">
+                            {sec.orderedList.map((li, oIdx) => (
+                              <li key={oIdx}>{li}</li>
+                            ))}
+                          </ol>
+                        )}
+                      </div>
+                    ))}
+                </div>
+              )}
+
+              {Array.isArray(subjectData?.importance?.faqs) && subjectData.importance.faqs.length > 0 && (
+                <div className="mt-8 border-t border-gray-200 pt-6">
+                  <h2 className="text-2xl font-semibold text-orange-700 mb-4">
+                    Frequently Asked Questions
+                  </h2>
+                  <div className="space-y-4">
+                    {subjectData.importance.faqs.map((faq, fIdx) => (
+                      <div key={fIdx} className="bg-orange-50/50 p-4 rounded-lg border border-orange-100">
+                        <h3 className="font-semibold text-gray-900 mb-1">
+                          {faq.question}
+                        </h3>
+                        <p className="text-gray-700">{faq.answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </motion.div>
           </div>
           <div className="mt-4 md:mt-0  lg:mx-auto rounded-lg shadow-lg  h-fit  ">

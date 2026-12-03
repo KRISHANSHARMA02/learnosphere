@@ -2,8 +2,8 @@ import { buildCanonicalUrl } from "@/src/utils/canonicalHelper";
 import ClientPage from '@/components/client/CBSE-10thsyllabus';
 
 export const metadata = {
-  title: "Best 10th CBSE Tuition Classes in Jaipur | Learnosphere",
-  description: "Join 10th CBSE tuition classes in Jaipur at Learnosphere for expert guidance and personalized coaching to excel in your exams. Enroll today and boost your results!",
+  title: "CBSE Class 10 Syllabus: Subjects & Study Guide | Learnosphere",
+  description: "Explore the CBSE Class 10 syllabus, including core subjects, languages, Mathematics Basic and Standard, optional subjects and study resources.",
   alternates: {
     canonical: buildCanonicalUrl("CBSE-10thsyllabus"),
   },
