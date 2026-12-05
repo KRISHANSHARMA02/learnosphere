@@ -6,12 +6,19 @@ import { buildCanonicalUrl } from "@/src/utils/canonicalHelper";
 const EXCLUDED_CITIES = new Set(["janjgir - champa", "canning - ii"]);
 
 export default async function Page() {
-  const res = await fetch(
-    `${WEB_BACKEND_URL}/api/route/getLocationsFromStateCity`,
-    { next: { revalidate: 3600 } },
-  );
-  const json = await res.json();
-  const rawLocations = json.data || [];
+  let rawLocations = [];
+  try {
+    const res = await fetch(
+      `${WEB_BACKEND_URL}/api/route/getLocationsFromStateCity`,
+      { next: { revalidate: 3600 } },
+    );
+    if (res.ok) {
+      const json = await res.json();
+      rawLocations = json?.data || [];
+    }
+  } catch (err) {
+    console.error("Error fetching home tuition locations:", err);
+  }
   const locations = rawLocations.filter(
     (item) => item && item.city && !EXCLUDED_CITIES.has(item.city.toLowerCase().trim()),
   );
