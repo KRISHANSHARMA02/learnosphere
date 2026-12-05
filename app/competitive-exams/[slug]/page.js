@@ -1,4 +1,5 @@
-import ClientPage from '@/components/client/competitive-exams_slug';
+import { buildCanonicalUrl } from '@/src/utils/canonicalHelper';
+import CompetitiveExamClientWrapper from '@/components/client/competitive-exams_slug_wrapper';
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -14,9 +15,15 @@ export async function generateMetadata({ params }) {
   const title = titleMap[slug] || "Learnosphere";
   const description = descriptionMap[slug] || "Preparation guide and study resources for competitive exams.";
   
-  return { title, description };
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: buildCanonicalUrl(["competitive-exams", slug]),
+    },
+  };
 }
 
 export default function Page(props) {
-  return <ClientPage {...props} />;
+  return <CompetitiveExamClientWrapper {...props} />;
 }

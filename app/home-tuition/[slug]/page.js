@@ -1,4 +1,15 @@
+import { buildCanonicalUrl } from "@/src/utils/canonicalHelper";
+
 const homeTuitionTitles = {
+  "home-tuition-in-Ajmer": "Home Tuition in Ajmer | Expert Home Tutors – Learnosphere",
+  "home-tuition-in-ajmer": "Home Tuition in Ajmer | Expert Home Tutors – Learnosphere",
+  "ajmer": "Home Tuition in Ajmer | Expert Home Tutors – Learnosphere",
+  "home-tuition-in-udaipur": "Home Tuition in Udaipur | Find Expert Home Tutors – Learnosphere",
+  "home-tuition-in-Udaipur": "Home Tuition in Udaipur | Find Expert Home Tutors – Learnosphere",
+  "udaipur": "Home Tuition in Udaipur | Find Expert Home Tutors – Learnosphere",
+  "home-tuition-in-Patna": "Home Tuition in Patna | Best Home Tutors for Classes 1–12",
+  "home-tuition-in-patna": "Home Tuition in Patna | Best Home Tutors for Classes 1–12",
+  "patna": "Home Tuition in Patna | Best Home Tutors for Classes 1–12",
   "home-tuition-in-Lalsot": "Home Tuition in Lalsot | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Pulwama": "Home Tuition in Pulwama | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Sedam": "Home Tuition in Sedam | Find a Home Tutor | Learnosphere",
@@ -45,7 +56,7 @@ const homeTuitionTitles = {
   "home-tuition-in-Visakhapatnam": "Home Tuition in Visakhapatnam | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Kumher": "Home Tuition in Kumher | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Awantipora": "Home Tuition in Awantipora | Find a Home Tutor | Learnosphere",
-  "home-tuition-in-Siddharthnagar": "Home Tuition in Siddharthnagar | Find a Home Tutor | Learnosphere",
+  "home-tuition-in-Siddharthnagar": "Home Tuition in Siddharthnagar | Find Home Tutors",
   "home-tuition-in-Dehradun": "Home Tuition in Dehradun | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Mukhiguda": "Home Tuition in Mukhiguda | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Anandpur Sahib": "Home Tuition in Anandpur Sahib | Find a Home Tutor | Learnosphere",
@@ -335,7 +346,7 @@ const homeTuitionTitles = {
   "home-tuition-in-Pant Nagar": "Home Tuition in Pant Nagar | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Umri": "Home Tuition in Umri | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Sankarapuram": "Home Tuition in Sankarapuram | Find a Home Tutor | Learnosphere",
-  "home-tuition-in-Quilandy": "Home Tuition in Quilandy | Find a Home Tutor | Learnosphere",
+  "home-tuition-in-Quilandy": "Home Tuition in Quilandy | Find Experienced Home Tutors",
   "home-tuition-in-Sendhwa": "Home Tuition in Sendhwa | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Khed": "Home Tuition in Khed | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Ujjain": "Home Tuition in Ujjain | Find a Home Tutor | Learnosphere",
@@ -459,13 +470,13 @@ const homeTuitionTitles = {
   "home-tuition-in-Kannad": "Home Tuition in Kannad | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Surat": "Home Tuition in Surat | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Vythiri": "Home Tuition in Vythiri | Find a Home Tutor | Learnosphere",
-  "home-tuition-in-Karan Prayag": "Home Tuition in Karan Prayag | Find a Home Tutor | Learnosphere",
+  "home-tuition-in-Karan Prayag": "Home Tuition in Karan Prayag | Find Experienced Tutors",
   "home-tuition-in-Ghazipur": "Home Tuition in Ghazipur | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Changlang": "Home Tuition in Changlang | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Balkonda": "Home Tuition in Balkonda | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Pinahat": "Home Tuition in Pinahat | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Nidadavole": "Home Tuition in Nidadavole | Find a Home Tutor | Learnosphere",
-  "home-tuition-in-Sanchore": "Home Tuition in Sanchore | Find a Home Tutor | Learnosphere",
+  "home-tuition-in-Sanchore": "Home Tuition in Sanchore | Find Experienced Home Tutors",
   "home-tuition-in-Kombai": "Home Tuition in Kombai | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Aurad": "Home Tuition in Aurad | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Berhampore": "Home Tuition in Berhampore | Find a Home Tutor | Learnosphere",
@@ -637,7 +648,17 @@ const homeTuitionTitles = {
   "home-tuition-in-Kundgol": "Home Tuition in Kundgol | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Ainapur": "Home Tuition in Ainapur | Find a Home Tutor | Learnosphere",
   "home-tuition-in-Dataganj": "Home Tuition in Dataganj | Find a Home Tutor | Learnosphere",
-  "home-tuition-in-Canning - II": "Home Tuition in Canning - II | Find a Home Tutor | Learnosphere"
+  "home-tuition-in-Canning - II": "Home Tuition in Canning - II | Find a Home Tutor | Learnosphere",
+  "home-tuition-in-karan prayag": "Home Tuition in Karan Prayag | Find Experienced Tutors",
+  "home-tuition-in-sanchore": "Home Tuition in Sanchore | Find Experienced Home Tutors",
+  "home-tuition-in-siddharthnagar": "Home Tuition in Siddharthnagar | Find Home Tutors",
+  "home-tuition-in-quilandy": "Home Tuition in Quilandy | Find Experienced Home Tutors",
+  "home-tuition-in-Mukhed": "Home Tuition in Mukhed | Expert Tutors for Classes 1–12",
+  "home-tuition-in-mukhed": "Home Tuition in Mukhed | Expert Tutors for Classes 1–12",
+  "home-tuition-in-Khapa": "Home Tuition in Khapa | Best Home Tutors for Students",
+  "home-tuition-in-khapa": "Home Tuition in Khapa | Best Home Tutors for Students",
+  "home-tuition-in-Lanja": "Home Tuition in Lanja | Find the Best Home Tutors",
+  "home-tuition-in-lanja": "Home Tuition in Lanja | Find the Best Home Tutors"
 };
 
 import { notFound } from "next/navigation";
@@ -703,6 +724,32 @@ function generateHeadline(city) {
   return statements[randomIndex];
 }
 
+const homeTuitionDescriptions = {
+  "home-tuition-in-Ajmer": "Looking for home tuition in Ajmer? Learnosphere connects students with experienced home tutors for Classes 1 to 12, offering personalised learning at home.",
+  "home-tuition-in-ajmer": "Looking for home tuition in Ajmer? Learnosphere connects students with experienced home tutors for Classes 1 to 12, offering personalised learning at home.",
+  "ajmer": "Looking for home tuition in Ajmer? Learnosphere connects students with experienced home tutors for Classes 1 to 12, offering personalised learning at home.",
+  "home-tuition-in-udaipur": "Find home tuition in Udaipur with Learnosphere. Explore home tutors for Classes 1 to 12 and get personalised academic guidance for better learning.",
+  "home-tuition-in-Udaipur": "Find home tuition in Udaipur with Learnosphere. Explore home tutors for Classes 1 to 12 and get personalised academic guidance for better learning.",
+  "udaipur": "Find home tuition in Udaipur with Learnosphere. Explore home tutors for Classes 1 to 12 and get personalised academic guidance for better learning.",
+  "home-tuition-in-Patna": "Find the best home tuition in Patna with Learnosphere. Explore home tutors for Classes 1–12, CBSE, ICSE and State Board subjects.",
+  "home-tuition-in-patna": "Find the best home tuition in Patna with Learnosphere. Explore home tutors for Classes 1–12, CBSE, ICSE and State Board subjects.",
+  "patna": "Find the best home tuition in Patna with Learnosphere. Explore home tutors for Classes 1–12, CBSE, ICSE and State Board subjects.",
+  "home-tuition-in-Karan Prayag": "Looking for home tuition in Karan Prayag? Connect with tutors for personalised learning, subject-wise guidance and academic support for Classes 1 to 12.",
+  "home-tuition-in-karan prayag": "Looking for home tuition in Karan Prayag? Connect with tutors for personalised learning, subject-wise guidance and academic support for Classes 1 to 12.",
+  "home-tuition-in-Sanchore": "Find home tuition in Sanchore with personalised learning support for Classes 1 to 12. Explore subject-wise tutors and flexible learning options with Learnosphere.",
+  "home-tuition-in-sanchore": "Find home tuition in Sanchore with personalised learning support for Classes 1 to 12. Explore subject-wise tutors and flexible learning options with Learnosphere.",
+  "home-tuition-in-Siddharthnagar": "Looking for home tuition in Siddharthnagar? Explore personalised tutoring for Classes 1 to 12, subject-wise guidance and flexible learning options on Learnosphere.",
+  "home-tuition-in-siddharthnagar": "Looking for home tuition in Siddharthnagar? Explore personalised tutoring for Classes 1 to 12, subject-wise guidance and flexible learning options on Learnosphere.",
+  "home-tuition-in-Quilandy": "Looking for home tuition in Quilandy? Explore personalised tutoring for Classes 1 to 12, subject-wise guidance and flexible learning options with Learnosphere.",
+  "home-tuition-in-quilandy": "Looking for home tuition in Quilandy? Explore personalised tutoring for Classes 1 to 12, subject-wise guidance and flexible learning options with Learnosphere.",
+  "home-tuition-in-Mukhed": "Looking for home tuition in Mukhed? Explore tutors with LearnOsphere for Maths, Science, English and personalized learning for Classes 1–12.",
+  "home-tuition-in-mukhed": "Looking for home tuition in Mukhed? Explore tutors with LearnOsphere for Maths, Science, English and personalized learning for Classes 1–12.",
+  "home-tuition-in-Khapa": "Find home tuition in Khapa with LearnOsphere. Explore tutors for Classes 1–12, Maths, Science, English and personalized academic learning.",
+  "home-tuition-in-khapa": "Find home tuition in Khapa with LearnOsphere. Explore tutors for Classes 1–12, Maths, Science, English and personalized academic learning.",
+  "home-tuition-in-Lanja": "Looking for home tuition in Lanja? Explore tutors with LearnOsphere for Classes 1–12, Maths, Science, English and personalized learning.",
+  "home-tuition-in-lanja": "Looking for home tuition in Lanja? Explore tutors with LearnOsphere for Classes 1–12, Maths, Science, English and personalized learning."
+};
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   if (!slug) return { title: "Page Not Found | Learnosphere" };
@@ -728,10 +775,15 @@ export async function generateMetadata({ params }) {
   }
 
   const customTitle = homeTuitionTitles[slug] || homeTuitionTitles[decodedSlug] || homeTuitionTitles[cityName];
+  const customDesc = homeTuitionDescriptions[slug] || homeTuitionDescriptions[decodedSlug] || homeTuitionDescriptions[cityName];
+
   if (customTitle) {
     return {
       title: { absolute: customTitle },
-      description: `Find top home tutors in ${cityName} with Learnosphere.`,
+      description: customDesc || `Find top home tutors in ${cityName} with Learnosphere.`,
+      alternates: {
+        canonical: buildCanonicalUrl(["home-tuition", slug]),
+      },
     };
   }
 
@@ -740,12 +792,18 @@ export async function generateMetadata({ params }) {
     return {
       title: "Page Not Found | Learnosphere",
       robots: { index: false, follow: false },
+      alternates: {
+        canonical: buildCanonicalUrl(["home-tuition", slug]),
+      },
     };
   }
 
   return {
     title: `Home Tuition in ${cityData.city} | Learnosphere`,
-    description: `Find top home tutors in ${cityData.city} with Learnosphere.`,
+    description: customDesc || `Find top home tutors in ${cityData.city} with Learnosphere.`,
+    alternates: {
+      canonical: buildCanonicalUrl(["home-tuition", slug]),
+    },
   };
 }
 

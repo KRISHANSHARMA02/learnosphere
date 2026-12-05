@@ -14,7 +14,11 @@ import {
 } from "react-icons/fa";
 import Link from "next/link";
 import axios from "axios";
-import { Player } from "@lottiefiles/react-lottie-player";
+import dynamic from "next/dynamic";
+const Player = dynamic(
+  () => import("@lottiefiles/react-lottie-player").then((mod) => mod.Player),
+  { ssr: false }
+);
 
 export default function CompetitiveExamPage() {
   const params = useParams();
@@ -75,6 +79,11 @@ export default function CompetitiveExamPage() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [openFaq, setOpenFaq] = useState(0);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   // 🗑️ REMOVED fallbackCourses entirely
 
@@ -124,21 +133,23 @@ export default function CompetitiveExamPage() {
     }
   ];
 
-  // 🚀 FIXED: API Request Logic updated to only use backend data
+  // 🚀 Content fetching exclusively through Web Backend
   useEffect(() => {
     const fetchCourses = async () => {
       setLoading(true);
       try {
         const apiSlug = slug || "default"; 
         const response = await axios.get(`${WEB_BACKEND_URL}/api/courses/${apiSlug}`);
-        if (response.data && response.data.length > 0) {
-          setCourses(response.data);
-        } else {
-          setCourses([]); // API returned empty
-        }
+        const resData = response.data;
+        const coursesList = Array.isArray(resData)
+          ? resData
+          : Array.isArray(resData?.data)
+          ? resData.data
+          : [];
+        setCourses(coursesList);
       } catch (error) {
         console.error("Error fetching courses:", error);
-        setCourses([]); // API failed
+        setCourses([]);
       } finally {
         setLoading(false);
       }
@@ -214,12 +225,14 @@ export default function CompetitiveExamPage() {
 
             <div className="flex-1 w-full flex justify-center items-center">
               <div className="w-[300px] h-[300px] md:w-[400px] md:h-[350px] relative">
-                <Player
-                  autoplay
-                  loop
-                  src={currentAnimation} 
-                  style={{ height: '100%', width: '100%' }}
-                />
+                {isMounted && (
+                  <Player
+                    autoplay
+                    loop
+                    src={currentAnimation} 
+                    style={{ height: '100%', width: '100%' }}
+                  />
+                )}
               </div>
             </div>
 

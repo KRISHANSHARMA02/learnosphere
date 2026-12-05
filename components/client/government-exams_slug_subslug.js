@@ -310,6 +310,97 @@ export default function SubExamPage({ params }) {
 
           {/* ================= DETAILED INFORMATION SECTION ================= */}
           <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-gray-100 max-w-5xl mx-auto">
+            {contentSections.some((s) => s.type === "rich_section") ? (
+              <div className="space-y-10 mb-12">
+                {contentSections
+                  .filter((s) => s.type === "rich_section")
+                  .map((sec, sIdx) => (
+                    <div key={sIdx}>
+                      {sec.heading && (
+                        <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-4 border-b border-gray-100 pb-3">
+                          {sec.heading}
+                        </h2>
+                      )}
+                      {sec.paragraphs?.map((p, pIdx) => (
+                        <p key={pIdx} className="text-gray-700 mb-3 leading-relaxed">
+                          {p}
+                        </p>
+                      ))}
+                      {sec.list?.length > 0 && (
+                        <ul className="list-disc pl-6 my-3 space-y-1.5 text-gray-700">
+                          {sec.list.map((li, lIdx) => (
+                            <li key={lIdx}>{li}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {sec.orderedList?.length > 0 && (
+                        <ol className="list-decimal pl-6 my-3 space-y-1.5 text-gray-700">
+                          {sec.orderedList.map((li, oIdx) => (
+                            <li key={oIdx}>{li}</li>
+                          ))}
+                        </ol>
+                      )}
+                      {sec.tables?.map((tbl, tIdx) => (
+                        <div key={tIdx} className="overflow-x-auto my-4">
+                          <table className="min-w-full bg-white border border-gray-200 rounded-lg overflow-hidden">
+                            {tbl.length > 0 && (
+                              <thead className="bg-orange-50">
+                                <tr>
+                                  {tbl[0].map((cell, cIdx) => (
+                                    <th key={cIdx} className="border border-gray-200 py-2.5 px-4 text-left font-bold text-gray-900">
+                                      {cell}
+                                    </th>
+                                  ))}
+                                </tr>
+                              </thead>
+                            )}
+                            <tbody>
+                              {tbl.slice(1).map((row, rIdx) => (
+                                <tr key={rIdx} className="even:bg-gray-50/50">
+                                  {row.map((cell, cIdx) => (
+                                    <td key={cIdx} className="border border-gray-200 py-2.5 px-4 text-gray-700 align-top">
+                                      {cell}
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      ))}
+                      {sec.subsections?.map((sub, subIdx) => (
+                        <div key={subIdx} className="mt-5">
+                          {sub.heading && (
+                            <h3 className="text-xl font-bold text-gray-800 mb-2">
+                              {sub.heading}
+                            </h3>
+                          )}
+                          {sub.paragraphs?.map((p, pIdx) => (
+                            <p key={pIdx} className="text-gray-700 mb-2 leading-relaxed">
+                              {p}
+                            </p>
+                          ))}
+                          {sub.list?.length > 0 && (
+                            <ul className="list-disc pl-6 my-2 space-y-1 text-gray-700">
+                              {sub.list.map((li, lIdx) => (
+                                <li key={lIdx}>{li}</li>
+                              ))}
+                            </ul>
+                          )}
+                          {sub.orderedList?.length > 0 && (
+                            <ol className="list-decimal pl-6 my-2 space-y-1 text-gray-700">
+                              {sub.orderedList.map((li, oIdx) => (
+                                <li key={oIdx}>{li}</li>
+                              ))}
+                            </ol>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+              </div>
+            ) : (
+              <>
             <h2 className="text-3xl font-black text-gray-900 mb-8 border-b border-gray-100 pb-6">
               Complete Guide: {examName} 2026
             </h2>
@@ -389,6 +480,9 @@ export default function SubExamPage({ params }) {
                 </ul>
               </div>
             </div>
+
+              </>
+            )}
 
             {/* FAQs */}
             <div>

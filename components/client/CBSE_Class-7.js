@@ -1,1988 +1,1414 @@
 "use client";
-import DownloadFormModal from "@/components/DownloadFormModal";
-import Footer from "@/components/Footer";
-import Footer1 from "@/components/Footer1";
-import Navbar from "@/components/Navbar";
-import React, { useEffect, useState } from "react";
-import { FaBook } from "react-icons/fa";
-import { ImBook } from "react-icons/im";
-import { MdDownload } from "react-icons/md";
+import React from "react";
+import CbseSyllabusDocRenderer from "@/components/CbseSyllabusDocRenderer";
 
-export default function Seventhclass() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedPdf, setSelectedPdf] = useState("");
-  const [hasDownloaded, setHasDownloaded] = useState(false); // Track if a PDF has been downloaded
+const H1_TEXT = "CBSE Class 7 Syllabus and Subject List";
+const CONTENT_BLOCKS = [
+  {
+    "type": "p",
+    "text": "Class 7 introduces students to more detailed concepts across different academic subjects. Understanding the subjects, prescribed textbooks and chapter lists helps students organise their studies and prepare for classroom learning and assessments.",
+    "segs": [
+      {
+        "text": "Class 7 introduces students to more detailed concepts across different academic subjects. Understanding the subjects, prescribed textbooks and chapter lists helps students organise their studies and prepare for classroom learning and assessments."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "This guide provides an overview of the NCERT textbooks used for Class 7, along with subject-wise chapter information. Students and parents can explore English, Hindi, Mathematics, Science and Social Science, as well as additional languages and learning areas.",
+    "segs": [
+      {
+        "text": "This guide provides an overview of the NCERT textbooks used for Class 7, along with subject-wise chapter information. Students and parents can explore English, Hindi, Mathematics, Science and Social Science, as well as additional languages and learning areas."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "CBSE Class 7 Subjects and Textbooks",
+    "segs": [
+      {
+        "text": "CBSE Class 7 Subjects and Textbooks"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The following table provides an overview of the main academic subjects and their corresponding NCERT textbooks.",
+    "segs": [
+      {
+        "text": "The following table provides an overview of the main academic subjects and their corresponding NCERT textbooks."
+      }
+    ]
+  },
+  {
+    "type": "table",
+    "rows": [
+      [
+        "Subject",
+        "Textbook"
+      ],
+      [
+        "English",
+        "Poorvi"
+      ],
+      [
+        "Hindi",
+        "Malhar"
+      ],
+      [
+        "Mathematics",
+        "Ganita Prakash Part I and Part II"
+      ],
+      [
+        "Science",
+        "Curiosity"
+      ],
+      [
+        "Social Science",
+        "Exploring Society: India and Beyond Part I and Part II"
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Schools may prescribe additional language textbooks, supplementary reading materials and other learning resources according to their academic programmes. Students should follow the latest book list provided by their school.",
+    "segs": [
+      {
+        "text": "Schools may prescribe additional language textbooks, supplementary reading materials and other learning resources according to their academic programmes. Students should follow the latest book list provided by their school."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 7 English Syllabus",
+    "segs": [
+      {
+        "text": "Class 7 English Syllabus"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Poorvi is the NCERT English textbook for Class 7. It is organised into five units containing stories, poems, reading passages and other literary selections.",
+    "segs": [
+      {
+        "text": "Poorvi is the NCERT English textbook for Class 7. It is organised into five units containing stories, poems, reading passages and other literary selections."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The units cover themes such as learning, humour, discoveries, adventure and bravery. Students can use the following list to identify the reading material included in each unit.",
+    "segs": [
+      {
+        "text": "The units cover themes such as learning, humour, discoveries, adventure and bravery. Students can use the following list to identify the reading material included in each unit."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Poorvi Textbook: Unit-Wise Chapters",
+    "segs": [
+      {
+        "text": "Poorvi Textbook: Unit-Wise Chapters"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Unit 1: Learning Together",
+    "segs": [
+      {
+        "text": "Unit 1: Learning Together"
+      }
+    ]
+  },
+  {
+    "type": "ol",
+    "items": [
+      [
+        {
+          "text": "The Day the River Spoke"
+        }
+      ],
+      [
+        {
+          "text": "Try Again"
+        }
+      ],
+      [
+        {
+          "text": "Three Days to See"
+        }
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Unit 2: Wit and Humour",
+    "segs": [
+      {
+        "text": "Unit 2: Wit and Humour"
+      }
+    ]
+  },
+  {
+    "type": "ol",
+    "items": [
+      [
+        {
+          "text": "Animals, Birds, and Dr. Dolittle"
+        }
+      ],
+      [
+        {
+          "text": "A Funny Man"
+        }
+      ],
+      [
+        {
+          "text": "Say the Right Thing"
+        }
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Unit 3: Dreams and Discoveries",
+    "segs": [
+      {
+        "text": "Unit 3: Dreams and Discoveries"
+      }
+    ]
+  },
+  {
+    "type": "ol",
+    "items": [
+      [
+        {
+          "text": "My Brother's Great Invention"
+        }
+      ],
+      [
+        {
+          "text": "Paper Boats"
+        }
+      ],
+      [
+        {
+          "text": "North, South, East, West"
+        }
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Unit 4: Travel and Adventure",
+    "segs": [
+      {
+        "text": "Unit 4: Travel and Adventure"
+      }
+    ]
+  },
+  {
+    "type": "ol",
+    "items": [
+      [
+        {
+          "text": "The Tunnel"
+        }
+      ],
+      [
+        {
+          "text": "Travel"
+        }
+      ],
+      [
+        {
+          "text": "Conquering the Summit"
+        }
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Unit 5: Bravehearts",
+    "segs": [
+      {
+        "text": "Unit 5: Bravehearts"
+      }
+    ]
+  },
+  {
+    "type": "ol",
+    "items": [
+      [
+        {
+          "text": "A Homage to Our Brave Soldiers"
+        }
+      ],
+      [
+        {
+          "text": "My Dear Soldiers"
+        }
+      ],
+      [
+        {
+          "text": "Rani Abbakka"
+        }
+      ]
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Class 7 English Grammar and Language Practice",
+    "segs": [
+      {
+        "text": "Class 7 English Grammar and Language Practice"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Along with the textbook, students develop their English language skills through grammar, reading, writing, listening and speaking activities.",
+    "segs": [
+      {
+        "text": "Along with the textbook, students develop their English language skills through grammar, reading, writing, listening and speaking activities."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Useful areas of practice include:",
+    "segs": [
+      {
+        "text": "Useful areas of practice include:"
+      }
+    ]
+  },
+  {
+    "type": "ul",
+    "items": [
+      [
+        {
+          "text": "Parts of speech and pronouns"
+        }
+      ],
+      [
+        {
+          "text": "Transitive and intransitive verbs"
+        }
+      ],
+      [
+        {
+          "text": "Verb forms and tenses"
+        }
+      ],
+      [
+        {
+          "text": "Phrases and clauses"
+        }
+      ],
+      [
+        {
+          "text": "Active and passive voice"
+        }
+      ],
+      [
+        {
+          "text": "Singular and plural forms"
+        }
+      ],
+      [
+        {
+          "text": "Adverbs and vocabulary"
+        }
+      ],
+      [
+        {
+          "text": "Reading comprehension"
+        }
+      ],
+      [
+        {
+          "text": "Listening and communication"
+        }
+      ],
+      [
+        {
+          "text": "Sentence formation and written expression"
+        }
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The topics covered in classroom assessments may vary according to the school's teaching plan.",
+    "segs": [
+      {
+        "text": "The topics covered in classroom assessments may vary according to the school's teaching plan."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 7 Hindi Syllabus",
+    "segs": [
+      {
+        "text": "Class 7 Hindi Syllabus"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Malhar is the NCERT Hindi textbook for Class 7. It brings together poems, stories, folk literature, essays and other forms of Hindi writing.",
+    "segs": [
+      {
+        "text": "Malhar is the NCERT Hindi textbook for Class 7. It brings together poems, stories, folk literature, essays and other forms of Hindi writing."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students can use the chapter list to identify the textbook content and plan their reading and revision.",
+    "segs": [
+      {
+        "text": "Students can use the chapter list to identify the textbook content and plan their reading and revision."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Malhar Textbook: Chapter-Wise List",
+    "segs": [
+      {
+        "text": "Malhar Textbook: Chapter-Wise List"
+      }
+    ]
+  },
+  {
+    "type": "ol",
+    "items": [
+      [
+        {
+          "text": "माँ, कह एक कहानी"
+        }
+      ],
+      [
+        {
+          "text": "तीन बुद्धिमान"
+        }
+      ],
+      [
+        {
+          "text": "फूल और काँटा"
+        }
+      ],
+      [
+        {
+          "text": "पानी रे पानी"
+        }
+      ],
+      [
+        {
+          "text": "नहीं होना बीमार"
+        }
+      ],
+      [
+        {
+          "text": "गिरिधर कविराय की कुंडलियाँ"
+        }
+      ],
+      [
+        {
+          "text": "वर्षा-बहार"
+        }
+      ],
+      [
+        {
+          "text": "बिरजू महाराज से साक्षात्कार"
+        }
+      ],
+      [
+        {
+          "text": "चिड़िया"
+        }
+      ],
+      [
+        {
+          "text": "मीरा के पद"
+        }
+      ]
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Class 7 Hindi Grammar and Language Practice",
+    "segs": [
+      {
+        "text": "Class 7 Hindi Grammar and Language Practice"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Hindi language learning includes reading comprehension, vocabulary, grammar and different forms of writing.",
+    "segs": [
+      {
+        "text": "Hindi language learning includes reading comprehension, vocabulary, grammar and different forms of writing."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students can practise:",
+    "segs": [
+      {
+        "text": "Students can practise:"
+      }
+    ]
+  },
+  {
+    "type": "ul",
+    "items": [
+      [
+        {
+          "text": "संज्ञा और उसके भेद"
+        }
+      ],
+      [
+        {
+          "text": "सर्वनाम और विशेषण"
+        }
+      ],
+      [
+        {
+          "text": "क्रिया और क्रिया विशेषण"
+        }
+      ],
+      [
+        {
+          "text": "समास"
+        }
+      ],
+      [
+        {
+          "text": "उपसर्ग और प्रत्यय"
+        }
+      ],
+      [
+        {
+          "text": "विराम चिह्न"
+        }
+      ],
+      [
+        {
+          "text": "अपठित गद्यांश और पद्यांश"
+        }
+      ],
+      [
+        {
+          "text": "औपचारिक पत्र लेखन"
+        }
+      ],
+      [
+        {
+          "text": "अनुच्छेद और रचनात्मक लेखन"
+        }
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The exact topics and exercises should be checked against the school's current Hindi teaching plan.",
+    "segs": [
+      {
+        "text": "The exact topics and exercises should be checked against the school's current Hindi teaching plan."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 7 Sanskrit and Additional Languages",
+    "segs": [
+      {
+        "text": "Class 7 Sanskrit and Additional Languages"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students who study Sanskrit can refer to the NCERT textbook Deepakam.",
+    "segs": [
+      {
+        "text": "Students who study Sanskrit can refer to the NCERT textbook Deepakam."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The textbook introduces Sanskrit reading, vocabulary, language structures and grammatical exercises through different lessons.",
+    "segs": [
+      {
+        "text": "The textbook introduces Sanskrit reading, vocabulary, language structures and grammatical exercises through different lessons."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Schools may offer different language combinations. Students should check their school's prescribed language options and corresponding textbooks before starting their studies.",
+    "segs": [
+      {
+        "text": "Schools may offer different language combinations. Students should check their school's prescribed language options and corresponding textbooks before starting their studies."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 7 Mathematics Syllabus",
+    "segs": [
+      {
+        "text": "Class 7 Mathematics Syllabus"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Ganita Prakash is the NCERT Mathematics textbook for Class 7 and is divided into two parts.",
+    "segs": [
+      {
+        "text": "Ganita Prakash is the NCERT Mathematics textbook for Class 7 and is divided into two parts."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The chapters cover large numbers, arithmetic expressions, decimals, algebraic expressions, geometry, fractions, integers and mathematical constructions.",
+    "segs": [
+      {
+        "text": "The chapters cover large numbers, arithmetic expressions, decimals, algebraic expressions, geometry, fractions, integers and mathematical constructions."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Ganita Prakash Part I: Chapter List",
+    "segs": [
+      {
+        "text": "Ganita Prakash Part I: Chapter List"
+      }
+    ]
+  },
+  {
+    "type": "ol",
+    "items": [
+      [
+        {
+          "text": "Large Numbers Around Us"
+        }
+      ],
+      [
+        {
+          "text": "Arithmetic Expressions"
+        }
+      ],
+      [
+        {
+          "text": "A Peek Beyond the Point"
+        }
+      ],
+      [
+        {
+          "text": "Expressions Using Letter-Numbers"
+        }
+      ],
+      [
+        {
+          "text": "Parallel and Intersecting Lines"
+        }
+      ],
+      [
+        {
+          "text": "Number Play"
+        }
+      ],
+      [
+        {
+          "text": "A Tale of Three Intersecting Lines"
+        }
+      ],
+      [
+        {
+          "text": "Working with Fractions"
+        }
+      ]
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Ganita Prakash Part II: Chapter List",
+    "segs": [
+      {
+        "text": "Ganita Prakash Part II: Chapter List"
+      }
+    ]
+  },
+  {
+    "type": "ol",
+    "items": [
+      [
+        {
+          "text": "Geometric Twins"
+        }
+      ],
+      [
+        {
+          "text": "Operations with Integers"
+        }
+      ],
+      [
+        {
+          "text": "Finding Common Ground"
+        }
+      ],
+      [
+        {
+          "text": "Another Peek Beyond the Point"
+        }
+      ],
+      [
+        {
+          "text": "Connecting the Dots..."
+        }
+      ],
+      [
+        {
+          "text": "Constructions and Tilings"
+        }
+      ],
+      [
+        {
+          "text": "Finding the Unknown"
+        }
+      ]
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Class 7 Maths Formulas and Practice",
+    "segs": [
+      {
+        "text": "Class 7 Maths Formulas and Practice"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Regular practice helps students understand mathematical rules and apply them while solving problems.",
+    "segs": [
+      {
+        "text": "Regular practice helps students understand mathematical rules and apply them while solving problems."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students can also revise important concepts through the Class 7 Maths formulas resource. It provides an additional reference for reviewing formulas and practising mathematical concepts.",
+    "segs": [
+      {
+        "text": "Students can also revise important concepts through the"
+      },
+      {
+        "text": "Class 7 Maths formulas",
+        "href": "/MathsFormula/Maths-Formulas-For-Class-7"
+      },
+      {
+        "text": " resource. It provides an additional reference for reviewing formulas and practising mathematical concepts."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 7 Science Syllabus",
+    "segs": [
+      {
+        "text": "Class 7 Science Syllabus"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Curiosity is the NCERT Science textbook for Class 7. It introduces students to scientific ideas through observations, experiments, questions and activities.",
+    "segs": [
+      {
+        "text": "Curiosity is the NCERT Science textbook for Class 7. It introduces students to scientific ideas through observations, experiments, questions and activities."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Its chapters cover materials, electricity, physical and chemical changes, heat, motion, living organisms, light and the Earth-Moon-Sun system.",
+    "segs": [
+      {
+        "text": "Its chapters cover materials, electricity, physical and chemical changes, heat, motion, living organisms, light and the Earth-Moon-Sun system."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Curiosity Textbook: Chapter-Wise List",
+    "segs": [
+      {
+        "text": "Curiosity Textbook: Chapter-Wise List"
+      }
+    ]
+  },
+  {
+    "type": "ol",
+    "items": [
+      [
+        {
+          "text": "The Ever-Evolving World of Science"
+        }
+      ],
+      [
+        {
+          "text": "Exploring Substances: Acidic, Basic, and Neutral"
+        }
+      ],
+      [
+        {
+          "text": "Electricity: Circuits and their Components"
+        }
+      ],
+      [
+        {
+          "text": "The World of Metals and Non-metals"
+        }
+      ],
+      [
+        {
+          "text": "Changes Around Us: Physical and Chemical"
+        }
+      ],
+      [
+        {
+          "text": "Adolescence: A Stage of Growth and Change"
+        }
+      ],
+      [
+        {
+          "text": "Heat Transfer in Nature"
+        }
+      ],
+      [
+        {
+          "text": "Measurement of Time and Motion"
+        }
+      ],
+      [
+        {
+          "text": "Life Processes in Animals"
+        }
+      ],
+      [
+        {
+          "text": "Life Processes in Plants"
+        }
+      ],
+      [
+        {
+          "text": "Light: Shadows and Reflections"
+        }
+      ],
+      [
+        {
+          "text": "Earth, Moon, and the Sun"
+        }
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students should pay attention to the activities and experiments included in the textbook. These help connect scientific concepts with observations and everyday situations.",
+    "segs": [
+      {
+        "text": "Students should pay attention to the activities and experiments included in the textbook. These help connect scientific concepts with observations and everyday situations."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 7 Social Science Syllabus",
+    "segs": [
+      {
+        "text": "Class 7 Social Science Syllabus"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Exploring Society: India and Beyond is the NCERT Social Science textbook for Class 7. It is divided into two parts and includes chapters covering geography, history, governance, culture and economic activities.",
+    "segs": [
+      {
+        "text": "Exploring Society: India and Beyond is the NCERT Social Science textbook for Class 7. It is divided into two parts and includes chapters covering geography, history, governance, culture and economic activities."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Exploring Society: India and Beyond Part I",
+    "segs": [
+      {
+        "text": "Exploring Society: India and Beyond Part I"
+      }
+    ]
+  },
+  {
+    "type": "ol",
+    "items": [
+      [
+        {
+          "text": "Geographical Diversity of India"
+        }
+      ],
+      [
+        {
+          "text": "Understanding the Weather"
+        }
+      ],
+      [
+        {
+          "text": "Climates of India"
+        }
+      ],
+      [
+        {
+          "text": "New Beginnings: Cities and States"
+        }
+      ],
+      [
+        {
+          "text": "The Rise of Empires"
+        }
+      ],
+      [
+        {
+          "text": "The Age of Reorganisation"
+        }
+      ],
+      [
+        {
+          "text": "The Gupta Era: An Age of Tireless Creativity"
+        }
+      ],
+      [
+        {
+          "text": "How the Land Becomes Sacred"
+        }
+      ],
+      [
+        {
+          "text": "From the Rulers to the Ruled: Types of Governments"
+        }
+      ],
+      [
+        {
+          "text": "The Constitution of India: An Introduction"
+        }
+      ],
+      [
+        {
+          "text": "From Barter to Money"
+        }
+      ],
+      [
+        {
+          "text": "Understanding Markets"
+        }
+      ]
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Exploring Society: India and Beyond Part II",
+    "segs": [
+      {
+        "text": "Exploring Society: India and Beyond Part II"
+      }
+    ]
+  },
+  {
+    "type": "ol",
+    "items": [
+      [
+        {
+          "text": "The Story of Indian Farming"
+        }
+      ],
+      [
+        {
+          "text": "India and Her Neighbours"
+        }
+      ],
+      [
+        {
+          "text": "Empires and Kingdoms: 6th to 10th Centuries"
+        }
+      ],
+      [
+        {
+          "text": "Turning Tides: 11th and 12th Centuries"
+        }
+      ],
+      [
+        {
+          "text": "India, a Home to Many"
+        }
+      ],
+      [
+        {
+          "text": "The State, the Government, and You"
+        }
+      ],
+      [
+        {
+          "text": "Infrastructure: Engine of India's Development"
+        }
+      ],
+      [
+        {
+          "text": "Banks and the Magic of Finance"
+        }
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The two parts help students explore how India's geography, history, society, governance and economy are connected.",
+    "segs": [
+      {
+        "text": "The two parts help students explore how India's geography, history, society, governance and economy are connected."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Other Learning Areas in Class 7",
+    "segs": [
+      {
+        "text": "Other Learning Areas in Class 7"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Along with the main academic subjects, the middle-stage curriculum includes additional learning areas that support creativity, physical development and practical skills.",
+    "segs": [
+      {
+        "text": "Along with the main academic subjects, the middle-stage curriculum includes additional learning areas that support creativity, physical development and practical skills."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Art Education: Kriti",
+    "segs": [
+      {
+        "text": "Art Education: Kriti"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Kriti is an NCERT Art Education textbook for Grade 7. It introduces students to different forms of artistic expression, including visual and performing arts.",
+    "segs": [
+      {
+        "text": "Kriti is an NCERT Art Education textbook for Grade 7. It introduces students to different forms of artistic expression, including visual and performing arts."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Physical Education and Well-being: Khel Yatra",
+    "segs": [
+      {
+        "text": "Physical Education and Well-being: Khel Yatra"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Khel Yatra focuses on physical activity, fitness, sports skills, teamwork and well-being. It encourages students to participate in physical activities and develop healthy habits.",
+    "segs": [
+      {
+        "text": "Khel Yatra focuses on physical activity, fitness, sports skills, teamwork and well-being. It encourages students to participate in physical activities and develop healthy habits."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Vocational Education: Kaushal Bodh",
+    "segs": [
+      {
+        "text": "Vocational Education: Kaushal Bodh"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Kaushal Bodh introduces practical and project-based learning. Students explore activities connected with living forms, materials, technology and human services.",
+    "segs": [
+      {
+        "text": "Kaushal Bodh introduces practical and project-based learning. Students explore activities connected with living forms, materials, technology and human services."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Schools should follow the applicable CBSE requirements and use the textbooks and projects prescribed for their current academic session.",
+    "segs": [
+      {
+        "text": "Schools should follow the applicable CBSE requirements and use the textbooks and projects prescribed for their current academic session."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 7 Study Materials and Practice Resources",
+    "segs": [
+      {
+        "text": "Class 7 Study Materials and Practice Resources"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Apart from reading the textbooks, students can use additional learning resources to revise concepts and check their understanding.",
+    "segs": [
+      {
+        "text": "Apart from reading the textbooks, students can use additional learning resources to revise concepts and check their understanding."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "These resources can support different stages of learning:",
+    "segs": [
+      {
+        "text": "These resources can support different stages of learning:"
+      }
+    ]
+  },
+  {
+    "type": "ul",
+    "items": [
+      [
+        {
+          "text": "Concept revision:"
+        },
+        {
+          "text": " Review textbook chapters and important subject concepts."
+        }
+      ],
+      [
+        {
+          "text": "Mathematics practice:"
+        },
+        {
+          "text": " Work through formulas, calculations and problem-solving exercises."
+        }
+      ],
+      [
+        {
+          "text": "Science learning:"
+        },
+        {
+          "text": " Revise scientific concepts and practise questions based on textbook topics."
+        }
+      ],
+      [
+        {
+          "text": "Language development:"
+        },
+        {
+          "text": " Improve reading comprehension, vocabulary and grammar."
+        }
+      ],
+      [
+        {
+          "text": "Self-assessment:"
+        },
+        {
+          "text": " Attempt quizzes to identify topics that need more practice."
+        }
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students can also test their understanding through the Class 7 certification quiz.",
+    "segs": [
+      {
+        "text": "Students can also test their understanding through the"
+      },
+      {
+        "text": "Class 7 certification quiz",
+        "href": "/Online-Quiz/Certification-Quiz-For-Class-7"
+      },
+      {
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "For information about other classes, explore the CBSE syllabus for Classes 1 to 12.",
+    "segs": [
+      {
+        "text": "For information about other classes, explore the"
+      },
+      {
+        "text": "CBSE syllabus for Classes 1 to 12",
+        "href": "/CBSE"
+      },
+      {
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "How to Use the Class 7 Syllabus for Study and Revision",
+    "segs": [
+      {
+        "text": "How to Use the Class 7 Syllabus for Study and Revision"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "A syllabus becomes more useful when students turn it into a practical study plan.",
+    "segs": [
+      {
+        "text": "A syllabus becomes more useful when students turn it into a practical study plan."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Follow these simple steps:",
+    "segs": [
+      {
+        "text": "Follow these simple steps:"
+      }
+    ]
+  },
+  {
+    "type": "ol",
+    "items": [
+      [
+        {
+          "text": "Check your textbooks:"
+        },
+        {
+          "text": " Identify the books and subjects prescribed by your school."
+        }
+      ],
+      [
+        {
+          "text": "Organise the chapters:"
+        },
+        {
+          "text": " Make a subject-wise list of the chapters you need to study."
+        }
+      ],
+      [
+        {
+          "text": "Follow classroom teaching:"
+        },
+        {
+          "text": " Keep your revision aligned with the chapters currently being taught."
+        }
+      ],
+      [
+        {
+          "text": "Practise regularly:"
+        },
+        {
+          "text": " Complete textbook exercises and revisit difficult concepts."
+        }
+      ],
+      [
+        {
+          "text": "Track your progress:"
+        },
+        {
+          "text": " Mark completed topics and make a note of those that require more practice."
+        }
+      ],
+      [
+        {
+          "text": "Review your understanding:"
+        },
+        {
+          "text": " Use practice questions and quizzes to check what you have learned."
+        }
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students should also follow their teachers' instructions for school assessments, projects and examinations.",
+    "segs": [
+      {
+        "text": "Students should also follow their teachers' instructions for school assessments, projects and examinations."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Frequently Asked Questions",
+    "segs": [
+      {
+        "text": "Frequently Asked Questions"
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "What are the main subjects in CBSE Class 7?",
+    "segs": [
+      {
+        "text": "What are the main subjects in CBSE Class 7?"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The main academic subjects covered in this guide are English, Hindi, Mathematics, Science and Social Science. Additional languages and learning areas may also form part of a school's academic programme.",
+    "segs": [
+      {
+        "text": "The main academic subjects covered in this guide are English, Hindi, Mathematics, Science and Social Science. Additional languages and learning areas may also form part of a school's academic programme."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Which English book is used in Class 7?",
+    "segs": [
+      {
+        "text": "Which English book is used in Class 7?"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Poorvi is the NCERT English textbook for Class 7. It includes five units covering different reading themes, stories and poems.",
+    "segs": [
+      {
+        "text": "Poorvi is the NCERT English textbook for Class 7. It includes five units covering different reading themes, stories and poems."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Which Hindi book is used in Class 7?",
+    "segs": [
+      {
+        "text": "Which Hindi book is used in Class 7?"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Malhar is the NCERT Hindi textbook for Class 7. It contains ten chapters featuring poems, stories and other forms of Hindi literature.",
+    "segs": [
+      {
+        "text": "Malhar is the NCERT Hindi textbook for Class 7. It contains ten chapters featuring poems, stories and other forms of Hindi literature."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Which Mathematics book is used in Class 7?",
+    "segs": [
+      {
+        "text": "Which Mathematics book is used in Class 7?"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Ganita Prakash is the NCERT Mathematics textbook for Class 7. It is divided into Parts I and II.",
+    "segs": [
+      {
+        "text": "Ganita Prakash is the NCERT Mathematics textbook for Class 7. It is divided into Parts I and II."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "What is the NCERT Science book for Class 7?",
+    "segs": [
+      {
+        "text": "What is the NCERT Science book for Class 7?"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Curiosity is the NCERT Science textbook for Class 7. It contains twelve chapters covering different scientific concepts.",
+    "segs": [
+      {
+        "text": "Curiosity is the NCERT Science textbook for Class 7. It contains twelve chapters covering different scientific concepts."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Which Social Science books are used in Class 7?",
+    "segs": [
+      {
+        "text": "Which Social Science books are used in Class 7?"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Exploring Society: India and Beyond is the NCERT Social Science textbook for Class 7. It is available in two parts.",
+    "segs": [
+      {
+        "text": "Exploring Society: India and Beyond is the NCERT Social Science textbook for Class 7. It is available in two parts."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Is Kaushal Bodh included in Class 7?",
+    "segs": [
+      {
+        "text": "Is Kaushal Bodh included in Class 7?"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Kaushal Bodh is part of the skill education programme for Classes VI to VIII. Students should follow their school's implementation and the latest CBSE requirements.",
+    "segs": [
+      {
+        "text": "Kaushal Bodh is part of the skill education programme for Classes VI to VIII. Students should follow their school's implementation and the latest CBSE requirements."
+      }
+    ]
+  }
+];
 
-  useEffect(() => {
-    // Check session storage to see if the form has been filled
-    const hasFilledForm = sessionStorage.getItem("hasFilledForm") === "true";
-    setHasDownloaded(hasFilledForm);
-  }, []);
-
-  const handleDownloadClick = async (pdfUrl) => {
-    setSelectedPdf(pdfUrl);
-    if (!hasDownloaded) {
-      setIsModalOpen(true);
-    } else {
-      await downloadPdf(pdfUrl); // Download directly
-    }
-  };
-
-  const downloadPdf = async (url) => {
-    try {
-      const response = await fetch(url);
-      const blob = await response.blob();
-      const blobUrl = window.URL.createObjectURL(blob);
-
-      const link = document.createElement("a");
-      link.href = blobUrl;
-      link.download = url.split("/").pop();
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(blobUrl);
-    } catch (error) {
-      console.error("Download failed:", error);
-    }
-  };
-
-  const handleFormSubmit = (formData) => {
-    setIsModalOpen(false);
-    setHasDownloaded(true); // Update state
-
-    // Set session storage to indicate form has been filled
-    sessionStorage.setItem("hasFilledForm", "true");
-
-    // Trigger PDF download
-    downloadPdf(selectedPdf);
-  };
-
+export default function PageContent() {
   return (
-    <div className="font-Poppins">
-      <Navbar />
-      <div className="p-0 md:p-12  flex flex-col font-Poppins justify-center mt-12">
-        <div className="">
-          <h1 className=" p-4  text-2xl md:text-4xl mt-10 font-extrabold bg-black text-orange-500 shadow-orange-900 shadow-2xl  w-full md:w-[55%] rounded-lg text-center m-auto">
-            Class 7th Syllabus{" "}
-          </h1>
-        </div>
-
-        <div className="flex flex-col md:flex-row gap-6">
-          <div className="w-full  flex flex-col gap-6 mt-8   text-center  pt-6">
-            <p className=" font-Poppins">
-              The Central Board of Secondary Education (CBSE) provides a
-              comprehensive curriculum for seventh-grade students, designed to
-              foster holistic development. The curriculum covers essential
-              subjects such as Mathematics, Science, Social Science, Hindi, and
-              English, aiming to build strong foundational knowledge and
-              critical thinking skills. It includes engaging content in
-              literature and interactive learning in scientific principles.
-              Additionally, students participate in Art, Physical Education, and
-              Work Education to enhance creativity, fitness, and practical
-              skills. This well-rounded approach supports academic and personal
-              growth.
-            </p>
-            <p>
-              The CBSE Class 7 curriculum offers a comprehensive educational
-              experience designed to build on foundational knowledge and develop
-              a broad range of skills. The curriculum includes subjects such as
-              Mathematics, Science, Social Science, Hindi, and English. In
-              Mathematics, students explore topics like integers, fractions,
-              geometry, and algebra to strengthen their problem-solving skills.
-              Science introduces concepts in physical, chemical, and biological
-              sciences, encouraging hands-on experiments and observations.
-              Social Science covers history, geography, and political science,
-              helping students understand past events, cultural contexts, and
-              governance structures. In Hindi, the syllabus includes a variety
-              of prose and poetry to enhance literary appreciation and language
-              skills, while English focuses on reading comprehension, writing,
-              and grammar to improve communication abilities. Additionally,
-              students engage in subjects like Art and Craft, Physical
-              Education, and Work Education, which aim to foster creativity,
-              physical fitness, and practical skills. The curriculum emphasizes
-              holistic development, including critical thinking,
-              problem-solving, and emotional intelligence, preparing students
-              for future academic challenges and real-world applications.
-            </p>
-
-            <p>
-              The CBSE seventh-grade curriculum is designed to promote the
-              holistic development of students, focusing on academic growth as
-              well as social, emotional, and physical skills. It aims to build a
-              strong foundation across various subjects while encouraging
-              creativity, critical thinking, and practical abilities. The
-              objective is to prepare students to handle future academic
-              challenges and life experiences with confidence and competence.
-            </p>
-          </div>
-        </div>
-        <div className="flex flex-col gap-5">
-          <p className="font-extrabold border-2 border-orange-500 p-4 mt-14 rounded-lg  text-center  w-full md:w-[40%] m-auto  text-2xl   bg-gradient-to-r from-gradient-start to-gradient-end bg-clip-text text-transparent  from-orange-500 to-red-600  ">
-            A Comprehensive Guide for Class 7{" "}
-          </p>
-          <p className="font-bold text-md  shadow-2xl text-white bg-gradient-to-r from-orange-600 to-orange-500    w-[55%] md:w-[13%] p-4 rounded-tl-lg rounded-tr-lg   mt-8 border-b-2 border-orange-800">
-            Class 7 English
-          </p>
-          <p className="text-center">
-            Class 7 English expands students' proficiency in the language
-            through a diverse selection of literary works, including stories,
-            poems, and dramas. The curriculum emphasizes grammar, including
-            clauses, phrases, active and passive voice, and direct and indirect
-            speech. Vocabulary development and writing skills are further
-            enhanced through essays, reports, and creative writing tasks.
-            Listening and speaking activities are integrated to build confidence
-            and fluency, preparing students for more advanced communication.
-          </p>
-          <div className="flex flex-wrap gap-8 px-7 md:px-20">
-            <div className="list-disc text-[.9em] flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6 text-slate-800 text-center  ">
-                <ImBook className="text-orange-600" />
-                Honeycomb Book
-              </p>
-
-              <p className="font-bold  ml-6">[Prose]</p>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-1/Three Questions And The Squirrel.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>Three
-                Questions
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-1/A Gift of Chappals And The Rebel.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>A
-                Gift of Chappals
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-1/Gopal and the Hilsa-Fish And The Shed.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>Gopal
-                and the Hilsa-Fish
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-1/The Ashes That Made Trees Bloom And Chivvy.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>The
-                Ashes That Made Trees Bloom
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-1/Quality And Trees.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>
-                Quality
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-1/Expert Detectives And Mystery of the Talking Fan.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span>
-                Expert Detectives
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-1/The Invention of Vita-Wonk And Garden Snake.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>The
-                Invention of Vita-Wonk
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-1/A Homeage to our Brave Soldiers And Meadow Surprise.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 8 :</span>A
-                Homeage to our Brave Soldiers
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <p className="font-bold  ml-6">[Poem]</p>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-1/Three Questions And The Squirrel.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>The
-                Squirrel
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-1/A Gift of Chappals And The Rebel.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>The
-                Rebel
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-1/Gopal and the Hilsa-Fish And The Shed.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>The
-                Shed
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-1/The Ashes That Made Trees Bloom And Chivvy.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>
-                Chivvy
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-1/Quality And Trees.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>Trees
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-1/Expert Detectives And Mystery of the Talking Fan.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span>
-                Mystery of the Talking Fan
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-1/The Invention of Vita-Wonk And Garden Snake.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>
-                Garden Snake
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-1/A Homeage to our Brave Soldiers And Meadow Surprise.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 8 :</span>
-                Meadow Surprise
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6 text-slate-800 text-center  ">
-                <ImBook className="text-orange-600" />
-                An Alien Hand Book
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-2/The Tiny Teacher.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span> The
-                Tiny Teacher
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-2/Bringing Up Kari.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>
-                Bringing Up Kari
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-2/Golu Grows A Nose.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>Golu
-                Grows A Nose
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 English/Part-2/Chandni.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>{" "}
-                Chandni
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-2/The Bear Story.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>The
-                Bear Story
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-2/A Tiger In The House.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span>A
-                Tiger In The House
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 English/Part-2/An Alien Hand.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>An
-                Alien Hand
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-
-              <p className="font-bold  ml-6 text-orange-500  ">
-                English grammer
-              </p>
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6 text-center  ">
-                Parts of Speech
-              </p>
-              <li className="ml-14 t">
-                Nouns (including types: proper, common, collective, abstract)
-              </li>
-              <li className="ml-14 t">
-                Pronouns (personal, possessive, reflexive, relative,
-                interrogative, demonstrative, etc.)
-              </li>
-              <li className="ml-14 t">
-                Verbs (main and auxiliary verbs; transitive and intransitive
-                verbs)
-              </li>
-              <li className="ml-14 t">
-                Adjectives (types and degrees of comparison)
-              </li>
-              <li className="ml-14 t">Adverbs (types and comparison)</li>
-              <li className="ml-14 t">Prepositions</li>
-              <li className="ml-14 t">
-                Conjunctions (coordinating, subordinating, and correlative)
-              </li>
-              <li className="ml-14 t">Interjections</li>
-            </div>
-
-            <ol className="list-disc text-[0.9em] flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Tenses
-              </p>
-              <li className="ml-14 t">
-                Present tense (simple, continuous, perfect, perfect continuous)
-              </li>
-              <li className="ml-14 t">
-                Past tense (simple, continuous, perfect, perfect continuous)
-              </li>
-              <li className="ml-14 t">
-                Future tense (simple, continuous, perfect, perfect continuous)
-              </li>
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Sentences
-              </p>
-              <li className="ml-14 t">
-                Types of sentences (declarative, interrogative, imperative,
-                exclamatory)
-              </li>
-              <li className="ml-14 t">
-                Sentence structure (simple, compound, complex)
-              </li>
-              <li className="ml-14 t">Subject-verb agreement</li>
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Clauses and Phrases
-              </p>
-              <li className="ml-14 t">Main and subordinate clauses</li>
-              <li className="ml-14 t">
-                Types of clauses (noun, adjective, adverbial)
-              </li>
-              <li className="ml-14 t">
-                Phrases (noun, verb, adjective, adverb, prepositional)
-              </li>
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Direct and Indirect Speech
-              </p>
-              <li className="ml-14 t">
-                Rules of changing direct speech to indirect speech and vice
-                versa
-              </li>
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Active and Passive Voice
-              </p>
-              <li className="ml-14 t">
-                Conversion of sentences from active to passive voice and vice
-                versa
-              </li>
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6 text-center  ">
-                Modals
-              </p>
-              <li className="ml-14 t">
-                Use of modals (can, could, may, might, will, would, shall,
-                should, must, ought to, etc.)
-              </li>
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Articles
-              </p>
-              <li className="ml-14 t">
-                Definite and indefinite articles (a, an, the) and their correct
-                usage
-              </li>
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Prepositions
-              </p>
-              <li className="ml-14 t">
-                Types and correct usage of prepositions
-              </li>
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Conjunctions
-              </p>
-              <li className="ml-14 t">
-                Types of conjunctions and their uses in sentences
-              </li>
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Punctuation
-              </p>
-              <li className="ml-14 t">
-                Proper use of punctuation marks (periods, commas, semicolons,
-                colons, quotation marks, etc.)
-              </li>
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6    ">
-                Vocabulary and Word Formation
-              </p>
-              <li className="ml-14 t">Prefixes and suffixes</li>
-              <li className="ml-14 t">Synonyms and antonyms</li>
-              <li className="ml-14 t">Homophones and homonyms</li>
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Figures of Speech
-              </p>
-              <li className="ml-14 t">
-                Simile, metaphor, personification, hyperbole, onomatopoeia, etc.
-              </li>
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Editing and Proofreading
-              </p>
-              <li className="ml-14 t">
-                Identifying and correcting grammatical errors in sentences and
-                passages
-              </li>
-            </ol>
-          </div>
-
-          <p className="font-bold text-md  shadow-2xl text-white bg-gradient-to-r from-orange-600 to-orange-500    w-[55%] md:w-[13%] p-4 rounded-tl-lg rounded-tr-lg   mt-8 border-b-2 border-orange-800">
-            Class 7 Hindi
-          </p>
-          <p className="text-center">
-            The Class 7 Hindi curriculum focuses on further developing students'
-            linguistic abilities and literary appreciation. It includes a rich
-            collection of prose, poetry, and plays, highlighting cultural
-            narratives and moral values. The grammar component delves deeper
-            into complex concepts such as compound sentences, idioms, and
-            proverbs. Students are encouraged to engage in creative writing,
-            letter writing, and comprehension exercises, enhancing their ability
-            to express themselves clearly and effectively in Hindi.
-          </p>
-          <div className="flex flex-wrap gap-8 px-7 md:px-20">
-            <div className=" flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} /> Durva Hindi
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/चिड़िया और चुरुंगुन.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>
-                चिड़िया और चुरुंगुन (कविता)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/सबसे सुंदर लड़की.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>सबसे
-                सुंदर लड़की (कहानी)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/मैं हूँ रोबोट.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>मैं
-                हूँ रोबोट (निबंध)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/गुब्बारे पर चिता.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>
-                गुब्बारे पर चिता (कहानी)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/थोड़ी धरती पाऊँ.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>थोड़ी
-                धरती पाऊँ (कविता)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/गारो.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span>गारो
-                (लोककथा)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/पुस्तकें जो अमर हैं.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>{" "}
-                पुस्तकें जो अमर हैं (निबंध)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/काबुलीवाला.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 8 :</span>
-                काबुलीवाला (कहानी)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/विश्वेश्वरैया.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 9 :</span>
-                विश्वेश्वरैया (व्यक्तित्व)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/हम धरती के लाल.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 10 :</span>हम
-                धरती के लाल (कविता)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/पोंगल.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 11 :</span>
-                पोंगल (निबंध)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/शहीद झलकारीबाई.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 12 :</span>शहीद
-                झलकारीबाई (एकांकी)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/नृत्यांगना सुधा चंद्रन.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 13 :</span>
-                नृत्यांगना सुधा चंद्रन (जीवनी)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/पानी और धूप.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 14 :</span>पानी
-                और धूप (कविता)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/गीत.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 15 :</span> गीत
-                (कविता)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/मिटटी की मूर्तियाँ.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 16 :</span>
-                मिटटी की मूर्तियाँ (निबंध-अतिरिक्त पठन हेतु)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/मौत का पहाड़.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 17 :</span>मौत
-                का पहाड़ (चित्रकथा)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Hindi/Part-2/हम होंगे कामयाब एक दिन.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 18 :</span> हम
-                होंगे कामयाब एक दिन (गीत-अतिरिक्त पठन हेतु)
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} /> Bal Mahabharat
-                Katha Hindi
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Hindi/Part-3/Mahabharat Story.pdf"
-                  )
-                }
-              >
-                Mahabharat Story
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} /> Vasant Hindi
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Hindi/Part-1/हम पंछी उन्मुक्त गगन के.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>हम
-                पंछी उन्मुक्त गगन के
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Hindi/Part-1/हिमालय की बेटियां.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>
-                हिमालय की बेटियां
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-1/कठपुतली.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>
-                कठपुतली
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-            </div>
-
-            <ol className="list-disc text-[0.9em] flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-1/मीठाईवाला.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>{" "}
-                मीठाईवाला
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-1/पापा खो गए.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>पापा
-                खो गए
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-1/शाम एक किशान.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span> शाम
-                एक किशान
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-1/अपूर्व अनुभव.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>
-                अपूर्व अनुभव
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-1/रहीम की दोहे.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 8 :</span>रहीम
-                की दोहे
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-1/एक तिनका.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 9 :</span>एक
-                तिनका
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Hindi/Part-1/खानपान की बदलती तस्वीर.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 10 :</span>
-                खानपान की बदलती तस्वीर
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-1/नीलकंठ.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 11 :</span>
-                नीलकंठ
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-1/भोर और बरखा.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 12 :</span>भोर
-                और बरखा
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Hindi/Part-1/वीर कुवर सिंह.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 13 :</span>वीर
-                कुवर सिंह
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Hindi/Part-1/संघर्ष के कराण मैं तुनुकमिजाज हो गया धनराज.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 14 :</span>
-                संघर्ष के कराण मैं तुनुकमिजाज हो गया धनराज
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Hindi/Part-1/आश्रम का अनुमानित व्यय.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 15 :</span>{" "}
-                आश्रम का अनुमानित व्यय
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <p className="font-bold  ml-6 text-orange-500  ">Reading:</p>
-              <li className="ml-14">
-                <span className="font-semibold ">
-                  भाषा और व्याकरण (Language and Grammar):
-                </span>
-                Understanding the basics of Hindi grammar.
-              </li>
-              <li className="ml-14 ">
-                <span className="font-semibold ">वर्ण विचार (Phonetics):</span>
-                Study of sounds in the Hindi language.
-              </li>
-
-              <li className="ml-14">
-                <span className="font-semibold ">
-                  शब्द विचार (Lexical Studies) :{" "}
-                </span>{" "}
-                Analysis of words, their formation, and usage.
-              </li>
-              <li className="ml-14">
-                <span className="font-semibold ">संज्ञा (Noun)</span> Types and
-                usage of nouns.
-              </li>
-              <li className="ml-14">
-                <span className="font-semibold ">लिंग (Gender)</span>Masculine
-                and feminine gender in nouns.
-              </li>
-
-              <li className="ml-14">
-                <span className="font-semibold ">वचन (Number) </span>Singular
-                and plural forms of nouns.
-              </li>
-              <li className="ml-14">
-                <span className="font-semibold ">कारक (Cases):</span> Different
-                cases in Hindi grammar.
-              </li>
-              <li className="ml-14">
-                <span className="font-semibold ">सर्वनाम (Pronoun):</span>Types
-                and uses of pronouns.
-              </li>
-
-              <li className="ml-14">
-                <span className="font-semibold ">विशेषण (Adjectives): </span>{" "}
-                Describing words and their uses.
-              </li>
-              <li className="ml-14">
-                <span className="font-semibold ">क्रिया (Verb): :</span>Types of
-                verbs and their conjugations.
-              </li>
-              <li className="ml-14">
-                <span className="font-semibold ">काल (Tense):</span>{" "}
-                Understanding past, present, and future tenses.
-              </li>
-            </ol>
-          </div>
-          <p className="font-bold text-md  shadow-2xl text-white bg-gradient-to-r from-orange-600 to-orange-500   w-[60%] md:w-[17%] p-4 rounded-tl-lg rounded-tr-lg   mt-8 border-b-2 border-orange-800">
-            Class 7 Mathematics
-          </p>
-          <p className="text-center">
-            In Class 7 Mathematics, students explore advanced topics such as
-            integers, fractions, decimals, rational numbers, algebraic
-            expressions, and linear equations. Geometry topics include
-            congruence, symmetry, and constructions. The syllabus also covers
-            the concept of simple and compound interest, and data handling.
-            Through problem-solving exercises, students strengthen their logical
-            reasoning and analytical skills, learning to approach mathematical
-            challenges methodically and confidently.
-          </p>
-          <div className="flex flex-wrap gap-8 px-7 md:px-20">
-            <div className=" flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} />
-                Mathematic
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Mathematics/Integers.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>
-                Integers
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Mathematics/Fractions and Decimals.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>
-                Fractions and Decimals
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Mathematics/Data Handling.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span> Data
-                Handling
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Mathematics/Simple Equations.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>{" "}
-                Simple Equations
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Mathematics/Lines and Angles.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>Lines
-                and Angles
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Mathematics/The Triangles and its Properties.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span>The
-                Triangles and its Properties
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-            </div>
-            <div className=" flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Mathematics/Comparing Quantities.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>
-                Comparing Quantities
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Mathematics/Rational Numbers.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 8 :</span>{" "}
-                Rational Numbers
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Mathematics/Perimeter and Area.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 9 :</span>{" "}
-                Perimeter and Area
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Mathematics/Algebraic Expressions.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 10 :</span>{" "}
-                Algebraic Expressions
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Mathematics/Exponents and Powers.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 11 :</span>
-                Exponents and Powers
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Mathematics/Symmetry.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 12 :</span>
-                Symmetry
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Mathematics/Visualising Solid Shapes.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 13 :</span>
-                Visualising Solid Shapes
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-            </div>
-          </div>
-          <p className="font-bold text-md  shadow-2xl text-white bg-gradient-to-r from-orange-600 to-orange-500    w-[80%] md:w-[13%] p-4 rounded-tl-lg rounded-tr-lg   mt-8 border-b-2 border-orange-800">
-            Class 7 Science
-          </p>
-          <p className="text-center">
-            The Science syllabus for Class 7 introduces students to more complex
-            concepts in Physics, Chemistry, Biology, and Environmental Science.
-            Topics include the structure of matter, reproduction in plants and
-            animals, heat, light, and physical and chemical changes. The
-            curriculum encourages inquiry-based learning through experiments,
-            observations, and projects. Students develop analytical skills and a
-            deeper understanding of the scientific principles governing the
-            natural world, fostering a sense of curiosity and exploration.
-          </p>
-          <div className="flex flex-wrap gap-8 px-7 md:px-20">
-            <div className=" flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} />
-                Science
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Science/Nutrition in Plants.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>{" "}
-                Nutrition in Plants
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Science/Nutrition in Animals.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>
-                Nutrition in Animals
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() => handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Science/Heat.pdf")}
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>Heat
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Science/Acids, Bases and Salts.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>
-                Acids, Bases and Salts
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Science/Physical and Chemical Changes.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>
-                Physical and Chemical Changes
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Science/Respiration in Organisms.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span>{" "}
-                Respiration in Organisms
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-            </div>
-            <div className=" flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Science/Transportation in Animals and Plants.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>
-                Transportation in Animals and Plants
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Science/Reproduction in Plants.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 8 :</span>{" "}
-                Reproduction in Plants
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Science/Motion and Time.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 9 :</span>{" "}
-                Motion and Time
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Science/Electric Current and Its Effects.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 10 :</span>{" "}
-                Electric Current and Its Effects
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Science/Light.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 11 :</span>
-                Light
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Science/Forests Our Lifeline.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 12 :</span>
-                Forests: Our Lifeline
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Science/Wastewater Story.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 13 :</span>
-                Wastewater Story
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-            </div>
-          </div>
-          <p className="font-bold text-md  shadow-2xl text-white bg-gradient-to-r from-orange-600 to-orange-500   w-[80%] md:w-[17%] p-4 rounded-tl-lg rounded-tr-lg   mt-8 border-b-2 border-orange-800">
-            Class 7 Social Science{" "}
-          </p>
-          <p className="text-center">
-            The Social Science curriculum for Class 7 integrates History,
-            Geography, and Civics. In History, students delve into medieval
-            India, exploring dynasties, cultures, and important events.
-            Geography covers physical features of the Earth, weather and
-            climate, and the environment. Civics focuses on the functioning of
-            the democratic government, fundamental rights, and duties. The
-            curriculum aims to build a comprehensive understanding of social
-            structures, governance, and the physical environment, promoting
-            informed and active citizenship.
-          </p>
-          <div className="flex flex-wrap gap-8 px-7 md:px-20">
-            <div className=" flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} /> Our Past- II
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-1/Tracing Changes Through A Thousand Years.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>{" "}
-                Tracing Changes Through A Thousand Years
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-1/New Kings and Kingdoms.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>New
-                Kings and Kingdoms{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-1/The Delhi Sultans.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>The
-                Delhi Sultans{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-1/The Mughal Empire.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>The
-                Mughal Empire{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-1/Tribes, Nomads and Settled Communities.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>
-                Tribes, Nomads and Settled Communities{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-1/Devotional Paths to the Divine.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span>
-                Devotional Paths to the Divine{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-1/The Making of Regional Cultures.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>The
-                Making of Regional Cultures{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-1/Eighteenth-Century Political Formations.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 8 :</span>
-                Eighteenth-Century Political Formations{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} />
-                Our Environment - Geography
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Sst/Part-2/Environment.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>
-                Environment
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-2/Inside Our Earth.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>
-                Inside Our Earth
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-2/Our Changing Earth.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>Our
-                Changing Earth
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-            </div>
-            <div className=" flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Sst/Part-2/Air.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>Air
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Sst/Part-2/Water.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>Water
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-2/Human Environment Interactions The Tropical abd the Subtropical Region.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span>Human
-                Environment Interactions The Tropical abd the Subtropical Region
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-2/Life in the Deserts.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>Life
-                in the Deserts
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} /> Social and
-                Political Life – II
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-7 Sst/Part-3/On Equality.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>On
-                Equality
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-3/Role of the Government in Health.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>Role
-                of the Government in Health
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-3/How the State Government Works.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>How
-                the State Government Works
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-3/Growing Up as Boys and Girls.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>
-                Growing Up as Boys and Girls
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-3/Women Change The World.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>{" "}
-                Women Change The World
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-3/Understanding Media.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span>
-                Understanding Media
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-3/Markets Around Us.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>
-                Markets Around Us
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-7 Sst/Part-3/A Shirt in the Market.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 8 :</span>A
-                Shirt in the Market
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <Footer1 />
-      <Footer />
-      <DownloadFormModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onSubmit={handleFormSubmit}
-      />
-    </div>
+    <CbseSyllabusDocRenderer
+      h1={H1_TEXT}
+      blocks={CONTENT_BLOCKS}
+      topSlot={null}
+    />
   );
 }

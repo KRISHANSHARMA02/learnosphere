@@ -1,1947 +1,1080 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import Footer1 from "@/components/Footer1";
-import { ImBook } from "react-icons/im";
-import { FaBook } from "react-icons/fa";
-import DownloadFormModal from "@/components/DownloadFormModal";
-import { MdDownload } from "react-icons/md";
+import React from "react";
+import CbseSyllabusDocRenderer from "@/components/CbseSyllabusDocRenderer";
 
-export default function Ninethclass() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedPdf, setSelectedPdf] = useState("");
-  const [hasDownloaded, setHasDownloaded] = useState(false); // Track if a PDF has been downloaded
+const H1_TEXT = "CBSE Class 9 Syllabus and Subject List";
+const CONTENT_BLOCKS = [
+  {
+    "type": "p",
+    "text": "Class 9 is an important stage in secondary education. Students begin working with more advanced academic concepts, develop subject-specific knowledge and prepare for the learning requirements of the following classes.",
+    "segs": [
+      {
+        "text": "Class 9 is an important stage in secondary education. Students begin working with more advanced academic concepts, develop subject-specific knowledge and prepare for the learning requirements of the following classes."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Understanding the CBSE Class 9 syllabus helps students and parents identify the subjects, prescribed textbooks and learning areas included in the curriculum. This guide provides an overview of the subject structure, NCERT textbooks and relevant study resources.",
+    "segs": [
+      {
+        "text": "Understanding the CBSE Class 9 syllabus helps students and parents identify the subjects, prescribed textbooks and learning areas included in the curriculum. This guide provides an overview of the subject structure, NCERT textbooks and relevant study resources."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The language combination, optional subjects and some academic arrangements depend on the applicable CBSE scheme and the options offered by individual schools.",
+    "segs": [
+      {
+        "text": "The language combination, optional subjects and some academic arrangements depend on the applicable CBSE scheme and the options offered by individual schools."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "For syllabus information across other grades, you can also explore the CBSE syllabus for Classes 1 to 12.",
+    "segs": [
+      {
+        "text": "For syllabus information across other grades, you can also explore the"
+      },
+      {
+        "text": "CBSE syllabus for Classes 1 to 12",
+        "href": "/CBSE"
+      },
+      {
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "CBSE Class 9 Subjects and Curriculum Structure",
+    "segs": [
+      {
+        "text": "CBSE Class 9 Subjects and Curriculum Structure"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The CBSE Class 9 curriculum includes academic subjects, language learning and additional curricular areas. The current scheme for the 2026-27 Class IX batch identifies nine required subjects or curricular areas.",
+    "segs": [
+      {
+        "text": "The CBSE Class 9 curriculum includes academic subjects, language learning and additional curricular areas. The current scheme for the 2026-27 Class IX batch identifies nine required subjects or curricular areas."
+      }
+    ]
+  },
+  {
+    "type": "table",
+    "rows": [
+      [
+        "No.",
+        "Subject or curricular area"
+      ],
+      [
+        "1",
+        "Language 1 (R1)"
+      ],
+      [
+        "2",
+        "Language 2 (R2)"
+      ],
+      [
+        "3",
+        "Mathematics"
+      ],
+      [
+        "4",
+        "Science"
+      ],
+      [
+        "5",
+        "Social Science"
+      ],
+      [
+        "6",
+        "Language 3 (R3)"
+      ],
+      [
+        "7",
+        "Art Education"
+      ],
+      [
+        "8",
+        "Physical Education and Well-being"
+      ],
+      [
+        "9",
+        "Vocational Education (Skill Education)"
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students can also select one optional subject from the options notified by CBSE, subject to the applicable scheme.",
+    "segs": [
+      {
+        "text": "Students can also select one optional subject from the options notified by CBSE, subject to the applicable scheme."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Mathematics Advanced and Science Advanced are also available as optional pathways under the current Class IX scheme.",
+    "segs": [
+      {
+        "text": "Mathematics Advanced and Science Advanced are also available as optional pathways under the current Class IX scheme."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Important Information About the Current CBSE Scheme",
+    "segs": [
+      {
+        "text": "Important Information About the Current CBSE Scheme"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "For students studying in Class IX during the 2026-27 academic session:",
+    "segs": [
+      {
+        "text": "For students studying in Class IX during the 2026-27 academic session:"
+      }
+    ]
+  },
+  {
+    "type": "ul",
+    "items": [
+      [
+        {
+          "text": "Three language levels, R1, R2 and R3, form part of the prescribed scheme."
+        }
+      ],
+      [
+        {
+          "text": "Mathematics, Science and Social Science are required academic subjects."
+        }
+      ],
+      [
+        {
+          "text": "Art Education and Physical Education and Well-being are included as curricular areas."
+        }
+      ],
+      [
+        {
+          "text": "Vocational Education is compulsory. Students may fulfil this requirement through Kaushal Vikas or one of the 22 notified skill subjects."
+        }
+      ],
+      [
+        {
+          "text": "One additional optional subject may be selected from the CBSE-approved list."
+        }
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The October 2026 CBSE clarification also states that Individuals in Society and the CT and AI modules are not included in the scheme for this particular Class IX batch.",
+    "segs": [
+      {
+        "text": "The October 2026 CBSE clarification also states that Individuals in Society and the CT and AI modules are not included in the scheme for this particular Class IX batch."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students and parents should consult their school's current subject allocation and the official CBSE curriculum for the applicable session.",
+    "segs": [
+      {
+        "text": "Students and parents should consult their school's current subject allocation and the official CBSE curriculum for the applicable session."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 9 NCERT Textbooks and Subjects",
+    "segs": [
+      {
+        "text": "Class 9 NCERT Textbooks and Subjects"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The updated NCERT textbook series for Class 9 includes new books aligned with the National Curriculum Framework for School Education 2023.",
+    "segs": [
+      {
+        "text": "The updated NCERT textbook series for Class 9 includes new books aligned with the National Curriculum Framework for School Education 2023."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The following table identifies the main textbook references.",
+    "segs": [
+      {
+        "text": "The following table identifies the main textbook references."
+      }
+    ]
+  },
+  {
+    "type": "table",
+    "rows": [
+      [
+        "Subject",
+        "NCERT textbook"
+      ],
+      [
+        "English",
+        "Kaveri"
+      ],
+      [
+        "Hindi",
+        "Ganga"
+      ],
+      [
+        "Mathematics",
+        "Ganita Manjari, Parts I and II"
+      ],
+      [
+        "Science",
+        "Exploration"
+      ],
+      [
+        "Social Science",
+        "Understanding Society: India and Beyond, Parts I and II"
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Additional language textbooks depend on the languages selected by the school and the applicable NCERT or state textbook resources.",
+    "segs": [
+      {
+        "text": "Additional language textbooks depend on the languages selected by the school and the applicable NCERT or state textbook resources."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 9 English Syllabus",
+    "segs": [
+      {
+        "text": "Class 9 English Syllabus"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Kaveri is the new NCERT English textbook for Class 9. It replaces the older Beehive and Moments textbook structure.",
+    "segs": [
+      {
+        "text": "Kaveri is the new NCERT English textbook for Class 9. It replaces the older Beehive and Moments textbook structure."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The English curriculum develops reading comprehension, vocabulary, writing, communication and literary understanding through textbook lessons and language activities.",
+    "segs": [
+      {
+        "text": "The English curriculum develops reading comprehension, vocabulary, writing, communication and literary understanding through textbook lessons and language activities."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students should follow the chapters and exercises in the current Kaveri textbook and the relevant English curriculum prescribed for their language level.",
+    "segs": [
+      {
+        "text": "Students should follow the chapters and exercises in the current Kaveri textbook and the relevant English curriculum prescribed for their language level."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 9 Hindi Syllabus",
+    "segs": [
+      {
+        "text": "Class 9 Hindi Syllabus"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Ganga is the new NCERT Hindi textbook for Class 9. It replaces the previous Kshitij, Sparsh, Kritika and Sanchayan textbook structure.",
+    "segs": [
+      {
+        "text": "Ganga is the new NCERT Hindi textbook for Class 9. It replaces the previous Kshitij, Sparsh, Kritika and Sanchayan textbook structure."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students develop their Hindi language skills through literature, reading, comprehension, grammar and writing activities.",
+    "segs": [
+      {
+        "text": "Students develop their Hindi language skills through literature, reading, comprehension, grammar and writing activities."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The prescribed Hindi learning requirements depend on the language level selected under the school's CBSE language programme.",
+    "segs": [
+      {
+        "text": "The prescribed Hindi learning requirements depend on the language level selected under the school's CBSE language programme."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 9 Additional Languages",
+    "segs": [
+      {
+        "text": "Class 9 Additional Languages"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The CBSE curriculum provides language options at R1, R2 and R3 levels. The languages available to students depend on the CBSE-approved language list and the options offered by their schools.",
+    "segs": [
+      {
+        "text": "The CBSE curriculum provides language options at R1, R2 and R3 levels. The languages available to students depend on the CBSE-approved language list and the options offered by their schools."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students should confirm their selected language, prescribed textbook and learning requirements with their school.",
+    "segs": [
+      {
+        "text": "Students should confirm their selected language, prescribed textbook and learning requirements with their school."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 9 Mathematics Syllabus",
+    "segs": [
+      {
+        "text": "Class 9 Mathematics Syllabus"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The new NCERT Mathematics textbook for Class 9 is Ganita Manjari, which is divided into Parts I and II.",
+    "segs": [
+      {
+        "text": "The new NCERT Mathematics textbook for Class 9 is Ganita Manjari, which is divided into Parts I and II."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The CBSE Mathematics course is organised into six major units:",
+    "segs": [
+      {
+        "text": "The CBSE Mathematics course is organised into six major units:"
+      }
+    ]
+  },
+  {
+    "type": "ol",
+    "items": [
+      [
+        {
+          "text": "Number System"
+        }
+      ],
+      [
+        {
+          "text": "Algebra"
+        }
+      ],
+      [
+        {
+          "text": "Coordinate Geometry"
+        }
+      ],
+      [
+        {
+          "text": "Geometry"
+        }
+      ],
+      [
+        {
+          "text": "Mensuration"
+        }
+      ],
+      [
+        {
+          "text": "Statistics and Probability"
+        }
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "These units cover mathematical concepts, algebraic expressions, equations, geometric relationships, measurement and data analysis.",
+    "segs": [
+      {
+        "text": "These units cover mathematical concepts, algebraic expressions, equations, geometric relationships, measurement and data analysis."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Mathematics Advanced Option",
+    "segs": [
+      {
+        "text": "Mathematics Advanced Option"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "CBSE also provides an Advanced Mathematics pathway for students who select it under the applicable scheme.",
+    "segs": [
+      {
+        "text": "CBSE also provides an Advanced Mathematics pathway for students who select it under the applicable scheme."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students should check the relevant CBSE curriculum and school instructions to understand the differences between the Mathematics and Mathematics Advanced pathways.",
+    "segs": [
+      {
+        "text": "Students should check the relevant CBSE curriculum and school instructions to understand the differences between the Mathematics and Mathematics Advanced pathways."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Class 9 Maths Formulas and Practice",
+    "segs": [
+      {
+        "text": "Class 9 Maths Formulas and Practice"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students should revise important mathematical rules and practise applying them to different questions.",
+    "segs": [
+      {
+        "text": "Students should revise important mathematical rules and practise applying them to different questions."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Explore the Class 9 Maths formulas to find additional mathematical revision resources.",
+    "segs": [
+      {
+        "text": "Explore the"
+      },
+      {
+        "text": "Class 9 Maths formulas",
+        "href": "/MathsFormula/Maths-Formulas-For-Class-9"
+      },
+      {
+        "text": " to find additional mathematical revision resources."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 9 Science Syllabus",
+    "segs": [
+      {
+        "text": "Class 9 Science Syllabus"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Exploration is the new NCERT Science textbook for Class 9.",
+    "segs": [
+      {
+        "text": "Exploration is the new NCERT Science textbook for Class 9."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The revised Science curriculum focuses on understanding scientific concepts, connecting them with real-life situations and developing scientific reasoning through activities and investigations.",
+    "segs": [
+      {
+        "text": "The revised Science curriculum focuses on understanding scientific concepts, connecting them with real-life situations and developing scientific reasoning through activities and investigations."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students should use the current Exploration textbook and the CBSE Science curriculum as their references when preparing chapter-wise study plans.",
+    "segs": [
+      {
+        "text": "Students should use the current Exploration textbook and the CBSE Science curriculum as their references when preparing chapter-wise study plans."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Science Advanced Option",
+    "segs": [
+      {
+        "text": "Science Advanced Option"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Science Advanced is an optional pathway available under the current Class IX scheme.",
+    "segs": [
+      {
+        "text": "Science Advanced is an optional pathway available under the current Class IX scheme."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students should consult their school to understand the selection requirements and the applicable course material.",
+    "segs": [
+      {
+        "text": "Students should consult their school to understand the selection requirements and the applicable course material."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 9 Social Science Syllabus",
+    "segs": [
+      {
+        "text": "Class 9 Social Science Syllabus"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The new NCERT Social Science textbook for Class 9 is Understanding Society: India and Beyond, published in two parts.",
+    "segs": [
+      {
+        "text": "The new NCERT Social Science textbook for Class 9 is Understanding Society: India and Beyond, published in two parts."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The revised curriculum brings together learning about history, geography, society, governance and economic life within an integrated Social Science framework.",
+    "segs": [
+      {
+        "text": "The revised curriculum brings together learning about history, geography, society, governance and economic life within an integrated Social Science framework."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students should use both textbook parts and follow the current CBSE Social Science syllabus for their prescribed learning requirements.",
+    "segs": [
+      {
+        "text": "Students should use both textbook parts and follow the current CBSE Social Science syllabus for their prescribed learning requirements."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 9 Art Education",
+    "segs": [
+      {
+        "text": "Class 9 Art Education"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Art Education is an important curricular area that encourages students to explore creativity and different forms of artistic expression.",
+    "segs": [
+      {
+        "text": "Art Education is an important curricular area that encourages students to explore creativity and different forms of artistic expression."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Learning activities may involve visual arts, music, dance, theatre and other creative practices, depending on the school's programme.",
+    "segs": [
+      {
+        "text": "Learning activities may involve visual arts, music, dance, theatre and other creative practices, depending on the school's programme."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 9 Physical Education and Well-being",
+    "segs": [
+      {
+        "text": "Class 9 Physical Education and Well-being"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Physical Education and Well-being promotes fitness, physical activity, sports participation and healthy habits.",
+    "segs": [
+      {
+        "text": "Physical Education and Well-being promotes fitness, physical activity, sports participation and healthy habits."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students participate in activities designed to improve movement skills, coordination, teamwork and awareness of personal well-being.",
+    "segs": [
+      {
+        "text": "Students participate in activities designed to improve movement skills, coordination, teamwork and awareness of personal well-being."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 9 Vocational Education and Skill Subjects",
+    "segs": [
+      {
+        "text": "Class 9 Vocational Education and Skill Subjects"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Vocational Education is a compulsory curricular area under the current Class IX scheme.",
+    "segs": [
+      {
+        "text": "Vocational Education is a compulsory curricular area under the current Class IX scheme."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students can fulfil this requirement through Kaushal Vikas or one of the skill subjects notified by CBSE.",
+    "segs": [
+      {
+        "text": "Students can fulfil this requirement through Kaushal Vikas or one of the skill subjects notified by CBSE."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The skill education options include areas such as:",
+    "segs": [
+      {
+        "text": "The skill education options include areas such as:"
+      }
+    ]
+  },
+  {
+    "type": "ul",
+    "items": [
+      [
+        {
+          "text": "Information Technology"
+        }
+      ],
+      [
+        {
+          "text": "Retail"
+        }
+      ],
+      [
+        {
+          "text": "Automotive"
+        }
+      ],
+      [
+        {
+          "text": "Agriculture"
+        }
+      ],
+      [
+        {
+          "text": "Banking and Insurance"
+        }
+      ],
+      [
+        {
+          "text": "Health Care"
+        }
+      ],
+      [
+        {
+          "text": "Tourism"
+        }
+      ],
+      [
+        {
+          "text": "Beauty and Wellness"
+        }
+      ],
+      [
+        {
+          "text": "Data Science"
+        }
+      ],
+      [
+        {
+          "text": "Artificial Intelligence"
+        }
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The availability of individual subjects depends on the CBSE scheme and the facilities offered by the school.",
+    "segs": [
+      {
+        "text": "The availability of individual subjects depends on the CBSE scheme and the facilities offered by the school."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 9 Optional Subjects",
+    "segs": [
+      {
+        "text": "Class 9 Optional Subjects"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "CBSE provides additional subject choices alongside the required curricular areas.",
+    "segs": [
+      {
+        "text": "CBSE provides additional subject choices alongside the required curricular areas."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The available options include subjects such as:",
+    "segs": [
+      {
+        "text": "The available options include subjects such as:"
+      }
+    ]
+  },
+  {
+    "type": "ul",
+    "items": [
+      [
+        {
+          "text": "Computer Applications"
+        }
+      ],
+      [
+        {
+          "text": "Home Science"
+        }
+      ],
+      [
+        {
+          "text": "Painting"
+        }
+      ],
+      [
+        {
+          "text": "National Cadet Corps"
+        }
+      ],
+      [
+        {
+          "text": "Elements of Business"
+        }
+      ],
+      [
+        {
+          "text": "Elements of Book Keeping and Accountancy"
+        }
+      ],
+      [
+        {
+          "text": "Music subjects"
+        }
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students should refer to the current CBSE subject list and their school's available options before selecting an additional subject.",
+    "segs": [
+      {
+        "text": "Students should refer to the current CBSE subject list and their school's available options before selecting an additional subject."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Class 9 Study Materials and Practice Resources",
+    "segs": [
+      {
+        "text": "Class 9 Study Materials and Practice Resources"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Along with the prescribed textbooks, students can use supplementary learning resources to revise concepts and assess their understanding.",
+    "segs": [
+      {
+        "text": "Along with the prescribed textbooks, students can use supplementary learning resources to revise concepts and assess their understanding."
+      }
+    ]
+  },
+  {
+    "type": "ul",
+    "items": [
+      [
+        {
+          "text": "Mathematics revision:"
+        },
+        {
+          "text": " Review formulas and practise solving mathematical problems."
+        }
+      ],
+      [
+        {
+          "text": "Science learning:"
+        },
+        {
+          "text": " Revise concepts and work through textbook-based questions."
+        }
+      ],
+      [
+        {
+          "text": "Language development:"
+        },
+        {
+          "text": " Practise reading, grammar and written expression."
+        }
+      ],
+      [
+        {
+          "text": "Social Science revision:"
+        },
+        {
+          "text": " Organise chapter-wise notes and revise important concepts."
+        }
+      ],
+      [
+        {
+          "text": "Self-assessment:"
+        },
+        {
+          "text": " Attempt practice questions and quizzes to identify topics that require additional attention."
+        }
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Students can also test their knowledge through the Class 9 quiz.",
+    "segs": [
+      {
+        "text": "Students can also test their knowledge through the"
+      },
+      {
+        "text": "Class 9 quiz",
+        "href": "/Online-Quiz/Certification-Quiz-For-Class-9"
+      },
+      {
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "For additional syllabus resources, visit the CBSE syllabus.",
+    "segs": [
+      {
+        "text": "For additional syllabus resources, visit the"
+      },
+      {
+        "text": "CBSE syllabus",
+        "href": "/CBSE"
+      },
+      {
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Frequently Asked Questions",
+    "segs": [
+      {
+        "text": "Frequently Asked Questions"
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "What are the main subjects in CBSE Class 9?",
+    "segs": [
+      {
+        "text": "What are the main subjects in CBSE Class 9?"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The current Class IX scheme includes two compulsory language levels, Mathematics, Science, Social Science, a third language, Art Education, Physical Education and Well-being, and Vocational Education. One additional optional subject may also be selected under the applicable scheme.",
+    "segs": [
+      {
+        "text": "The current Class IX scheme includes two compulsory language levels, Mathematics, Science, Social Science, a third language, Art Education, Physical Education and Well-being, and Vocational Education. One additional optional subject may also be selected under the applicable scheme."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Which English book is used in Class 9?",
+    "segs": [
+      {
+        "text": "Which English book is used in Class 9?"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Kaveri is the new NCERT English textbook for Class 9.",
+    "segs": [
+      {
+        "text": "Kaveri is the new NCERT English textbook for Class 9."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Which Hindi book is used in Class 9?",
+    "segs": [
+      {
+        "text": "Which Hindi book is used in Class 9?"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Ganga is the new NCERT Hindi textbook for Class 9.",
+    "segs": [
+      {
+        "text": "Ganga is the new NCERT Hindi textbook for Class 9."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Which Mathematics book is used in Class 9?",
+    "segs": [
+      {
+        "text": "Which Mathematics book is used in Class 9?"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Ganita Manjari Parts I and II are the new NCERT Mathematics textbooks for Class 9.",
+    "segs": [
+      {
+        "text": "Ganita Manjari Parts I and II are the new NCERT Mathematics textbooks for Class 9."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Which Science book is used in Class 9?",
+    "segs": [
+      {
+        "text": "Which Science book is used in Class 9?"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Exploration is the new NCERT Science textbook for Class 9.",
+    "segs": [
+      {
+        "text": "Exploration is the new NCERT Science textbook for Class 9."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Which Social Science book is used in Class 9?",
+    "segs": [
+      {
+        "text": "Which Social Science book is used in Class 9?"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Understanding Society: India and Beyond is the new NCERT Social Science textbook for Class 9, published in two parts.",
+    "segs": [
+      {
+        "text": "Understanding Society: India and Beyond is the new NCERT Social Science textbook for Class 9, published in two parts."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Is Trigonometry included in Class 9 CBSE Mathematics?",
+    "segs": [
+      {
+        "text": "Is Trigonometry included in Class 9 CBSE Mathematics?"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The current Class IX Mathematics course structure does not list a separate Trigonometry unit or chapter. However, the curriculum's competency framework refers to the basic trigonometric functions. Students should follow the detailed syllabus and learning expectations applicable to their school.",
+    "segs": [
+      {
+        "text": "The current Class IX Mathematics course structure does not list a separate Trigonometry unit or chapter. However, the curriculum's competency framework refers to the basic trigonometric functions. Students should follow the detailed syllabus and learning expectations applicable to their school."
+      }
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Is Vocational Education compulsory in Class 9?",
+    "segs": [
+      {
+        "text": "Is Vocational Education compulsory in Class 9?"
+      }
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Yes. Under the 2026-27 Class IX scheme, Vocational Education is compulsory. Students may fulfil the requirement through Kaushal Vikas or one of the skill subjects notified by CBSE.",
+    "segs": [
+      {
+        "text": "Yes. Under the 2026-27 Class IX scheme, Vocational Education is compulsory. Students may fulfil the requirement through Kaushal Vikas or one of the skill subjects notified by CBSE."
+      }
+    ]
+  }
+];
 
-  useEffect(() => {
-    // Check session storage to see if the form has been filled
-    const hasFilledForm = sessionStorage.getItem("hasFilledForm") === "true";
-    setHasDownloaded(hasFilledForm);
-  }, []);
-
-  const handleDownloadClick = async (pdfUrl) => {
-    setSelectedPdf(pdfUrl);
-    if (!hasDownloaded) {
-      setIsModalOpen(true);
-    } else {
-      await downloadPdf(pdfUrl); // Download directly
-    }
-  };
-
-  const downloadPdf = async (url) => {
-    try {
-      const response = await fetch(url);
-      const blob = await response.blob();
-      const blobUrl = window.URL.createObjectURL(blob);
-
-      const link = document.createElement("a");
-      link.href = blobUrl;
-      link.download = url.split("/").pop();
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(blobUrl);
-    } catch (error) {
-      console.error("Download failed:", error);
-    }
-  };
-
-  const handleFormSubmit = (formData) => {
-    setIsModalOpen(false);
-    setHasDownloaded(true); // Update state
-
-    // Set session storage to indicate form has been filled
-    sessionStorage.setItem("hasFilledForm", "true");
-
-    // Trigger PDF download
-    downloadPdf(selectedPdf);
-  };
-
+export default function PageContent() {
   return (
-    <div className="font-Poppins">
-      <Navbar />
-      <div className="p-0 md:p-12  flex flex-col font-Poppins justify-center mt-12">
-        <div className="">
-          <h1 className=" p-4  text-2xl md:text-4xl mt-10 font-extrabold bg-black text-orange-500 shadow-orange-900 shadow-2xl  w-full md:w-[55%] rounded-lg text-center m-auto">
-            Class 9th{" "}
-          </h1>
-        </div>
-
-        <div className="flex flex-col md:flex-row gap-6">
-          <div className="w-full  flex flex-col gap-6 mt-8   text-center  pt-6">
-            <p className=" font-Poppins">
-              The CBSE Class 9 curriculum offers a foundational understanding of
-              core subjects, including Mathematics, Science, Social Science,
-              English, and Hindi. It emphasizes critical thinking and analytical
-              skills through algebra, geometry, physics, chemistry, biology,
-              history, and literature. Practical learning, projects, and
-              interactive activities are integral, promoting hands-on
-              understanding. The syllabus also includes co-curricular
-              activities, enhancing students' overall development. This
-              comprehensive approach prepares students for higher academic
-              challenges and fosters a well-rounded personality.
-            </p>
-            <p>
-              {" "}
-              The CBSE Class 9 curriculum encompasses a broad spectrum of
-              subjects, aiming to nurture students' intellectual and creative
-              faculties. In Mathematics, students delve into complex topics such
-              as polynomials, coordinate geometry, and trigonometry, fostering
-              problem-solving skills. Science is divided into Physics,
-              Chemistry, and Biology, where students explore concepts like laws
-              of motion, atomic structure, and the fundamentals of life
-              processes. Social Science covers History, Geography, Political
-              Science, and Economics, providing insights into historical events,
-              physical geography, governance, and economic principles. The
-              curriculum also includes two languages, English and Hindi,
-              enhancing communication skills through grammar, literature, and
-              composition. Additionally, the curriculum encourages co-curricular
-              activities and life skills, promoting overall personality
-              development. Practical experiments, projects, and assessments are
-              integral parts of the learning process, ensuring a hands-on
-              understanding of theoretical concepts. This holistic approach
-              prepares students for future academic pursuits and cultivates a
-              well-rounded personality.
-            </p>
-            <p>
-              The CBSE ninth-grade curriculum is designed to support students'
-              holistic development, balancing rigorous academic learning with
-              the enhancement of social, emotional, and physical skills. It lays
-              a solid foundation in core subjects such as Mathematics, Science,
-              and Social Science, while also nurturing creativity, critical
-              thinking, and practical skills. The curriculum aims to instill
-              confidence and competence, preparing students for the demands of
-              the 10th-grade board exams and future academic endeavors. Through
-              a comprehensive approach, it equips students with the necessary
-              tools to navigate the challenges of academic and personal life
-              effectively.
-            </p>
-          </div>
-        </div>
-        <div className="flex flex-col gap-5">
-          <p className="font-extrabold border-2 border-orange-500 p-4 mt-14 rounded-lg  text-center  w-full md:w-[40%] m-auto  text-2xl   bg-gradient-to-r from-gradient-start to-gradient-end bg-clip-text text-transparent  from-orange-500 to-red-600  ">
-            A Comprehensive Guide for Class 9{" "}
-          </p>
-          <p className="font-bold text-md  shadow-2xl text-white bg-gradient-to-r from-orange-600 to-orange-500    w-[55%] md:w-[13%] p-4 rounded-tl-lg rounded-tr-lg   mt-8 border-b-2 border-orange-800">
-            Class 9 English
-          </p>
-          <p className="text-center">
-            The English curriculum emphasizes language proficiency, literature
-            appreciation, and communication skills. Students study a variety of
-            literary genres, including prose, poetry, and drama, from both
-            Indian and international authors. The literature component enhances
-            critical thinking and interpretive skills, fostering an appreciation
-            for diverse literary traditions. The grammar section covers parts of
-            speech, tenses, active and passive voice, direct and indirect
-            speech, and more, focusing on correct language usage. Writing skills
-            include narrative, descriptive, expository, and persuasive writing,
-            as well as formal letter writing, reports, and articles. The
-            curriculum aims to develop comprehensive reading, writing,
-            listening, and speaking abilities.
-          </p>
-          <div className="flex flex-wrap gap-8 px-7 md:px-20">
-            <div className="list-disc text-[.9em] flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6 text-slate-800 text-center  ">
-                <ImBook className="text-orange-600" />
-                Beehive Book
-              </p>
-
-              <p className="font-bold  ml-6">[Prose]</p>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/The Fun They Had And The Road Not Taken.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>The
-                Fun They Had
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/The Sound of Music And Wind.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>The
-                Sound of Music
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/The Little Girl And Rain On The Roof.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span> The
-                Little Girl
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/A Truly Beautiful Mind And The Lake Isle Of Innisfree.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span> A
-                Truly Beautiful Mind
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/The Snake and The Mirror And A Legend Of The Northland.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span> The
-                Snake and The Mirror
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/My Childhood And No Men Are Foreign.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span> My
-                Childhood
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/Reach for the Top And On Killing A Tree.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>{" "}
-                Reach for the Top
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/Kathmandu AndA Slumber Did My Spirit Seal.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 8 :</span>
-                Kathmandu
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/If I Were You.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 9 :</span>If I
-                Were You
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <p className="font-bold  ml-6">[Poem]</p>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/The Fun They Had And The Road Not Taken.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>The
-                Road Not Taken
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/The Sound of Music And Wind.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>Wind
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/The Little Girl And Rain On The Roof.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>Rain
-                On The Roof
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/A Truly Beautiful Mind And The Lake Isle Of Innisfree.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>The
-                Lake Isle Of Innisfree{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/The Snake and The Mirror And A Legend Of The Northland.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>A
-                Legend Of The Northland{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/My Childhood And No Men Are Foreign.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span>No
-                Men Are Foreign
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/Reach for the Top And On Killing A Tree.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>On
-                Killing A Tree
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-1/Kathmandu AndA Slumber Did My Spirit Seal.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 8 :</span>A
-                Slumber Did My Spirit Seal
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6 text-slate-800 text-center  ">
-                <ImBook className="text-orange-600" />
-                Moments Book
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-2/The Lost Child.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>The
-                Lost Child
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-2/The Adventure Of Toto.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span> The
-                Adventure Of Toto
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-2/Iswaran The Storyteller.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>
-                Iswaran The Storyteller
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-2/In The Kingdom Of Fools.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span> In
-                The Kingdom Of Fools
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-2/The Happy Prince.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>The
-                Happy Prince
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-2/Weathering The Storm In Ersama.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span>
-                Weathering The Storm In Ersama
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-2/The Last Leaf.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>The
-                Last Leaf
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 English/Part-2/A House Is Not A Home.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 8 :</span> A
-                House Is Not A Home
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 English/Part-2/The Beggar.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 9 :</span> The
-                Beggar
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-
-              <p className="font-bold  ml-6 text-orange-500  ">
-                English grammer
-              </p>
-
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Tenses
-              </p>
-              <li className="ml-14">
-                Simple, continuous, perfect, and perfect continuous tenses
-                (present, past, and future)
-              </li>
-            </div>
-
-            <ol className="list-disc text-[0.9em] flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Modals
-              </p>
-              <li className="ml-14">
-                Usage of modals such as can, could, may, might, shall, should,
-                will, would, must, ought to, need, dare
-              </li>
-
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Subject-Verb Agreement
-              </p>
-              <li className="ml-14">
-                Rules and applications of subject-verb agreement
-              </li>
-
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Determiners
-              </p>
-              <li className="ml-14">
-                Articles (a, an, the), quantifiers (some, any, few, little,
-                many, much), demonstratives (this, that, these, those),
-                possessives (my, your, his, her, its, our, their), and
-                distributives (each, every, either, neither)
-              </li>
-
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Active and Passive Voice
-              </p>
-              <li className="ml-14">
-                Conversion of sentences from active to passive voice and vice
-                versa
-              </li>
-
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Reported Speech
-              </p>
-              <li className="ml-14">
-                Direct and indirect speech, changes in tense, pronouns, time
-                expressions, and reporting verbs
-              </li>
-
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Clauses
-              </p>
-              <li className="ml-14">
-                Types of clauses: noun, adjective, and adverbial clauses
-              </li>
-              <li className="ml-14">Relative clauses and relative pronouns</li>
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Prepositions
-              </p>
-              <li className="ml-14">
-                Usage of prepositions in different contexts (time, place,
-                movement, etc.)
-              </li>
-
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Conjunctions
-              </p>
-              <li className="ml-14">
-                Coordinating, subordinating, and correlative conjunctions
-              </li>
-
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Punctuation
-              </p>
-              <li className="ml-14">
-                Correct usage of punctuation marks: full stops, commas, question
-                marks, exclamation marks, apostrophes, quotation marks, colons,
-                semicolons, and parentheses
-              </li>
-
-              <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6  text-center  ">
-                Sentences and Transformation of Sentences
-              </p>
-              <li className="ml-14">
-                Types of sentences: declarative, interrogative, imperative,
-                exclamatory
-              </li>
-              <li className="ml-14">
-                Transformation of sentences: simple, compound, and complex
-                sentences; affirmative to negative; exclamatory to assertive;
-                interrogative to assertive
-              </li>
-            </ol>
-          </div>
-
-          <p className="font-bold text-md  shadow-2xl text-white bg-gradient-to-r from-orange-600 to-orange-500    w-[55%] md:w-[13%] p-4 rounded-tl-lg rounded-tr-lg   mt-8 border-b-2 border-orange-800">
-            Class 9 Hindi
-          </p>
-          <p className="text-center">
-            The Hindi curriculum encompasses literature, grammar, and writing
-            skills, promoting linguistic and cultural understanding. The
-            literature section includes classic and contemporary works, poetry,
-            and drama, offering insights into Indian literary heritage. The
-            grammar component covers complex topics like sentence structure,
-            punctuation, syntax, and vocabulary, enhancing language accuracy.
-            Writing tasks include essays, letters, reports, and creative
-            compositions, developing effective written communication skills. The
-            curriculum fosters a deep appreciation of Hindi literature and
-            enhances language proficiency.
-          </p>
-          <div className="flex flex-wrap gap-8 px-7 md:px-20">
-            <div className=" flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} />
-                Kshitij
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-1/दो बैलों की कथा.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>दो
-                बैलों की कथा
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Hindi/Part-1/ल्हासा की ओर.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>
-                ल्हासा की ओर
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-1/उपभोक्तावाद की संस्कृति.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>
-                उपभोक्तावाद की संस्कृति
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-1/साँवले सपनों की याद.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>{" "}
-                साँवले सपनों की याद
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-1/प्रेमचंद के फटे जूते.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>
-                प्रेमचंद के फटे जूते
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-1/मेरे बचपन के दिन.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span>मेरे
-                बचपन के दिन
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-1/साखियाँ एवं सबद.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>
-                साखियाँ एवं सबद
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Hindi/Part-1/वाख.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 8 :</span>वाख
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Hindi/Part-1/सवैये.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 9 :</span>सवैये
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-1/कैदी और कोकिला.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 10 :</span>{" "}
-                कैदी और कोकिला
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Hindi/Part-1/ग्राम श्री.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 11 :</span>
-                ग्राम श्री
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Hindi/Part-1/मेघ आए.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 12 :</span>मेघ
-                आए
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-1/बच्चे काम पर जा रहे हैं.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 13 :</span>
-                बच्चे काम पर जा रहे हैं
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} />
-                Sparsh
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-2/दुःख का अधिकार.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>दुःख
-                का अधिकार
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-2/एवरेस्ट मेरी शिखर यात्रा.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>
-                एवरेस्ट : मेरी शिखर यात्रा
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-2/तुम कब जाओगे, अतिथि.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>तुम
-                कब जाओगे, अतिथि
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-2/वैज्ञानिक चेतना के वाहक चन्द्र शेखर वेंकट रामन.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>
-                वैज्ञानिक चेतना के वाहक : चन्द्र शेखर वेंकट रामन
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-2/शक्र तारे के समान.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>शक्र
-                तारे के समान
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-2/अब कैसे छूटे राम नाम ऐसी लाल तुझ बिनु.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span>अब
-                कैसे छूटे राम नाम … ऐसी लाल तुझ बिनु …
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Hindi/Part-2/दोहे.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>दोहे
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Hindi/Part-2/गीत – अगीत.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 8 :</span> गीत
-                – अगीत
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Hindi/Part-2/अग्नि पथ.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 9 :</span>अग्नि
-                पथ
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-2/नए इलाके में खुशबू रचते हैं हाथ.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 10 :</span> नए
-                इलाके में … खुशबू रचते हैं हाथ
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} />
-                Kritika{" "}
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-3/इस जल प्रलय में.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span> इस
-                जल प्रलय में
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-3/मेरे संग की औरतें.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>मेरे
-                संग की औरतें
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Hindi/Part-3/रीढ़ की हड्डी.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span> रीढ़
-                की हड्डी
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} />
-                Sanchayan
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Hindi/Part-4/गिल्लू.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>{" "}
-                गिल्लू
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Hindi/Part-4/स्मृति.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>{" "}
-                स्मृति
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-4/कल्लू कुम्हार की उनाकोटी.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>{" "}
-                कल्लू कुम्हार की उनाकोटी
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Hindi/Part-4/मेरा छोटा-सा निजी पुस्तकालय.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>मेरा
-                छोटा-सा निजी पुस्तकालय
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <p className="ml-6 font-bold ">संज्ञा (Noun)</p>
-              <li className="ml-14 ">
-                प्रकार: Proper, Common, Abstract, Collective
-              </li>
-              <li className="ml-14 ">
-                गुण: Number (Singular/Plural), Gender (Masculine/Feminine), Case
-                (Subject/Object)
-              </li>
-              <li className="ml-14 ">
-                संज्ञा की विशेषताएँ: Usage in sentences
-              </li>
-            </div>
-            <ol className="list-disc text-[0.9em] flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <p className="ml-6 font-bold ">सर्वनाम (Pronoun)</p>
-              <li className="ml-14 ">
-                प्रकार: Personal, Demonstrative, Interrogative, Relative
-              </li>
-              <li className="ml-14 ">
-                उपयोग: Replacement of nouns, grammatical agreement
-              </li>
-              <p className="ml-6 font-bold "> क्रिया (Verb)</p>
-              <li className="ml-14 ">प्रकार: Transitive, Intransitive</li>
-              <li className="ml-14 ">काल: Present, Past, Future</li>
-              <li className="ml-14 ">रूप: Conjugation in different tenses</li>
-              <li className="ml-14 ">विधि: Usage in sentences</li>
-              <p className="ml-6 font-bold "> विशेषण (Adjective)</p>
-              <li className="ml-14 ">
-                प्रकार: Descriptive, Quantitative, Demonstrative
-              </li>
-              <li className="ml-14 ">
-                विवरण: Agreement with nouns, comparative and superlative forms
-              </li>
-              <p className="ml-6 font-bold "> विभक्ति (Case Endings)</p>
-              <li className="ml-14 ">
-                प्रकार: Subject, Object, Possessive, etc.
-              </li>
-              <li className="ml-14 ">उपयोग: Usage in different cases</li>
-              <p className="ml-6 font-bold "> संधि (Sandhi)</p>
-              <li className="ml-14 ">
-                प्रकार: स्वर संधि (Vowel Sandhi), व्यंजन संधि (Consonant
-                Sandhi), विसर्ग संधि (Visarga Sandhi)
-              </li>
-              <li className="ml-14 ">
-                उदाहरण और नियम: Rules for combining sounds
-              </li>
-              <p className="ml-6 font-bold ">समास (Compound Words)</p>
-              <li className="ml-14 ">
-                द्वंद्व समास (Dvandva Samas): Examples and usage
-              </li>
-              <li className="ml-14 ">
-                कर्मधारय समास (Karmadharay Samas): Examples and usage
-              </li>
-              <li className="ml-14 ">
-                बहुव्रीहि समास (Bahuvrihi Samas): Examples and usage
-              </li>
-              <li className="ml-14 ">
-                तत्पुरुष समास (Tatpurush Samas): Examples and usage
-              </li>
-              <p className="ml-6 font-bold "> वाक्य (Sentence)</p>
-              <li className="ml-14 ">
-                प्रकार: Declarative, Interrogative, Imperative, Exclamatory
-              </li>
-              <li className="ml-14 ">संरचना: Formation and structure</li>
-              <li className="ml-14 ">
-                वाक्य परिवर्तन: Transforming sentences (e.g., direct to indirect
-                speech)
-              </li>
-              <p className="ml-6 font-bold ">
-                उपसर्ग और प्रत्यय (Prefixes and Suffixes)
-              </p>
-              <li className="ml-14 ">
-                उपसर्ग: Common prefixes and their meanings
-              </li>
-              <li className="ml-14 ">
-                प्रत्यय: Common suffixes and their meanings
-              </li>
-              <li className="ml-14 ">
-                विभिन्न शब्दों में प्रयोग: Formation of new words
-              </li>
-              <p className="ml-6 font-bold ">
-                पठान सामग्री (Reading Comprehension)
-              </p>
-              <li className="ml-14 ">
-                Strategies for understanding and interpreting texts
-              </li>
-
-              <p className="ml-6 font-bold "> लेखन कौशल (Writing Skills)</p>
-              <li className="ml-14 ">
-                अधिकारिक लेखन: Essay writing, letter writing, and report writing
-              </li>
-            </ol>
-          </div>
-          <p className="font-bold text-md  shadow-2xl text-white bg-gradient-to-r from-orange-600 to-orange-500   w-[60%] md:w-[17%] p-4 rounded-tl-lg rounded-tr-lg   mt-8 border-b-2 border-orange-800">
-            Class 9 Mathematics
-          </p>
-          <p className="text-center">
-            The Mathematics curriculum for CBSE Class 9 is comprehensive and
-            builds a solid foundation for higher studies. It includes topics
-            such as Number Systems, where students explore real numbers,
-            irrational numbers, and their decimal expansions. Algebra introduces
-            polynomials, factorization, and linear equations in two variables,
-            developing algebraic manipulation skills. Geometry covers Euclidean
-            geometry, congruence of triangles, and coordinate geometry,
-            providing a basis for logical reasoning and spatial understanding.
-            Students also study Trigonometry, focusing on trigonometric ratios
-            and their applications, as well as Mensuration, dealing with the
-            surface areas and volumes of solids. Statistics and Probability
-            introduce data collection, organization, interpretation, and basic
-            probability concepts.
-          </p>
-          <div className="flex flex-wrap gap-8 px-7 md:px-20">
-            <div className=" flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} />
-                Mathematics
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Mathematics/Number systems.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>
-                Number systems{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Mathematics/Polynomials.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>
-                Polynomials{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Mathematics/Coordinate Geometry.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>
-                Coordinate Geometry{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Mathematics/Linear Equations in Two Variables.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>
-                Linear Equations in Two Variables{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Mathematics/Introduction to Euclid Geometry.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>{" "}
-                Introduction to Euclid Geometry{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-            </div>
-            <div className=" flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Mathematics/Lines and Angles.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span>{" "}
-                Lines and Angles{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Mathematics/Triangles.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>
-                Triangles{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Mathematics/Quadrilaterals.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 8 :</span>
-                Quadrilaterals{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Mathematics/Circles.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 9 :</span>
-                Circles{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Mathematics/Herons Formula.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 10 :</span>{" "}
-                Heron’s Formula{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Mathematics/Surface Areas and Volumes.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 11 :</span>
-                Surface Areas and Volumes{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Mathematics/Statistics.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 12 :</span>{" "}
-                Statistics{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-            </div>
-          </div>
-          <p className="font-bold text-md  shadow-2xl text-white bg-gradient-to-r from-orange-600 to-orange-500    w-[80%] md:w-[13%] p-4 rounded-tl-lg rounded-tr-lg   mt-8 border-b-2 border-orange-800">
-            Class 8 Science
-          </p>
-          <p className="text-center">
-            The Science curriculum is divided into three main branches: Physics,
-            Chemistry, and Biology, with a focus on conceptual understanding and
-            practical applications. In Physics, students learn about motion,
-            forces, laws of motion, gravitation, work, energy, and sound,
-            exploring fundamental physical principles. Chemistry covers the
-            structure of atoms, the periodic table, chemical bonding, and the
-            classification of elements, helping students understand matter and
-            its interactions. Biology focuses on the cellular basis of life,
-            tissues, diversity in living organisms, and natural resources,
-            providing insights into the biological world and environmental
-            conservation. Practical experiments and projects are integral,
-            fostering scientific inquiry and critical thinking.
-          </p>
-          <div className="flex flex-wrap gap-8 px-7 md:px-20">
-            <div className=" flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} />
-                Science
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Science/Matter in Our Surroundings.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>
-                Matter in Our Surroundings{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Science/Is Matter Around Us Pure.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span> Is
-                Matter Around Us Pure
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Science/Atoms and Molecules.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>Atoms
-                and Molecules{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Science/Structure of the Atom.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>
-                Structure of the Atom{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Science/The Fundamental Unit of Life.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>The
-                Fundamental Unit of Life{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-            </div>
-            <div className=" flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Science/Tissues.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span>
-                Tissues{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Science/Motion.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 7 :</span>{" "}
-                Motion{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Science/Force and Laws of Motion.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 8 :</span>{" "}
-                Force and Laws of Motion{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Science/Gravitation.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 9 :</span>{" "}
-                Gravitation{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Science/Work, Power And Energy.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 10 :</span>
-                Work, Power And Energy{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Science/Sound.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 11 :</span>{" "}
-                Sound{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Science/Improvement in Food Resources.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 12 :</span>{" "}
-                Improvement in Food Resources{" "}
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-            </div>
-          </div>
-          <p className="font-bold text-md  shadow-2xl text-white bg-gradient-to-r from-orange-600 to-orange-500   w-[80%] md:w-[17%] p-4 rounded-tl-lg rounded-tr-lg   mt-8 border-b-2 border-orange-800">
-            Class 8 Social Science{" "}
-          </p>
-          <p className="text-center">
-            Social Science comprises History, Geography, Political Science, and
-            Economics, offering a broad perspective on society and the world. In
-            History, students explore the French Revolution, the rise of
-            nationalism, and world wars, understanding historical events and
-            their impacts. Geography covers physical geography, including
-            India's physical features, climate, vegetation, and natural
-            resources, as well as population studies. Political Science
-            introduces democratic principles, the electoral process, and the
-            functioning of institutions, emphasizing the importance of
-            citizenship and governance. Economics provides an introduction to
-            basic economic concepts such as poverty, food security, and
-            sustainable development, helping students understand economic issues
-            and policies.
-          </p>
-          <div className="flex flex-wrap gap-8 px-7 mb-10  md:px-20">
-            <div className=" flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} />
-                Geography – Contemporary India I
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-1/India Size and Location.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>{" "}
-                India Size and Location
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-1/Physical Features of India.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>
-                Physical Features of India
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Sst/Part-1/Drainage.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>{" "}
-                Drainage
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Sst/Part-1/Climate.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>
-                Climate
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-1/Natural Vegetation and Wild Life.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>
-                Natural Vegetation and Wild Life
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick("https://learnosphere.in/public_pdf/Class-9 Sst/Part-1/Population.pdf")
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 6 :</span>
-                Population
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} />
-                Economics
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-2/The Story of Village Palampur.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>The
-                Story of Village Palampur
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-2/People as Resource.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>{" "}
-                People as Resource
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-2/Poverty as a Challenge.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>{" "}
-                Poverty as a Challenge
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-2/Food Security in India.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>Food
-                Security in India
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-            </div>
-            <div className=" flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} />
-                India and the Contemporary World - I
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-3/The French Revolution.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span>The
-                French Revolution
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-3/Socialism in Europe and the Russian Revolution.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>
-                Socialism in Europe and the Russian Revolution
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-3/Nazism and the Rise of Hitler.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>{" "}
-                Nazism and the Rise of Hitler
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-3/Forest Society and Colonialism.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>
-                Forest Society and Colonialism
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-3/Pastoralists in the Modern World.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>
-                Pastoralists in the Modern World
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <p className="font-bold text-black  flex items-center gap-1 text-[1.1em] ">
-                <FaBook className="text-orange-500 " size={20} /> Civics –
-                Democratic Politics I
-              </p>
-
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-4/What is Democracy Why Democracy.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 1 :</span> What
-                is Democracy? Why Democracy?
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-4/Constitutional Design.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 2 :</span>
-                Constitutional Design
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-4/Electoral Politics.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 3 :</span>
-                Electoral Politics
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-4/Working of Institutions.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 4 :</span>
-                Working of Institutions
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-              <a
-                className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-                onClick={() =>
-                  handleDownloadClick(
-                    "https://learnosphere.in/public_pdf/Class-9 Sst/Part-4/Democratic Rights.pdf"
-                  )
-                }
-              >
-                <span className="font-bold text-[1em]">Chapter - 5 :</span>
-                Democratic Rights
-                <MdDownload
-                  className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                  size={22}
-                />
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <Footer1 />
-      <Footer />
-      <DownloadFormModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onSubmit={handleFormSubmit}
-      />
-    </div>
+    <CbseSyllabusDocRenderer
+      h1={H1_TEXT}
+      blocks={CONTENT_BLOCKS}
+      topSlot={null}
+    />
   );
 }

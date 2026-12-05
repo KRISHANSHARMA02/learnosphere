@@ -17,6 +17,16 @@ const nextConfig = {
         destination: '/Mathematicstopic/square-root-of-7',
         permanent: true,
       },
+      {
+        source: '/Mathermaticstopic/:slug',
+        destination: '/Mathematicstopic/:slug',
+        permanent: true,
+      },
+      {
+        source: '/resources-and-support',
+        destination: '/resource-&-support',
+        permanent: true,
+      },
     ];
   },
   images: {

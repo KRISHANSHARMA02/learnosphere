@@ -17,13 +17,21 @@ import "aos/dist/aos.css";
 import FormSection from "@/components/FormGeneral";
 import PageNotFound from "@/app/not-found";
 import DynamicFAQSection from "@/components/DynamicFAQSection";
+import SquareRootOf7Content from "@/components/client/SquareRootOf7Content";
 
-const DataTable = ({ params }) => {
+const MathHeading = ({ text, className = "mb-2 text-slate-800 text-[1.4em] font-semibold", defaultTag = "h2" }) => {
+  if (!text) return null;
+  const isH3 = /^(?:\d+\.|\bChapter\b|\([a-z0-9]+\))/i.test(String(text).trim());
+  const Tag = isH3 ? "h3" : defaultTag;
+  return <Tag className={className}>{text}</Tag>;
+};
+
+const DataTable = ({ params, initialData = [] }) => {
   const routeParams = useParams();
   const [Class, setClass] = useState(null);
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [slug, setSlug] = useState(routeParams?.slug || "");  
+  const [slug, setSlug] = useState(params?.slug || routeParams?.slug || "");  
 
   useEffect(() => {
     if (routeParams?.slug) {
@@ -56,10 +64,10 @@ const DataTable = ({ params }) => {
     }
   }, []);
 
-  const [data, setData] = useState([]);
+  const [data, setData] = useState(initialData && initialData.length > 0 ? initialData : []);
 
   const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(initialData && initialData.length > 0 ? false : true);
 
   const [showButton, setShowButton] = useState(false);
 
@@ -75,6 +83,7 @@ const DataTable = ({ params }) => {
     AOS.init({ duration: 800, easing: "ease-in-out" }); // Initialize AOS with smooth settings
   }, []);
   useEffect(() => {
+    if (initialData && initialData.length > 0) return;
     const fetchData = async () => {
       try {
         setLoading(true);
@@ -183,7 +192,412 @@ const DataTable = ({ params }) => {
               />
             </div>
             {data.length > 0 ? (
-              data.map((item) => (
+              data.map((item) => {
+                const isPrimeFactorization =
+                  (slug && slug.toLowerCase().replace(/-+$/, "") === "prime-factorization") ||
+                  (item?.slug && item.slug.toLowerCase().replace(/-+$/, "") === "prime-factorization");
+
+                const isSquareRootOf7 =
+                  (slug && slug.toLowerCase().replace(/-+$/, "") === "square-root-of-7") ||
+                  (item?.slug && item.slug.toLowerCase().replace(/-+$/, "") === "square-root-of-7");
+
+                if (isSquareRootOf7) {
+                  return <SquareRootOf7Content key={item.id} item={item} slug={slug} />;
+                }
+
+                if (isPrimeFactorization) {
+                  return (
+                    <div key={item.id} className="mb-4">
+                      <h1 className="mb-2 p-4 text-white text-[1.4em] bg-orange-600 font-bold">
+                        {item.heading1}
+                      </h1>
+                      <Link href="https://sarvgyat.learnosphere.in/">
+                        <Image className="mt-3" src={Banner} alt="Sarvgyan Learnosphere Banner" />
+                      </Link>
+                      <p className="mb-2 mt-4 text-gray-800 whitespace-pre-line">{item.para1}</p>
+
+                      {/* Section: What Is Prime Factorization? */}
+                      <h2 className="mb-2 text-slate-800 text-[1.5em] font-semibold mt-6">
+                        {item.heading2}
+                      </h2>
+                      <p className="mb-2 mt-2 text-gray-800 whitespace-pre-line">{item.para2}</p>
+
+                      {/* Section: Prime Factorization Methods */}
+                      <h2 className="mb-2 text-slate-800 text-[1.4em] font-semibold mt-6">
+                        {item.heading3}
+                      </h2>
+                      <p className="mb-2 mt-2 text-gray-800 whitespace-pre-line">{item.para3}</p>
+
+                      {/* Section: 1. Prime Factorization by Division Method */}
+                      <h3 className="mb-2 text-slate-800 text-[1.25em] font-semibold mt-6">
+                        {item.heading4}
+                      </h3>
+                      <p className="mb-2 mt-2 text-gray-800 whitespace-pre-line">{item.para4}</p>
+
+                      {/* Example 60 */}
+                      <h4 className="mb-2 text-slate-800 text-[1.1em] font-semibold mt-4">
+                        {item.heading5}
+                      </h4>
+                      <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para5}</p>
+                      <div className="overflow-x-auto my-3">
+                        <table className="min-w-full bg-white border border-gray-300">
+                          <thead className="bg-orange-50">
+                            <tr>
+                              <th className="border border-slate-800 py-2 px-4 text-left font-semibold">Division</th>
+                              <th className="border border-slate-800 py-2 px-4 text-left font-semibold">Quotient</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr><td className="border border-slate-800 py-2 px-4">60 ÷ 2</td><td className="border border-slate-800 py-2 px-4">30</td></tr>
+                            <tr><td className="border border-slate-800 py-2 px-4">30 ÷ 2</td><td className="border border-slate-800 py-2 px-4">15</td></tr>
+                            <tr><td className="border border-slate-800 py-2 px-4">15 ÷ 3</td><td className="border border-slate-800 py-2 px-4">5</td></tr>
+                            <tr><td className="border border-slate-800 py-2 px-4">5 ÷ 5</td><td className="border border-slate-800 py-2 px-4">1</td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <p className="mb-2 mt-2 text-gray-800 whitespace-pre-line">
+                        The prime divisors are 2, 2, 3 and 5.{"\n"}
+                        Therefore:{"\n"}
+                        60 = 2 × 2 × 3 × 5{"\n\n"}
+                        In exponential form:{"\n"}
+                        60 = 2² × 3 × 5
+                      </p>
+
+                      {/* Example 460 */}
+                      <h4 className="mb-2 text-slate-800 text-[1.1em] font-semibold mt-6">
+                        {item.heading7}
+                      </h4>
+                      <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para7}</p>
+                      <div className="overflow-x-auto my-3">
+                        <table className="min-w-full bg-white border border-gray-300">
+                          <thead className="bg-orange-50">
+                            <tr>
+                              <th className="border border-slate-800 py-2 px-4 text-left font-semibold">Division</th>
+                              <th className="border border-slate-800 py-2 px-4 text-left font-semibold">Quotient</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr><td className="border border-slate-800 py-2 px-4">460 ÷ 2</td><td className="border border-slate-800 py-2 px-4">230</td></tr>
+                            <tr><td className="border border-slate-800 py-2 px-4">230 ÷ 2</td><td className="border border-slate-800 py-2 px-4">115</td></tr>
+                            <tr><td className="border border-slate-800 py-2 px-4">115 ÷ 5</td><td className="border border-slate-800 py-2 px-4">23</td></tr>
+                            <tr><td className="border border-slate-800 py-2 px-4">23 ÷ 23</td><td className="border border-slate-800 py-2 px-4">1</td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <p className="mb-2 mt-2 text-gray-800 whitespace-pre-line">
+                        Therefore:{"\n"}
+                        460 = 2 × 2 × 5 × 23{"\n\n"}
+                        In exponential form:{"\n"}
+                        460 = 2² × 5 × 23
+                      </p>
+
+                      {/* Section: 2. Prime Factorization by Factor Tree Method */}
+                      <h3 className="mb-2 text-slate-800 text-[1.25em] font-semibold mt-6">
+                        {item.heading8}
+                      </h3>
+                      <p className="mb-2 mt-2 text-gray-800 whitespace-pre-line">{item.para8}</p>
+
+                      {/* Section: Prime Factorization Solved Examples */}
+                      <h2 className="mb-2 text-slate-800 text-[1.4em] font-semibold mt-6">
+                        {item.heading9}
+                      </h2>
+                      <p className="mb-2 mt-2 text-gray-800 whitespace-pre-line">{item.para9}</p>
+
+                      <div className="space-y-4 mt-3">
+                        <div className="p-4 bg-white rounded-lg border border-gray-200 shadow-sm">
+                          <h4 className="font-semibold text-slate-900 mb-1">{item.heading10}</h4>
+                          <p className="text-gray-800 whitespace-pre-line">{item.para10}</p>
+                        </div>
+                        <div className="p-4 bg-white rounded-lg border border-gray-200 shadow-sm">
+                          <h4 className="font-semibold text-slate-900 mb-1">{item.heading11}</h4>
+                          <p className="text-gray-800 whitespace-pre-line">{item.para11}</p>
+                        </div>
+                        <div className="p-4 bg-white rounded-lg border border-gray-200 shadow-sm">
+                          <h4 className="font-semibold text-slate-900 mb-1">{item.heading12}</h4>
+                          <p className="text-gray-800 whitespace-pre-line">{item.para12}</p>
+                        </div>
+                        <div className="p-4 bg-white rounded-lg border border-gray-200 shadow-sm">
+                          <h4 className="font-semibold text-slate-900 mb-1">{item.heading13}</h4>
+                          <p className="text-gray-800 whitespace-pre-line">{item.para13}</p>
+                        </div>
+                        <div className="p-4 bg-white rounded-lg border border-gray-200 shadow-sm">
+                          <h4 className="font-semibold text-slate-900 mb-1">{item.heading14}</h4>
+                          <p className="text-gray-800 whitespace-pre-line">{item.para14}</p>
+                        </div>
+                      </div>
+
+                      {/* Section: Difference Between the Division Method and Factor Tree Method */}
+                      <h2 className="mb-2 text-slate-800 text-[1.4em] font-semibold mt-6">
+                        {item.heading15}
+                      </h2>
+                      <div className="overflow-x-auto my-3">
+                        <table className="min-w-full bg-white border border-gray-300">
+                          <thead className="bg-orange-50">
+                            <tr>
+                              <th className="border border-slate-800 py-2 px-4 text-left font-semibold">Division method</th>
+                              <th className="border border-slate-800 py-2 px-4 text-left font-semibold">Factor tree method</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td className="border border-slate-800 py-2 px-4 align-top">Divides the number repeatedly by prime numbers</td>
+                              <td className="border border-slate-800 py-2 px-4 align-top">Splits the number into pairs of factors</td>
+                            </tr>
+                            <tr>
+                              <td className="border border-slate-800 py-2 px-4 align-top">Continues until the quotient becomes 1</td>
+                              <td className="border border-slate-800 py-2 px-4 align-top">Continues until all final factors are prime</td>
+                            </tr>
+                            <tr>
+                              <td className="border border-slate-800 py-2 px-4 align-top">Prime divisors are collected during division</td>
+                              <td className="border border-slate-800 py-2 px-4 align-top">Prime factors are collected at the ends of the branches</td>
+                            </tr>
+                            <tr>
+                              <td className="border border-slate-800 py-2 px-4 align-top">Useful for systematic step-by-step calculations</td>
+                              <td className="border border-slate-800 py-2 px-4 align-top">Useful for visually understanding how a number breaks down</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <p className="mb-2 mt-2 text-gray-800 font-medium">{item.para15}</p>
+
+                      {/* Section: How Is Prime Factorization Used to Find HCF and LCM? */}
+                      <h2 className="mb-2 text-slate-800 text-[1.4em] font-semibold mt-6">
+                        {item.heading16}
+                      </h2>
+                      <p className="mb-2 mt-2 text-gray-800 whitespace-pre-line">{item.para16}</p>
+
+                      {/* Section: Practice Questions on Prime Factorization */}
+                      <h2 className="mb-2 text-slate-800 text-[1.4em] font-semibold mt-6">
+                        {item.heading17}
+                      </h2>
+                      <p className="mb-2 mt-2 text-gray-800 whitespace-pre-line">{item.para17}</p>
+
+                      {/* Section: Explore More CBSE Mathematics Topics */}
+                      <h2 className="mb-2 font-semibold text-orange-600 text-[1.2em] mt-6">
+                        {item.heading49}
+                      </h2>
+                      <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">
+                        {item.para49}
+                      </p>
+                      <div className="mt-4 mb-6">
+                        <Link
+                          href="/MathsFormula"
+                          role="button"
+                          className="inline-block bg-orange-600 hover:bg-orange-700 text-white font-semibold px-6 py-2.5 rounded-lg shadow transition-colors duration-200 text-center"
+                        >
+                          Explore All Topics
+                        </Link>
+                      </div>
+
+                      {/* Dynamic FAQs */}
+                      <DynamicFAQSection slug={slug} />
+
+                      {/* Conclusion */}
+                      <div className="mt-6 mb-4 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                        <h2 className="mb-2 font-bold text-slate-800 text-[1.2em]">Conclusion</h2>
+                        <p className="text-gray-800 whitespace-pre-line leading-relaxed">
+                          Prime factorization helps students understand the relationship between prime numbers and composite numbers. The division method provides a systematic way to find prime factors, while the factor tree method makes the process easier to visualise.{"\n\n"}
+                          Practising both methods with different numbers will help students improve their calculation skills and understand how prime factorization is used in HCF and LCM problems.
+                        </p>
+                      </div>
+
+                      {/* Maths Related Links */}
+                      <div className="flex flex-col mt-5 border border-slate-800 rounded-lg p-1">
+                        <h2 className="font-bold text-[1em] p-2">{item.heading6}</h2>
+                        {item.list3 && item.list3.length > 0 && (
+                          <ol className="flex flex-wrap gap-2 w-full text-[.8em] p-4 text-orange-600 mb-2">
+                            {item.list3.map((listItem, index) => (
+                              <li
+                                key={index}
+                                className="mb-1 w-[48%] bg-gray-200 rounded-lg font-semibold hover:bg-orange-600 hover:text-white hover:font-bold transition-all ease-in-out duration-150"
+                              >
+                                <Link
+                                  href={`/Mathematicstopic/${encodeURIComponent(listItem.toLowerCase().replace(/\s+/g, "-"))}`}
+                                  className="block w-full h-full p-4"
+                                >
+                                  {listItem}
+                                </Link>
+                              </li>
+                            ))}
+                          </ol>
+                        )}
+                      </div>
+                    </div>
+                  );
+                }
+
+                if (item?.para70 && Array.isArray(item.para70.sections)) {
+                  const structured = item.para70;
+                  return (
+                    <div key={item.id} className="mb-4">
+                      <h1 className="mb-2 p-4 text-white text-[1.4em] bg-orange-600 font-bold rounded-lg shadow-sm">
+                        {item.heading1}
+                      </h1>
+                      <Link href="https://sarvgyat.learnosphere.in/">
+                        <Image className="mt-3" src={Banner} alt="" />
+                      </Link>
+                      {item.para1 && (
+                        <p className="mb-4 mt-4 text-gray-800 whitespace-pre-line leading-relaxed">
+                          {item.para1}
+                        </p>
+                      )}
+
+                      {structured.sections.map((sec, sIdx) => (
+                        <div key={sIdx} className="mt-6">
+                          {sec.heading && (
+                            <h2 className="mb-2 text-slate-800 text-[1.4em] font-semibold">
+                              {sec.heading}
+                            </h2>
+                          )}
+                          {sec.paragraphs?.map((p, pIdx) => (
+                            <p key={pIdx} className="mb-2 text-gray-800 leading-relaxed">
+                              {p}
+                            </p>
+                          ))}
+                          {sec.list?.length > 0 && (
+                            <ul className="list-disc pl-6 my-2 space-y-1 text-gray-800">
+                              {sec.list.map((li, lIdx) => (
+                                <li key={lIdx}>{li}</li>
+                              ))}
+                            </ul>
+                          )}
+                          {sec.orderedList?.length > 0 && (
+                            <ol className="list-decimal pl-6 my-2 space-y-1 text-gray-800">
+                              {sec.orderedList.map((li, oIdx) => (
+                                <li key={oIdx}>{li}</li>
+                              ))}
+                            </ol>
+                          )}
+                          {sec.tables?.map((tbl, tIdx) => (
+                            <div key={tIdx} className="overflow-x-auto my-3">
+                              <table className="min-w-full bg-white border border-gray-300">
+                                {tbl.length > 0 && (
+                                  <thead className="bg-orange-50">
+                                    <tr>
+                                      {tbl[0].map((cell, cIdx) => (
+                                        <th key={cIdx} className="border border-slate-800 py-2 px-4 text-left font-semibold">
+                                          {cell}
+                                        </th>
+                                      ))}
+                                    </tr>
+                                  </thead>
+                                )}
+                                <tbody>
+                                  {tbl.slice(1).map((row, rIdx) => (
+                                    <tr key={rIdx}>
+                                      {row.map((cell, cIdx) => (
+                                        <td key={cIdx} className="border border-slate-800 py-2 px-4 align-top">
+                                          {cell}
+                                        </td>
+                                      ))}
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          ))}
+                          {sec.subsections?.map((sub, subIdx) => (
+                            <div key={subIdx} className="mt-4">
+                              {sub.heading && (
+                                <h3 className="mb-2 text-slate-800 text-[1.15em] font-semibold">
+                                  {sub.heading}
+                                </h3>
+                              )}
+                              {sub.paragraphs?.map((p, pIdx) => (
+                                <p key={pIdx} className="mb-2 text-gray-800 leading-relaxed">
+                                  {p}
+                                </p>
+                              ))}
+                              {sub.list?.length > 0 && (
+                                <ul className="list-disc pl-6 my-2 space-y-1 text-gray-800">
+                                  {sub.list.map((li, lIdx) => (
+                                    <li key={lIdx}>{li}</li>
+                                  ))}
+                                </ul>
+                              )}
+                              {sub.orderedList?.length > 0 && (
+                                <ol className="list-decimal pl-6 my-2 space-y-1 text-gray-800">
+                                  {sub.orderedList.map((li, oIdx) => (
+                                    <li key={oIdx}>{li}</li>
+                                  ))}
+                                </ol>
+                              )}
+                              {sub.tables?.map((tbl, tIdx) => (
+                                <div key={tIdx} className="overflow-x-auto my-3">
+                                  <table className="min-w-full bg-white border border-gray-300">
+                                    {tbl.length > 0 && (
+                                      <thead className="bg-orange-50">
+                                        <tr>
+                                          {tbl[0].map((cell, cIdx) => (
+                                            <th key={cIdx} className="border border-slate-800 py-2 px-4 text-left font-semibold">
+                                              {cell}
+                                            </th>
+                                          ))}
+                                        </tr>
+                                      </thead>
+                                    )}
+                                    <tbody>
+                                      {tbl.slice(1).map((row, rIdx) => (
+                                        <tr key={rIdx}>
+                                          {row.map((cell, cIdx) => (
+                                            <td key={cIdx} className="border border-slate-800 py-2 px-4 align-top">
+                                              {cell}
+                                            </td>
+                                          ))}
+                                        </tr>
+                                      ))}
+                                    </tbody>
+                                  </table>
+                                </div>
+                              ))}
+                            </div>
+                          ))}
+                        </div>
+                      ))}
+
+                      {Array.isArray(structured.faqs) && structured.faqs.length > 0 && (
+                        <div className="mt-8">
+                          <h2 className="mb-3 text-slate-800 text-[1.4em] font-semibold">
+                            Frequently Asked Questions
+                          </h2>
+                          <div className="space-y-4">
+                            {structured.faqs.map((faq, fIdx) => (
+                              <div key={fIdx} className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                                <h3 className="font-semibold text-slate-900 mb-1">
+                                  {faq.question}
+                                </h3>
+                                <p className="text-gray-700 whitespace-pre-line">{faq.answer}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {item.list3 && item.list3.length > 0 && (
+                        <div className="flex flex-col mt-6 border border-slate-800 rounded-lg p-1">
+                          <h2 className="font-bold text-[1em] p-2">Related Topics</h2>
+                          <ol className="flex flex-wrap gap-2 w-full text-[.8em] p-4 text-orange-600 mb-2">
+                            {item.list3.map((listItem, index) => (
+                              <li
+                                key={index}
+                                className="mb-1 w-[48%] bg-gray-200 rounded-lg font-semibold hover:bg-orange-600 hover:text-white hover:font-bold transition-all ease-in-out duration-150"
+                              >
+                                <Link
+                                  href={`/Mathematicstopic/${encodeURIComponent(listItem.toLowerCase().replace(/\s+/g, "-"))}`}
+                                  className="block w-full h-full p-4"
+                                >
+                                  {listItem}
+                                </Link>
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
+                return (
                 <div key={item.id} className="mb-4">
                   <h1 className="mb-2 p-4 text-white text-[1.4em] bg-orange-600 font-bold">
                     {item.heading1}
@@ -232,9 +646,7 @@ const DataTable = ({ params }) => {
                     </div>
                   )}
 
-                  <h1 className="mb-2 text-slate-800 text-[1.5em]">
-                    {item.heading2}
-                  </h1>
+                  <MathHeading text={item.heading2} className="mb-2 text-slate-800 text-[1.5em]" />
                   <p className="mb-2 mt-4 text-gray-800 whitespace-pre-line">{item.para2}</p>
 
                   {item.list2 && item.list2.length > 0 && (
@@ -264,9 +676,7 @@ const DataTable = ({ params }) => {
                     </div>
                   )}
 
-                  <h1 className=" text-slate-800 mt-4 text-[1.3em]">
-                    {item.heading3}
-                  </h1>
+                  <MathHeading text={item.heading3} className=" text-slate-800 mt-4 text-[1.3em]" />
                   <p className="mb-2 mt-2 text-gray-800 whitespace-pre-line">{item.para3}</p>
 
                   {item.anotherField1 && item.anotherField1.length > 0 && (
@@ -311,9 +721,7 @@ const DataTable = ({ params }) => {
                   )}
 
 
-                  <h1 className=" text-slate-800 text-[1.2em]">
-                    {item.heading4}
-                  </h1>
+                  <MathHeading text={item.heading4} className=" text-slate-800 text-[1.2em]" />
                   <p className="mt-4">{item.para4}</p>
 
                   {item.list4 && item.list4.length > 0 && (
@@ -343,9 +751,7 @@ const DataTable = ({ params }) => {
                     </div>
                   )}
 
-                  <h1 className="mb-2 text-slate-800 mt-2 text-[1.5em]">
-                    {item.heading5}
-                  </h1>
+                  <MathHeading text={item.heading5} className="mb-2 text-slate-800 mt-2 text-[1.5em]" />
                   <p className="mb-2 mt-4 text-gray-800 whitespace-pre-line">{item.para5}</p>
 
                   {item.list5 && item.list5.length > 0 && (
@@ -360,9 +766,7 @@ const DataTable = ({ params }) => {
                     </div>
                   )}
 
-                  <h1 className="mb-2 text-slate-800 text-[1.5em]">
-                    {item.heading7}
-                  </h1>
+                  <MathHeading text={item.heading7} className="mb-2 text-slate-800 text-[1.5em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para7}</p>
 
                   {item.imageUrls3 && item.imageUrls3.length > 0 && (
@@ -421,9 +825,7 @@ const DataTable = ({ params }) => {
                   )}
 
 
-                  <h1 className="mb-1 text-slate-800 mt-2  text-[1.5em]">
-                    {item.heading8}
-                  </h1>
+                  <MathHeading text={item.heading8} className="mb-1 text-slate-800 mt-2  text-[1.5em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para8}</p>
                   {item.list7 && item.list7.length > 0 && (
                     <div className="p-4 border border-gray-300 rounded-lg">
@@ -438,9 +840,7 @@ const DataTable = ({ params }) => {
                   )}
 
 
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading9}
-                  </h1>
+                  <MathHeading text={item.heading9} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para9}</p>
                   {item.list8 && item.list8.length > 0 && (
                     <div className="p-4 border border-gray-300 rounded-lg">
@@ -469,9 +869,7 @@ const DataTable = ({ params }) => {
                     </div>
                   )}
 
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading10}
-                  </h1>
+                  <MathHeading text={item.heading10} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para10}</p>
                   {/*border para*/}
                   {item.para6 > 0 && (
@@ -489,9 +887,7 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading11}
-                  </h1>
+                  <MathHeading text={item.heading11} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para11}</p>
 
 
@@ -508,9 +904,7 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading12}
-                  </h1>
+                  <MathHeading text={item.heading12} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para12}</p>
                   {item.imageUrls5 && item.imageUrls5.length > 0 && (
                     <div className="flex gap-4 mt-4">
@@ -527,13 +921,9 @@ const DataTable = ({ params }) => {
                     </div>
                   )}
 
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading13}
-                  </h1>
+                  <MathHeading text={item.heading13} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para13}</p>
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading14}
-                  </h1>
+                  <MathHeading text={item.heading14} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para14}</p>
                   {item.list11 && item.list11.length > 0 && (
                     <div className="p-4 border border-gray-300 rounded-lg">
@@ -561,9 +951,7 @@ const DataTable = ({ params }) => {
                       ))}
                     </div>
                   )}
-                  <h1 className="mb-2 mt-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading15}
-                  </h1>
+                  <MathHeading text={item.heading15} className="mb-2 mt-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para15}</p>
                   {item.imageUrls7 && item.imageUrls7.length > 0 && (
                     <div className="flex gap-4 mt-4">
@@ -591,9 +979,7 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 mt-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading16}
-                  </h1>
+                  <MathHeading text={item.heading16} className="mb-2 mt-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para16}</p>
                   {item.para59 > 0 && (
 
@@ -626,9 +1012,7 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading17}
-                  </h1>
+                  <MathHeading text={item.heading17} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para17}</p>
 
                   <div className="grid gap-4">
@@ -685,9 +1069,7 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading18}
-                  </h1>
+                  <MathHeading text={item.heading18} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para18}</p>
                   {item.para57 > 0 && (
 
@@ -720,9 +1102,7 @@ const DataTable = ({ params }) => {
                       ))}
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading19}
-                  </h1>
+                  <MathHeading text={item.heading19} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para19}</p>
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para63}</p>
 
@@ -752,13 +1132,9 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading20}
-                  </h1>
+                  <MathHeading text={item.heading20} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para20}</p>
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading21}
-                  </h1>
+                  <MathHeading text={item.heading21} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para21}</p>
 
                   {item.list16 && item.list16.length > 0 && (
@@ -772,9 +1148,7 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading22}
-                  </h1>
+                  <MathHeading text={item.heading22} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para22}</p>
                   {item.list37 && item.list37.length > 0 && (
                     <div className=" rounded-lg">
@@ -787,13 +1161,9 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading23}
-                  </h1>
+                  <MathHeading text={item.heading23} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para23}</p>
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading24}
-                  </h1>
+                  <MathHeading text={item.heading24} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para24}</p>
                   {item.list17 && item.list17.length > 0 && (
                     <div className="p-4 border border-gray-300 rounded-lg">
@@ -861,9 +1231,7 @@ const DataTable = ({ params }) => {
 
 
 
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading25}
-                  </h1>
+                  <MathHeading text={item.heading25} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para25}</p>
                   {item.imageUrls11 && item.imageUrls11.length > 0 && (
                     <div className="flex gap-4 mt-4">
@@ -879,13 +1247,9 @@ const DataTable = ({ params }) => {
                       ))}
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading26}
-                  </h1>
+                  <MathHeading text={item.heading26} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para26}</p>
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading27}
-                  </h1>
+                  <MathHeading text={item.heading27} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para27}</p>
 
                   {item.list18 && item.list18.length > 0 && (
@@ -899,9 +1263,7 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading28}
-                  </h1>
+                  <MathHeading text={item.heading28} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para28}</p>
                   {item.imageUrls12 && item.imageUrls12.length > 0 && (
                     <div className="flex gap-4 mt-4">
@@ -970,13 +1332,9 @@ const DataTable = ({ params }) => {
 
 
 
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading29}
-                  </h1>
+                  <MathHeading text={item.heading29} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para29}</p>
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading30}
-                  </h1>
+                  <MathHeading text={item.heading30} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para30}</p>
                   {item.imageUrls13 && item.imageUrls13.length > 0 && (
                     <div className="flex gap-4 mt-4">
@@ -1003,9 +1361,7 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 mt-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading31}
-                  </h1>
+                  <MathHeading text={item.heading31} className="mb-2 mt-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para31}</p>
 
                   {item.list38 && item.list38.length > 0 && (
@@ -1097,9 +1453,7 @@ const DataTable = ({ params }) => {
 
 
 
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading32}
-                  </h1>
+                  <MathHeading text={item.heading32} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para32}</p>
 
                   {item.list27 && item.list27.length > 0 && (
@@ -1113,9 +1467,7 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading33}
-                  </h1>
+                  <MathHeading text={item.heading33} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para33}</p>
                   {item.list39 && item.list39.length > 0 && (
                     <div className=" rounded-lg">
@@ -1141,13 +1493,9 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading34}
-                  </h1>
+                  <MathHeading text={item.heading34} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para34}</p>
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading35}
-                  </h1>
+                  <MathHeading text={item.heading35} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para35}</p>
                   {item.imageUrls15 && item.imageUrls15.length > 0 && (
                     <div className="flex gap-4 mt-4">
@@ -1215,9 +1563,7 @@ const DataTable = ({ params }) => {
                   </div>
 
 
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading36}
-                  </h1>
+                  <MathHeading text={item.heading36} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para36}</p>
 
                   <div className="grid gap-4">
@@ -1295,13 +1641,9 @@ const DataTable = ({ params }) => {
                       ))}
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading37}
-                  </h1>
+                  <MathHeading text={item.heading37} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para37}</p>
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading38}
-                  </h1>
+                  <MathHeading text={item.heading38} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para38}</p>
                   {item.list22 && item.list22.length > 0 && (
                     <div className="p-4 border border-gray-300 rounded-lg">
@@ -1340,13 +1682,9 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading39}
-                  </h1>
+                  <MathHeading text={item.heading39} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para39}</p>
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading40}
-                  </h1>
+                  <MathHeading text={item.heading40} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para40}</p>
 
                   {item.imageUrls18 && item.imageUrls18.length > 0 && (
@@ -1386,13 +1724,9 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading41}
-                  </h1>
+                  <MathHeading text={item.heading41} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para41}</p>
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading42}
-                  </h1>
+                  <MathHeading text={item.heading42} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para42}</p>
 
                   {item.imageUrls19 && item.imageUrls19.length > 0 && (
@@ -1421,9 +1755,7 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading43}
-                  </h1>
+                  <MathHeading text={item.heading43} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para43}</p>
 
                   {item.list31 && item.list31.length > 0 && (
@@ -1437,9 +1769,7 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading44}
-                  </h1>
+                  <MathHeading text={item.heading44} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para44}</p>
                   {item.list32 && item.list32.length > 0 && (
                     <div className=" rounded-lg">
@@ -1452,9 +1782,7 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading45}
-                  </h1>
+                  <MathHeading text={item.heading45} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para45}</p>
                   {item.list24 && item.list24.length > 0 && (
                     <div className="p-4 border border-gray-300 rounded-lg">
@@ -1531,9 +1859,7 @@ const DataTable = ({ params }) => {
 
 
 
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading46}
-                  </h1>
+                  <MathHeading text={item.heading46} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para46}</p>
                   {item.list34 && item.list34.length > 0 && (
                     <div className=" rounded-lg">
@@ -1561,9 +1887,7 @@ const DataTable = ({ params }) => {
                       ))}
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading47}
-                  </h1>
+                  <MathHeading text={item.heading47} className="mb-2 font-semibold text-orange-600 text-[1em]" />
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para47}</p>
                   {item.list35 && item.list35.length > 0 && (
                     <div className=" rounded-lg">
@@ -1576,9 +1900,7 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading48}
-                  </h1>
+                  <MathHeading text={item.heading48} className="mb-2 font-semibold text-orange-600 text-[1em]" />
 
                   <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para48}</p>
                   {item.list36 && item.list36.length > 0 && (
@@ -1592,28 +1914,59 @@ const DataTable = ({ params }) => {
                       </ol>
                     </div>
                   )}
-                  <h1 className="mb-2 font-semibold text-orange-600 text-[1em]">
-                    {item.heading49}
-                  </h1>
-                  <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para49}</p>
+                  <MathHeading text={item.heading49} className="mb-2 font-semibold text-orange-600 text-[1em]" />
+                  {item.para49 && (
+                    <div>
+                      {item.para49.split("\n\n").map((paragraph, pIdx) => {
+                        let text = paragraph;
+                        if (
+                          text.includes("Explore more CBSE mathematics topics for Classes 6 to 12 to strengthen your understanding")
+                        ) {
+                          text =
+                            "To understand other mathematical concepts and study related topics, explore our guide to CBSE mathematics topics for Classes 6 to 12.";
+                        }
+                        const targetPhrase = "CBSE mathematics topics for Classes 6 to 12";
+
+                        if (text.includes(targetPhrase)) {
+                          const parts = text.split(targetPhrase);
+                          return (
+                            <p key={pIdx} className="mb-2 mt-1 text-gray-800 whitespace-pre-line">
+                              {parts[0]}
+                              <Link
+                                href="/MathsFormula"
+                                className="text-orange-600 hover:text-orange-700 hover:underline transition-colors font-medium"
+                              >
+                                {targetPhrase}
+                              </Link>
+                              {parts.slice(1).join(targetPhrase)}
+                            </p>
+                          );
+                        }
+
+                        return (
+                          <p key={pIdx} className="mb-2 mt-1 text-gray-800 whitespace-pre-line">
+                            {text}
+                          </p>
+                        );
+                      })}
+                    </div>
+                  )}
 
 
 
                   {item.heading50 && (
                     <div>
-                      <h1 className="mb-2 font-bold text-black text-[1.3em]">
-                        {item.heading50}
-                      </h1>
+                      <MathHeading text={item.heading50} className="mb-2 font-bold text-black text-[1.3em]" />
                       <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para50}</p>
-                      {item.heading51 && <h1 className="mb-2 font-semibold text-black text-[1em]">{item.heading51}</h1>}
+                      {item.heading51 && <MathHeading text={item.heading51} className="mb-2 font-semibold text-black text-[1em]" />}
                       {item.para51 && <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para51}</p>}
-                      {item.heading52 && <h1 className="mb-2 font-semibold text-black text-[1em]">{item.heading52}</h1>}
+                      {item.heading52 && <MathHeading text={item.heading52} className="mb-2 font-semibold text-black text-[1em]" />}
                       {item.para52 && <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para52}</p>}
-                      {item.heading53 && <h1 className="mb-2 font-semibold text-black text-[1em]">{item.heading53}</h1>}
+                      {item.heading53 && <MathHeading text={item.heading53} className="mb-2 font-semibold text-black text-[1em]" />}
                       {item.para53 && <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para53}</p>}
-                      {item.heading54 && <h1 className="mb-2 font-semibold text-black text-[1em]">{item.heading54}</h1>}
+                      {item.heading54 && <MathHeading text={item.heading54} className="mb-2 font-semibold text-black text-[1em]" />}
                       {item.para54 && <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para54}</p>}
-                      {item.heading55 && <h1 className="mb-2 font-semibold text-black text-[1em]">{item.heading55}</h1>}
+                      {item.heading55 && <MathHeading text={item.heading55} className="mb-2 font-semibold text-black text-[1em]" />}
                       {item.para55 && <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para55}</p>}
                       {item.para56 && <p className="mb-2 mt-1 text-gray-800 whitespace-pre-line">{item.para56}</p>}
                     </div>
@@ -1621,7 +1974,7 @@ const DataTable = ({ params }) => {
                   <DynamicFAQSection slug={slug} />
 
                   <div className='flex flex-col  mt-5 border  border-slate-800  rounded-lg p-1'>
-                  <h1 className=' font-bold text-[1em]'>{item.heading6}</h1>
+                  <h2 className=' font-bold text-[1em]'>{item.heading6}</h2>
 
                   {item.list3 && item.list3.length > 0 && (
                     <ol className="  flex flex-wrap gap-2 w-full text-[.8em] p-4 text-orange-600  mb-2">
@@ -1638,7 +1991,8 @@ const DataTable = ({ params }) => {
                 
 
                 </div>
-              ))
+              );
+            })
             ) : (
               <PageNotFound />
             )}

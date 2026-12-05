@@ -71,7 +71,7 @@ export default function HomeTuitionContent({
 
   const cityContent = cityContentMap[cityKey];
 
-  const faqs = [
+  const defaultFaqs = [
     {
       question: " How does Learnosphere match the right tutor with a student?",
 
@@ -115,6 +115,8 @@ export default function HomeTuitionContent({
         "Yes, we provide expert tutors for CBSE, ICSE, and all major State Boards across India.",
     },
   ];
+
+  const faqs = (cityContent?.faqs && cityContent.faqs.length > 0) ? cityContent.faqs : defaultFaqs;
 
   const FeatureCard = ({ title, desc }) => (
     <motion.div
@@ -176,7 +178,7 @@ export default function HomeTuitionContent({
             transition={{ duration: 0.9 }}
             className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 md:mb-8 text-gray-900 leading-normal md:leading-snug break-words whitespace-normal px-2"
           >
-            {headline}
+            {cityContent?.h1 || headline}
           </motion.h1>
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -238,6 +240,69 @@ export default function HomeTuitionContent({
             {cityContent.paragraph}
           </p>
         </section>
+      )}
+
+      {cityContent?.sections && (
+        <div className="max-w-6xl mx-auto px-6 space-y-10 my-8">
+          {cityContent.sections.map((section, idx) => (
+            <div key={idx} className="bg-gray-50/80 p-6 md:p-8 rounded-2xl border border-gray-100 shadow-sm">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">{section.title}</h2>
+              {section.content && (
+                <p className="text-gray-700 leading-relaxed mb-4 whitespace-pre-line">{section.content}</p>
+              )}
+              {section.paragraphs && section.paragraphs.map((p, pIdx) => (
+                <p key={pIdx} className="text-gray-700 leading-relaxed mb-3">{p}</p>
+              ))}
+              {section.items && section.items.length > 0 && (
+                <ul className="space-y-3 mb-4">
+                  {section.items.map((item, itemIdx) => (
+                    <li key={itemIdx} className="text-gray-700 flex items-start gap-2">
+                      <span className="text-orange-500 font-bold mt-1">•</span>
+                      <span>
+                        {typeof item === "string" ? (
+                          item
+                        ) : (
+                          <>
+                            <strong className="text-gray-900">{item.title}: </strong>
+                            {item.description}
+                          </>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {section.orderedList && section.orderedList.length > 0 && (
+                <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-700">
+                  {section.orderedList.map((item, oIdx) => (
+                    <li key={oIdx}>{item}</li>
+                  ))}
+                </ol>
+              )}
+              {section.subsections && section.subsections.length > 0 && (
+                <div className="space-y-4 mt-4">
+                  {section.subsections.map((sub, subIdx) => (
+                    <div key={subIdx}>
+                      {sub.heading && (
+                        <h3 className="text-lg font-bold text-gray-900 mb-1.5">{sub.heading}</h3>
+                      )}
+                      {sub.paragraphs && sub.paragraphs.map((p, pIdx) => (
+                        <p key={pIdx} className="text-gray-700 leading-relaxed mb-2">{p}</p>
+                      ))}
+                      {sub.list && sub.list.length > 0 && (
+                        <ul className="list-disc pl-6 space-y-1 text-gray-700">
+                          {sub.list.map((li, lIdx) => (
+                            <li key={lIdx}>{li}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       )}
 
       <section className="py-14 px-6 max-w-5xl mx-auto text-center">
