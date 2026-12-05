@@ -1,5 +1,5 @@
 "use client";
-import { APP_BACKEND_URL } from "@/src/helper/appbackend_api";
+import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import axios from "axios";
@@ -23,7 +23,7 @@ const MobileCourseCards = () => {
       try {
         setLoading(true); // Start loader
         const response = await axios.post(
-          `${APP_BACKEND_URL}/api/route/getAllcourses`,
+          `${WEB_BACKEND_URL}/api/route/getAllcourses`,
           {
             userId,
             

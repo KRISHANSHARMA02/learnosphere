@@ -21,7 +21,9 @@ const mathTopicTitles = {
   "construction-of-quadrilaterals": "Construction of Quadrilaterals – Methods & Examples | Learnosphere",
   "complex-numbers": "Complex Numbers: Definition, Formulas & Examples | Learnosphere",
   "singular-matrix-example": "Singular Matrix Example – Definition, Properties & Solved Examples | Learnosphere",
-  "hexagon-lines-of-symmetry": "Hexagon Lines of Symmetry – Diagram, Properties & Examples | Learnosphere"
+  "hexagon-lines-of-symmetry": "Hexagon Lines of Symmetry – Diagram, Properties & Examples | Learnosphere",
+  "missing-numbers": "Missing Numbers in Maths – Rules, Examples & Practice",
+  "maths-formulas-for-class-6": "Class 6 Maths Formulas – Important Formulas & Examples"
 };
 
 const mathTopicsDescriptions = {
@@ -49,7 +51,9 @@ const mathTopicsDescriptions = {
   "construction-of-quadrilaterals": "Learn construction of quadrilaterals using given sides, angles and diagonals. Explore geometry methods, examples and important concepts.",
   "complex-numbers": "Learn complex numbers, their types, properties, formulas and arithmetic operations with simple explanations and examples.",
   "singular-matrix-example": "Learn singular matrix definition, properties, determinant formula and solved examples. Understand how to identify singular matrices in linear algebra.",
-  "hexagon-lines-of-symmetry": "Learn the 6 lines of symmetry of a regular hexagon, with geometric properties, interior angle formulas, examples and easy explanations."
+  "hexagon-lines-of-symmetry": "Learn the 6 lines of symmetry of a regular hexagon, with geometric properties, interior angle formulas, examples and easy explanations.",
+  "missing-numbers": "Learn how to find missing numbers in maths using number sequences, patterns and simple examples. Practise missing number questions with LearnOsphere.",
+  "maths-formulas-for-class-6": "Explore important Class 6 Maths formulas for geometry, fractions, perimeter, area and basic mathematics with examples and explanations."
 };
 
 import { buildCanonicalUrl } from "@/src/utils/canonicalHelper";

@@ -1,6 +1,10 @@
 // pages/syllabus.js
 "use client";
+<<<<<<< HEAD
+import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
+=======
 import { APP_BACKEND_URL, backendFetch } from "@/src/helper/appbackend_api";
+>>>>>>> cb5def22a11c2768ff47b26a25a19858c0b65471
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import React from "react";
@@ -185,6 +189,14 @@ export default function Syllabus({ initialSyllabus = null, slug: propSlug = null
         return;
       }
       try {
+<<<<<<< HEAD
+        const response = await axios.get(
+          `${WEB_BACKEND_URL}/api/route/getSyllabusByClass`,
+          { params: { className } }
+        );
+        if (response.data && response.data.length > 0) {
+          const syllabusData = response.data[0];
+=======
         setLoading(true);
         setError(null);
         let syllabusData = null;
@@ -209,6 +221,7 @@ export default function Syllabus({ initialSyllabus = null, slug: propSlug = null
         }
 
         if (syllabusData) {
+>>>>>>> cb5def22a11c2768ff47b26a25a19858c0b65471
           setSyllabus(syllabusData);
 
           // <-- add this to capture papers for dropdown

@@ -178,7 +178,7 @@ export default function HomeTuitionContent({
             transition={{ duration: 0.9 }}
             className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 md:mb-8 text-gray-900 leading-normal md:leading-snug break-words whitespace-normal px-2"
           >
-            {headline}
+            {cityContent?.h1 || headline}
           </motion.h1>
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -246,12 +246,15 @@ export default function HomeTuitionContent({
         <div className="max-w-6xl mx-auto px-6 space-y-10 my-8">
           {cityContent.sections.map((section, idx) => (
             <div key={idx} className="bg-gray-50/80 p-6 md:p-8 rounded-2xl border border-gray-100 shadow-sm">
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">{section.title}</h3>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">{section.title}</h2>
               {section.content && (
-                <p className="text-gray-700 leading-relaxed mb-4">{section.content}</p>
+                <p className="text-gray-700 leading-relaxed mb-4 whitespace-pre-line">{section.content}</p>
               )}
-              {section.items && (
-                <ul className="space-y-3">
+              {section.paragraphs && section.paragraphs.map((p, pIdx) => (
+                <p key={pIdx} className="text-gray-700 leading-relaxed mb-3">{p}</p>
+              ))}
+              {section.items && section.items.length > 0 && (
+                <ul className="space-y-3 mb-4">
                   {section.items.map((item, itemIdx) => (
                     <li key={itemIdx} className="text-gray-700 flex items-start gap-2">
                       <span className="text-orange-500 font-bold mt-1">•</span>
@@ -268,6 +271,34 @@ export default function HomeTuitionContent({
                     </li>
                   ))}
                 </ul>
+              )}
+              {section.orderedList && section.orderedList.length > 0 && (
+                <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-700">
+                  {section.orderedList.map((item, oIdx) => (
+                    <li key={oIdx}>{item}</li>
+                  ))}
+                </ol>
+              )}
+              {section.subsections && section.subsections.length > 0 && (
+                <div className="space-y-4 mt-4">
+                  {section.subsections.map((sub, subIdx) => (
+                    <div key={subIdx}>
+                      {sub.heading && (
+                        <h3 className="text-lg font-bold text-gray-900 mb-1.5">{sub.heading}</h3>
+                      )}
+                      {sub.paragraphs && sub.paragraphs.map((p, pIdx) => (
+                        <p key={pIdx} className="text-gray-700 leading-relaxed mb-2">{p}</p>
+                      ))}
+                      {sub.list && sub.list.length > 0 && (
+                        <ul className="list-disc pl-6 space-y-1 text-gray-700">
+                          {sub.list.map((li, lIdx) => (
+                            <li key={lIdx}>{li}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </div>
               )}
             </div>
           ))}

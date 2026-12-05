@@ -1,12 +1,11 @@
 export const WEB_BACKEND_URL =
-  process.env.WEB_BACKEND_URL ||
-"https://learnospherebackend.learnosphere.in";
 
+  typeof window === "undefined"
+    ? (process.env.WEB_BACKEND_URL || process.env.WEB_BACKEND_URL || "").replace(/\/+$/, "")
+    : "/api/web-backend";
 
 export const getWebBackendUrl = (endpoint = "") => {
-  let base = WEB_BACKEND_URL;
-  
-  base = (base || "").trim().replace(/\/+$/, "");
+  const base = (WEB_BACKEND_URL || "").trim().replace(/\/+$/, "");
   if (!endpoint) return base;
   return `${base}${endpoint.startsWith("/") ? "" : "/"}${endpoint}`;
 };
@@ -14,28 +13,13 @@ export const getWebBackendUrl = (endpoint = "") => {
 export async function webBackendFetch(endpoint, options = {}) {
   try {
     const url = getWebBackendUrl(endpoint);
-    let res;
-    try {
-      res = await fetch(url, {
-        ...options,
-        headers: {
-          "Content-Type": "application/json",
-          ...(options.headers || {}),
-        },
-      });
-    } catch (fetchErr) {
-      const fallbackBase = url.includes("localhost")
-        ? "https://learnospherebackend.learnosphere.in"
-        : "https://learnospherebackend.learnosphere.in";
-      const fallbackUrl = `${fallbackBase}${endpoint.startsWith("/") ? "" : "/"}${endpoint}`;
-      res = await fetch(fallbackUrl, {
-        ...options,
-        headers: {
-          "Content-Type": "application/json",
-          ...(options.headers || {}),
-        },
-      });
-    }
+    const res = await fetch(url, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...(options.headers || {}),
+      },
+    });
 
     const contentType = res.headers.get("content-type");
 

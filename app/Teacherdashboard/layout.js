@@ -1,6 +1,6 @@
 "use client";
 import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
-import { APP_BACKEND_URL } from "@/src/helper/appbackend_api";
+import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import { trackEvent } from "@/src/lib/eventTracker";
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -267,7 +267,7 @@ export default function Layout({ children }) {
 
       try {
         const res = await axios.get(
-          `${APP_BACKEND_URL}/api/v1/kyc/check_tutor_kyc_status`,
+          `${WEB_BACKEND_URL}/api/v1/kyc/check_tutor_kyc_status`,
           {
             params: {
               tutorId: profileData.RegistrationNumber,

@@ -17,6 +17,7 @@ import "aos/dist/aos.css";
 import FormSection from "@/components/FormGeneral";
 import PageNotFound from "@/app/not-found";
 import DynamicFAQSection from "@/components/DynamicFAQSection";
+import SquareRootOf7Content from "@/components/client/SquareRootOf7Content";
 
 const MathHeading = ({ text, className = "mb-2 text-slate-800 text-[1.4em] font-semibold", defaultTag = "h2" }) => {
   if (!text) return null;
@@ -195,6 +196,14 @@ const DataTable = ({ params, initialData = [] }) => {
                 const isPrimeFactorization =
                   (slug && slug.toLowerCase().replace(/-+$/, "") === "prime-factorization") ||
                   (item?.slug && item.slug.toLowerCase().replace(/-+$/, "") === "prime-factorization");
+
+                const isSquareRootOf7 =
+                  (slug && slug.toLowerCase().replace(/-+$/, "") === "square-root-of-7") ||
+                  (item?.slug && item.slug.toLowerCase().replace(/-+$/, "") === "square-root-of-7");
+
+                if (isSquareRootOf7) {
+                  return <SquareRootOf7Content key={item.id} item={item} slug={slug} />;
+                }
 
                 if (isPrimeFactorization) {
                   return (
@@ -413,6 +422,177 @@ const DataTable = ({ params, initialData = [] }) => {
                           </ol>
                         )}
                       </div>
+                    </div>
+                  );
+                }
+
+                if (item?.para70 && Array.isArray(item.para70.sections)) {
+                  const structured = item.para70;
+                  return (
+                    <div key={item.id} className="mb-4">
+                      <h1 className="mb-2 p-4 text-white text-[1.4em] bg-orange-600 font-bold rounded-lg shadow-sm">
+                        {item.heading1}
+                      </h1>
+                      <Link href="https://sarvgyat.learnosphere.in/">
+                        <Image className="mt-3" src={Banner} alt="" />
+                      </Link>
+                      {item.para1 && (
+                        <p className="mb-4 mt-4 text-gray-800 whitespace-pre-line leading-relaxed">
+                          {item.para1}
+                        </p>
+                      )}
+
+                      {structured.sections.map((sec, sIdx) => (
+                        <div key={sIdx} className="mt-6">
+                          {sec.heading && (
+                            <h2 className="mb-2 text-slate-800 text-[1.4em] font-semibold">
+                              {sec.heading}
+                            </h2>
+                          )}
+                          {sec.paragraphs?.map((p, pIdx) => (
+                            <p key={pIdx} className="mb-2 text-gray-800 leading-relaxed">
+                              {p}
+                            </p>
+                          ))}
+                          {sec.list?.length > 0 && (
+                            <ul className="list-disc pl-6 my-2 space-y-1 text-gray-800">
+                              {sec.list.map((li, lIdx) => (
+                                <li key={lIdx}>{li}</li>
+                              ))}
+                            </ul>
+                          )}
+                          {sec.orderedList?.length > 0 && (
+                            <ol className="list-decimal pl-6 my-2 space-y-1 text-gray-800">
+                              {sec.orderedList.map((li, oIdx) => (
+                                <li key={oIdx}>{li}</li>
+                              ))}
+                            </ol>
+                          )}
+                          {sec.tables?.map((tbl, tIdx) => (
+                            <div key={tIdx} className="overflow-x-auto my-3">
+                              <table className="min-w-full bg-white border border-gray-300">
+                                {tbl.length > 0 && (
+                                  <thead className="bg-orange-50">
+                                    <tr>
+                                      {tbl[0].map((cell, cIdx) => (
+                                        <th key={cIdx} className="border border-slate-800 py-2 px-4 text-left font-semibold">
+                                          {cell}
+                                        </th>
+                                      ))}
+                                    </tr>
+                                  </thead>
+                                )}
+                                <tbody>
+                                  {tbl.slice(1).map((row, rIdx) => (
+                                    <tr key={rIdx}>
+                                      {row.map((cell, cIdx) => (
+                                        <td key={cIdx} className="border border-slate-800 py-2 px-4 align-top">
+                                          {cell}
+                                        </td>
+                                      ))}
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          ))}
+                          {sec.subsections?.map((sub, subIdx) => (
+                            <div key={subIdx} className="mt-4">
+                              {sub.heading && (
+                                <h3 className="mb-2 text-slate-800 text-[1.15em] font-semibold">
+                                  {sub.heading}
+                                </h3>
+                              )}
+                              {sub.paragraphs?.map((p, pIdx) => (
+                                <p key={pIdx} className="mb-2 text-gray-800 leading-relaxed">
+                                  {p}
+                                </p>
+                              ))}
+                              {sub.list?.length > 0 && (
+                                <ul className="list-disc pl-6 my-2 space-y-1 text-gray-800">
+                                  {sub.list.map((li, lIdx) => (
+                                    <li key={lIdx}>{li}</li>
+                                  ))}
+                                </ul>
+                              )}
+                              {sub.orderedList?.length > 0 && (
+                                <ol className="list-decimal pl-6 my-2 space-y-1 text-gray-800">
+                                  {sub.orderedList.map((li, oIdx) => (
+                                    <li key={oIdx}>{li}</li>
+                                  ))}
+                                </ol>
+                              )}
+                              {sub.tables?.map((tbl, tIdx) => (
+                                <div key={tIdx} className="overflow-x-auto my-3">
+                                  <table className="min-w-full bg-white border border-gray-300">
+                                    {tbl.length > 0 && (
+                                      <thead className="bg-orange-50">
+                                        <tr>
+                                          {tbl[0].map((cell, cIdx) => (
+                                            <th key={cIdx} className="border border-slate-800 py-2 px-4 text-left font-semibold">
+                                              {cell}
+                                            </th>
+                                          ))}
+                                        </tr>
+                                      </thead>
+                                    )}
+                                    <tbody>
+                                      {tbl.slice(1).map((row, rIdx) => (
+                                        <tr key={rIdx}>
+                                          {row.map((cell, cIdx) => (
+                                            <td key={cIdx} className="border border-slate-800 py-2 px-4 align-top">
+                                              {cell}
+                                            </td>
+                                          ))}
+                                        </tr>
+                                      ))}
+                                    </tbody>
+                                  </table>
+                                </div>
+                              ))}
+                            </div>
+                          ))}
+                        </div>
+                      ))}
+
+                      {Array.isArray(structured.faqs) && structured.faqs.length > 0 && (
+                        <div className="mt-8">
+                          <h2 className="mb-3 text-slate-800 text-[1.4em] font-semibold">
+                            Frequently Asked Questions
+                          </h2>
+                          <div className="space-y-4">
+                            {structured.faqs.map((faq, fIdx) => (
+                              <div key={fIdx} className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                                <h3 className="font-semibold text-slate-900 mb-1">
+                                  {faq.question}
+                                </h3>
+                                <p className="text-gray-700 whitespace-pre-line">{faq.answer}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {item.list3 && item.list3.length > 0 && (
+                        <div className="flex flex-col mt-6 border border-slate-800 rounded-lg p-1">
+                          <h2 className="font-bold text-[1em] p-2">Related Topics</h2>
+                          <ol className="flex flex-wrap gap-2 w-full text-[.8em] p-4 text-orange-600 mb-2">
+                            {item.list3.map((listItem, index) => (
+                              <li
+                                key={index}
+                                className="mb-1 w-[48%] bg-gray-200 rounded-lg font-semibold hover:bg-orange-600 hover:text-white hover:font-bold transition-all ease-in-out duration-150"
+                              >
+                                <Link
+                                  href={`/Mathematicstopic/${encodeURIComponent(listItem.toLowerCase().replace(/\s+/g, "-"))}`}
+                                  className="block w-full h-full p-4"
+                                >
+                                  {listItem}
+                                </Link>
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      )}
                     </div>
                   );
                 }

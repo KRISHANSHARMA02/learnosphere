@@ -2,8 +2,8 @@ import { buildCanonicalUrl } from "@/src/utils/canonicalHelper";
 import ClientPage from '@/components/client/test-series';
 
 export const metadata = {
-  title: "Online Mock Tests & Assessment Resources",
-  description: "Use online mock tests and assessment resources to measure your knowledge, practise exam-style questions and improve learning.",
+  title: "Online Test Series for JEE, NEET & Government Exams",
+  description: "Practice with online mock test series for JEE Main, JEE Advanced, NEET and Government Exams. Improve accuracy, speed and exam preparation.",
   alternates: {
     canonical: buildCanonicalUrl("test-series"),
   },

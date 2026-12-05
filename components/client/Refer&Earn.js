@@ -1,6 +1,6 @@
 "use client";
 import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
-import { APP_BACKEND_URL } from "@/src/helper/appbackend_api";
+import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import Image from "next/image";
 import React, { useState, useEffect, useRef } from "react";
 import { trackEvent } from "@/src/lib/eventTracker";
@@ -722,7 +722,7 @@ const ReferAndEarn = () => {
     async function fetchLeaderboard() {
       try {
         const res = await fetch(
-          `${APP_BACKEND_URL}/api/route/getLeaderboardData?period=${activeTab}`,
+          `${WEB_BACKEND_URL}/api/route/getLeaderboardData?period=${activeTab}`,
         );
         const data = await res.json();
 
@@ -763,7 +763,7 @@ const ReferAndEarn = () => {
     const fetchCourses = async () => {
       try {
         const response = await axios.post(
-          `${APP_BACKEND_URL}/api/route/getAllcourses`,
+          `${WEB_BACKEND_URL}/api/route/getAllcourses`,
         );
         setCourses(response.data);
       } catch (err) {

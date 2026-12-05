@@ -1,5 +1,5 @@
 "use client";
-import { APP_BACKEND_URL } from "@/src/helper/appbackend_api";
+import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import React, { useState, useEffect } from "react";
 import {
   FaGooglePay,
@@ -41,7 +41,7 @@ const PaymentPage = () => {
       try {
         setLoadingCoupons(true);
         const res = await axios.get(
-          `${APP_BACKEND_URL}/api/route/fetchAvailableCoupons`
+          `${WEB_BACKEND_URL}/api/route/fetchAvailableCoupons`
         );
         setAvailableCoupons(res.data || []);
       } catch (error) {
@@ -88,7 +88,7 @@ const PaymentPage = () => {
     // Fetch user details
     if (userId) {
       axios
-        .post(`${APP_BACKEND_URL}/api/route/getStudentDetailsById`, {
+        .post(`${WEB_BACKEND_URL}/api/route/getStudentDetailsById`, {
           userId,
         })
         .then((res) => {
@@ -118,7 +118,7 @@ const PaymentPage = () => {
 
     try {
       const res = await axios.post(
-        `${APP_BACKEND_URL}/api/route/verifyCouponCode`,
+        `${WEB_BACKEND_URL}/api/route/verifyCouponCode`,
         {
           code: codeToApply,
           //courseId: course._id,

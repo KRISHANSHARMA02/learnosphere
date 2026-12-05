@@ -1,11 +1,11 @@
 // function for get courses from backend on server side 
 
 
-import { backendFetch } from "../../helper/appbackend_api";
+import { webBackendFetch } from "../../helper/webbackend_api";
 
 export async function getAllCourses() {
   try {
-    const data = await backendFetch("/api/route/getAllcourses", { method: "POST" });
+    const data = await webBackendFetch("/api/route/getAllcourses", { method: "POST" });
     return data || [];
   } catch (err) {
     console.error("Error fetching courses:", err);
@@ -17,7 +17,7 @@ export async function getAllCourses() {
 export async function getCourseById(courseId) {
   if (!courseId) return null;
   try {
-    const data = await backendFetch("/api/route/getCourseDetailsByIdonWeb", {
+    const data = await webBackendFetch("/api/route/getCourseDetailsByIdonWeb", {
       method: "POST",
       body: JSON.stringify({ courseId }),
     });

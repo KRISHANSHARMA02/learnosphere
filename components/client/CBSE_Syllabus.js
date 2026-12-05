@@ -1,5 +1,5 @@
 "use client";
-import { APP_BACKEND_URL } from "@/src/helper/appbackend_api";
+import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import { motion } from "framer-motion";
 import Footer from "@/components/Footer";
 import Footer1 from "@/components/Footer1";
@@ -31,7 +31,7 @@ const CbseSyllabus2025 = () => {
   }, []);
   useEffect(() => {
     axios
-      .get(`${APP_BACKEND_URL}/api/route/getCbseSyllabus`)
+      .get(`${WEB_BACKEND_URL}/api/route/getCbseSyllabus`)
       .then((res) => {
         setContent(res.data);
         setLoading(false);

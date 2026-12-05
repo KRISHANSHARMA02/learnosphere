@@ -1,6 +1,6 @@
 
 "use client";
-import { APP_BACKEND_URL } from "@/src/helper/appbackend_api";
+import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 
 import React, { Suspense, useState, useEffect } from 'react';
 import { ArrowLeft, Tag, Receipt, Lock, Loader2 } from 'lucide-react';
@@ -59,7 +59,7 @@ const PaymentConfirmationContent = () => {
             if (fetchedUserId) {
                 setUserId(fetchedUserId); 
 
-                const appUrl = (APP_BACKEND_URL || "https://mobileapp.backend.learnosphere.in").replace(/\/+$/, "");
+                const appUrl = (WEB_BACKEND_URL || "").replace(/\/+$/, "");
                 const offersRes = await fetch(`${appUrl}/api/route/get_student_wallet_summary/${fetchedUserId}?isoCode=${studentIso}`);
                 const summary = offersRes.ok ? await offersRes.json() : { topupOffers: DEFAULT_TOPUP_OFFERS };
                 

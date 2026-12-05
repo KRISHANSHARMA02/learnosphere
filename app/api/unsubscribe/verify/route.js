@@ -6,7 +6,7 @@ export async function POST(request) {
 
     const candidateBackends = [
       process.env.WEB_BACKEND_URL,
-      process.env.NEXT_PUBLIC_WEB_BACKEND_URL,
+      process.env.WEB_BACKEND_URL,
       "https://dev-uat.learnosphere.cloud",
       "https://learnospherebackend.learnosphere.in",
       "http://localhost:4000",

@@ -1,4 +1,4 @@
-import { APP_BACKEND_URL } from "@/src/helper/appbackend_api";
+import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import axios from "axios";
 
 export const loadRazorpayScript = () => {
@@ -34,7 +34,7 @@ export const processWalletTopUp = async ({
 
     // STEP 1: CREATE ORDER
     const orderRes = await axios.post(
-      `${APP_BACKEND_URL}/api/route/createOrder`,
+      `${WEB_BACKEND_URL}/api/route/createOrder`,
       {
         amount: totalPayable,
         currencyCode: currencyCode
@@ -49,7 +49,7 @@ export const processWalletTopUp = async ({
     }
 
     const options = {
-      key: "rzp_live_RqzfXxBoqkJF1D",
+      key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
       amount: orderData.order.amount,
       currency: orderData.order.currency,
       name: "Learnosphere Wallet",
@@ -75,7 +75,7 @@ export const processWalletTopUp = async ({
 
           // STEP 2: VERIFY PAYMENT
           const verifyRes = await axios.post(
-            `${APP_BACKEND_URL}/api/route/verify_and_save_wallet_balance`,
+            `${WEB_BACKEND_URL}/api/route/verify_and_save_wallet_balance`,
             payload
           );
 

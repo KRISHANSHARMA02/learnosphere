@@ -115,6 +115,38 @@ export default function ResourcePage({ slug, initialContent = null }) {
                       ))}
                     </ol>
                   )}
+                  {sec.tables && sec.tables.length > 0 && (
+                    <div className="mt-4 space-y-4">
+                      {sec.tables.map((tbl, tIdx) => (
+                        <div key={tIdx} className="overflow-x-auto">
+                          <table className="min-w-full bg-white border border-gray-300">
+                            {tbl.length > 0 && (
+                              <thead className="bg-orange-50">
+                                <tr>
+                                  {tbl[0].map((cell, cIdx) => (
+                                    <th key={cIdx} className="border border-gray-300 py-2 px-4 text-left font-semibold text-gray-900">
+                                      {cell}
+                                    </th>
+                                  ))}
+                                </tr>
+                              </thead>
+                            )}
+                            <tbody>
+                              {tbl.slice(1).map((row, rIdx) => (
+                                <tr key={rIdx} className="even:bg-gray-50">
+                                  {row.map((cell, cIdx) => (
+                                    <td key={cIdx} className="border border-gray-300 py-2 px-4 text-gray-800 align-top">
+                                      {cell}
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   {sec.subsections && sec.subsections.length > 0 && (
                     <div className="mt-4 space-y-4">
                       {sec.subsections.map((sub, sIdx) => (
