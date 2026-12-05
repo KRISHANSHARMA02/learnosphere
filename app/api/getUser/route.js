@@ -62,7 +62,7 @@ export async function POST(req) {
       process.env.JWT_SECRET_KEY ||
       process.env.NEXTAUTH_SECRET;
     const authHeader = secret
-      ? `Bearer ${jwt.sign({ email: sessionEmail }, secret, { expiresIn: "5m" })}`
+      ? `Bearer ${jwt.sign({ email: sessionEmail }, secret, { expiresIn: "15m" })}`
       : req.headers.get("authorization");
 
     const data = await webBackendFetch(
