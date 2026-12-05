@@ -1,5 +1,5 @@
 "use client";
-import { APP_BACKEND_URL } from "@/src/helper/appbackend_api";
+import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 
 import React, { useState, useEffect, Suspense } from "react";
 import {
@@ -72,7 +72,7 @@ const WalletPageContent = () => {
 
         if (userId) {
           // 3. Get Wallet Summary dynamically using the studentIso
-          const appUrl = (APP_BACKEND_URL || "https://mobileapp.backend.learnosphere.in").replace(/\/+$/, "");
+          const appUrl = (WEB_BACKEND_URL || "").replace(/\/+$/, "");
           const summaryRes = await fetch(`${appUrl}/api/route/get_student_wallet_summary/${userId}?isoCode=${studentIso}`);
           const summary = summaryRes.ok ? await summaryRes.json() : {};
 

@@ -1,4 +1,4 @@
-import { APP_BACKEND_URL } from "@/src/helper/appbackend_api";
+import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import axios from "axios";
 import { trackEvent } from "../lib/eventTracker";
 
@@ -26,7 +26,7 @@ export const openRazorpay = async ({ finalAmount, course, user, onSuccess, onFai
   try {
     // STEP 1: Create Razorpay Order from backend
     const orderRes = await axios.post(
-      `${APP_BACKEND_URL}/api/route/createOrder`,
+      `${WEB_BACKEND_URL}/api/route/createOrder`,
       {
         amount: finalAmount,
         userId: user.userId,
@@ -37,7 +37,7 @@ export const openRazorpay = async ({ finalAmount, course, user, onSuccess, onFai
     const { orderId } = orderRes.data;
 
     const options = {
-      key: "rzp_live_RqzfXxBoqkJF1D", //key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
+      key: process.env.NEXT_PUBLIC_RAZORPAY_KEY, //key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
       amount: finalAmount * 100,
       currency: "INR",
       name: course.name,
@@ -50,7 +50,7 @@ export const openRazorpay = async ({ finalAmount, course, user, onSuccess, onFai
           const userId = user.userId;
 
           const verifyRes = await axios.post(
-            `${APP_BACKEND_URL}/api/route/enrollStudentInCourse`,
+            `${WEB_BACKEND_URL}/api/route/enrollStudentInCourse`,
             {
               userId,
               courseId,

@@ -1,10 +1,10 @@
-import { backendFetch } from "@/src/helper/appbackend_api";
+import { webBackendFetch } from "@/src/helper/webbackend_api";
 
 // Helper: Check if student has purchased / enrolled in this course
 export async function checkStudentEnrollment(courseId, userId) {
   if (!courseId || !userId) return false;
   try {
-    const data = await backendFetch("/api/route/getEnrolledCourses", {
+    const data = await webBackendFetch("/api/route/getEnrolledCourses", {
       method: "POST",
       body: JSON.stringify({ userId }),
     });
@@ -33,7 +33,7 @@ export async function getCourseDetails(courseId, userId) {
     // If NOT purchased (recommended course):
     // Use the public metadata endpoint - never requests video/notes URLs
     if (!isPurchased) {
-      const data = await backendFetch("/api/route/getCourseDetailsByIdonWeb", {
+      const data = await webBackendFetch("/api/route/getCourseDetailsByIdonWeb", {
         method: "POST",
         body: JSON.stringify({ courseId }),
       });
@@ -41,7 +41,7 @@ export async function getCourseDetails(courseId, userId) {
       syllabus = data?.syllabus || [];
     } else {
       // If purchased: fetch full course content
-      const data = await backendFetch("/api/route/getCourseContentById", {
+      const data = await webBackendFetch("/api/route/getCourseContentById", {
         method: "POST",
         body: JSON.stringify({ courseId, userId }),
       });
@@ -76,7 +76,7 @@ export async function getCourseDetails(courseId, userId) {
 // 2. Fetch Subjects List
 export async function getSubjects(courseId) {
   try {
-    const json = await backendFetch(
+    const json = await webBackendFetch(
       `/api/route/getCourseSubjectsByCourseId/${courseId}`,
       { method: "GET" }
     );
@@ -104,7 +104,7 @@ export async function getSubjectContent({ courseId, subject, userId }) {
     // If NOT purchased (recommended course):
     // Fetch only syllabus metadata from the public endpoint - NO video/notes URLs requested
     if (!isPurchased) {
-      const data = await backendFetch("/api/route/getCourseDetailsByIdonWeb", {
+      const data = await webBackendFetch("/api/route/getCourseDetailsByIdonWeb", {
         method: "POST",
         body: JSON.stringify({ courseId }),
       });
@@ -154,7 +154,7 @@ export async function getSubjectContent({ courseId, subject, userId }) {
     }
 
     // If purchased: fetch full content with videoUrl and noteUrl
-    const jsonData = await backendFetch(
+    const jsonData = await webBackendFetch(
       `/api/route/getCourseContentBySubject`,
       {
         method: "POST",

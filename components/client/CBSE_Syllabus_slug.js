@@ -1,6 +1,6 @@
 // pages/syllabus.js
 "use client";
-import { APP_BACKEND_URL } from "@/src/helper/appbackend_api";
+import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import React from "react";
@@ -182,7 +182,7 @@ export default function Syllabus() {
       }
       try {
         const response = await axios.get(
-          `${APP_BACKEND_URL}/api/route/getSyllabusByClass`,
+          `${WEB_BACKEND_URL}/api/route/getSyllabusByClass`,
           { params: { className } }
         );
         if (response.data && response.data.length > 0) {

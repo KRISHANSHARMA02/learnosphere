@@ -1,5 +1,5 @@
 // Helper function (internal to server)
-import { backendFetch } from "@/src/helper/appbackend_api";
+import { webBackendFetch } from "@/src/helper/webbackend_api";
 import { getAllCourses } from "@/src/lib/actions/courses";
 
 const formatDate = (dateString) => {
@@ -24,7 +24,7 @@ export async function fetchStudentDashboardData(studentId, studentClass, student
     // 1️⃣ Check enrollment from backend (Proxy call via Next.js server)
     if (studentId) {
       try {
-        const enrolledCourses = await backendFetch(
+        const enrolledCourses = await webBackendFetch(
           "/api/route/getEnrolledCourses",
           {
             method: "POST",
@@ -67,7 +67,7 @@ export async function fetchStudentDashboardData(studentId, studentClass, student
 
     if (normalizedClass) {
       try {
-        const recommendedData = await backendFetch(
+        const recommendedData = await webBackendFetch(
           "/api/route/getRecommendedCourses",
           {
             method: "POST",

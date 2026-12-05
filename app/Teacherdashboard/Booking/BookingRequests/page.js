@@ -1,6 +1,6 @@
 "use client";
 import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
-import { APP_BACKEND_URL } from "@/src/helper/appbackend_api";
+import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import React, { useState, useEffect } from "react";
 import { FiCalendar } from "react-icons/fi";
 import { MdLibraryBooks } from "react-icons/md";
@@ -66,7 +66,7 @@ const BookingRequest = () => {
         }
 
         const response = await axios.get(
-          `${APP_BACKEND_URL}/api/session/v1/get_teacher_bookings?teacherId=${dynamicTeacherId}`
+          `${WEB_BACKEND_URL}/api/session/v1/get_teacher_bookings?teacherId=${dynamicTeacherId}`
         );
 
         if (response.data.success) {

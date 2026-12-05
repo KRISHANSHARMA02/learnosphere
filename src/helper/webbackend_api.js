@@ -1,20 +1,10 @@
 export const WEB_BACKEND_URL =
-  process.env.NEXT_PUBLIC_WEB_BACKEND_URL ||
-  process.env.WEB_BACKEND_URL ||
-  (typeof window !== "undefined"
-    ? window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
-      ? "http://localhost:4000"
-      : "https://learnospherebackend.learnosphere.in"
-    : process.env.NODE_ENV === "production"
-    ? "https://learnospherebackend.learnosphere.in"
-    : "http://localhost:4000");
+  typeof window === "undefined"
+    ? (process.env.WEB_BACKEND_URL || process.env.WEB_BACKEND_URL || "").replace(/\/+$/, "")
+    : "/api/web-backend";
 
 export const getWebBackendUrl = (endpoint = "") => {
-  let base = WEB_BACKEND_URL;
-  if (process.env.NODE_ENV !== "production" || (typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"))) {
-    base = "http://localhost:4000";
-  }
-  base = (base || "").trim().replace(/\/+$/, "");
+  const base = (WEB_BACKEND_URL || "").trim().replace(/\/+$/, "");
   if (!endpoint) return base;
   return `${base}${endpoint.startsWith("/") ? "" : "/"}${endpoint}`;
 };
@@ -22,28 +12,13 @@ export const getWebBackendUrl = (endpoint = "") => {
 export async function webBackendFetch(endpoint, options = {}) {
   try {
     const url = getWebBackendUrl(endpoint);
-    let res;
-    try {
-      res = await fetch(url, {
-        ...options,
-        headers: {
-          "Content-Type": "application/json",
-          ...(options.headers || {}),
-        },
-      });
-    } catch (fetchErr) {
-      const fallbackBase = url.includes("localhost")
-        ? "https://learnospherebackend.learnosphere.in"
-        : "http://localhost:4000";
-      const fallbackUrl = `${fallbackBase}${endpoint.startsWith("/") ? "" : "/"}${endpoint}`;
-      res = await fetch(fallbackUrl, {
-        ...options,
-        headers: {
-          "Content-Type": "application/json",
-          ...(options.headers || {}),
-        },
-      });
-    }
+    const res = await fetch(url, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...(options.headers || {}),
+      },
+    });
 
     const contentType = res.headers.get("content-type");
 

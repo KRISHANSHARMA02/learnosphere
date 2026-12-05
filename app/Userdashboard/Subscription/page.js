@@ -1,5 +1,5 @@
 "use client";
-import { APP_BACKEND_URL } from "@/src/helper/appbackend_api";
+import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 
 import React, { Suspense, useState, useEffect } from "react";
 import {
@@ -104,7 +104,7 @@ const StudentPassContent = () => {
         if (userId) {
           setStudentId(userId); 
           
-          const summaryRes = await fetch(`${APP_BACKEND_URL}/api/route/get_student_wallet_summary/${userId}?isoCode=${studentIso}`);
+          const summaryRes = await fetch(`${WEB_BACKEND_URL}/api/route/get_student_wallet_summary/${userId}?isoCode=${studentIso}`);
           const summary = await summaryRes.json();
           
           setWalletData({
@@ -198,7 +198,7 @@ const StudentPassContent = () => {
     const toastId = toast.loading("Processing Booking & Creating session Link...");
 
     try {
-      const response = await fetch(`${APP_BACKEND_URL}/api/route/bookSessionWithWallet`, {
+      const response = await fetch(`${WEB_BACKEND_URL}/api/route/bookSessionWithWallet`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)

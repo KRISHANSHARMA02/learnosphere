@@ -1,5 +1,5 @@
 "use client";
-import { APP_BACKEND_URL } from "@/src/helper/appbackend_api";
+import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import React, { useEffect, useState, useRef } from "react";
 import Navbar from "@/components/Navbar";
 import Footer1 from "@/components/Footer1";
@@ -86,7 +86,7 @@ const navigateToCourse = useCourseNavigation();
 
   
   // Sort courses so Class 12 → Class 1
-  const sortedCourses = [...courses].sort((a, b) => {
+  const sortedCourses = (Array.isArray(courses) ? [...courses] : []).sort((a, b) => {
     const classA = extractNumber(a.class);
     const classB = extractNumber(b.class);
     return classB - classA; // DESC

@@ -1,5 +1,5 @@
 "use client";
-import { APP_BACKEND_URL } from "@/src/helper/appbackend_api";
+import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import { useParams, useRouter, useSearchParams, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import axios from "axios";
@@ -99,7 +99,7 @@ const CoursePage = ({ course }) => {
 
     try {
       const res = await axios.post(
-        `${APP_BACKEND_URL}/api/route/getStudentUserIdByEmail`,
+        `${WEB_BACKEND_URL}/api/route/getStudentUserIdByEmail`,
         {
           email: session.user.email,
           courseId: courseInfo.id, // send courseId

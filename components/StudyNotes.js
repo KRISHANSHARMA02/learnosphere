@@ -331,7 +331,7 @@ export default function StudyNotes({ slug, sessionId }) {
         });
 
         const options = {
-          key: "rzp_live_RqzfXxBoqkJF1D", 
+          key: process.env.NEXT_PUBLIC_RAZORPAY_KEY, 
           amount: data.order.amount,
           currency: data.order.currency,
           name: "Learnosphere",

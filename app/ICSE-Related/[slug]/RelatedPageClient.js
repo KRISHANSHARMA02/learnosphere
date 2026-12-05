@@ -35,7 +35,6 @@ export default function RelatedPageClient({ initialData, slug }) {
 
     // Fetch PDF map
     const backendUrl =
-      process.env.NEXT_PUBLIC_WEB_BACKEND_URL ||
       (typeof window !== "undefined" && window.location.hostname === "localhost"
         ? "http://localhost:4000"
         : "https://learnospherebackend.learnosphere.in");
