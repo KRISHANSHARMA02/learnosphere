@@ -52,11 +52,14 @@ async function proxyRequest(req, context) {
           if (userData?.user?.countryIso) {
             payload.countryIso = userData.user.countryIso;
           }
+          if (userData?.user?.role || userData?.role) {
+            payload.role = userData?.user?.role || userData?.role;
+          }
         }
       } catch {
         // Fallback to email-only payload
       }
-      const signed = jwt.sign(payload, secret, { expiresIn: "5m" });
+      const signed = jwt.sign(payload, secret, { expiresIn: "15m" });
       headers.set("authorization", `Bearer ${signed}`);
     }
   } else if (incomingAuth) {
