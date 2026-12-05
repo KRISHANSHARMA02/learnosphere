@@ -1,6 +1,5 @@
 "use client";
 import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
-import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import React, { useState, useEffect } from "react";
 import { FiCalendar } from "react-icons/fi";
 import { MdLibraryBooks } from "react-icons/md";

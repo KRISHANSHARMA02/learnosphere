@@ -1,6 +1,6 @@
 import { buildCanonicalUrl } from '@/src/utils/canonicalHelper';
 import ClientPage from '@/components/client/CBSE_Syllabus_slug';
-import { backendFetch } from '@/src/helper/appbackend_api';
+import { webBackendFetch } from '@/src/helper/webbackend_api';
 
 const cbseSyllabusCustomTitles = {
   "class2-cbse-syllabus-2025-26": "CBSE Class 2 Syllabus 2025-26: Subjects and Topics | Learnosphere",
@@ -53,7 +53,7 @@ export default async function Page({ params }) {
   let initialSyllabus = null;
   if (className) {
     try {
-      const res = await backendFetch(`/api/route/getSyllabusByClass?className=${className}`);
+      const res = await webBackendFetch(`/api/route/getSyllabusByClass?className=${className}`);
       if (Array.isArray(res) && res.length > 0) {
         initialSyllabus = res[0];
       } else if (res?.data && Array.isArray(res.data) && res.data.length > 0) {
