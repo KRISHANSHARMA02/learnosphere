@@ -183,7 +183,7 @@ const AvailableTeacherClient = ({ initialTeachers }) => {
       if (status === "authenticated" && session?.user?.email) {
         try {
           const response = await axios.post(
-            `${WEB_BACKEND_URL}/api/route/getStudentByEmail`,
+            "/api/getStudentByEmail",
             { gmail: session.user.email },
           );
           setProfileData(response.data);

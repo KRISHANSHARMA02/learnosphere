@@ -1,25 +1,27 @@
 
 import { NextResponse } from "next/server";
 import { webBackendFetch } from "@/src/helper/webbackend_api";
+import { requireSessionAuth } from "@/src/helper/apiAuth";
 
 export async function GET(request) {
   try {
-      // ✅ Get email from query params
     const { searchParams } = new URL(request.url);
-    const email = searchParams.get("email");
+    const queryEmail = searchParams.get("email");
 
-    if (!email) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Email is required",
-        },
-        { status: 400 }
-      );
-    }
+    const authResult = await requireSessionAuth(request, queryEmail);
+    if (authResult.error) return authResult.error;
+
+    const email = authResult.sessionEmail;
 
     // Forward to backend
-    const result = await webBackendFetch(`/api/route/getReferralCodeByEmail/${encodeURIComponent(email)}`);
+    const result = await webBackendFetch(
+      `/api/route/getReferralCodeByEmail/${encodeURIComponent(email)}`,
+      {
+        headers: authResult.authHeader
+          ? { Authorization: authResult.authHeader }
+          : {},
+      }
+    );
 
     // Handle backend response
     if (!result.success) {

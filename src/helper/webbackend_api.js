@@ -1,3 +1,5 @@
+import { encodeProxyPath } from "@/src/helper/proxyEndpoint";
+
 export const WEB_BACKEND_URL =
   typeof window === "undefined"
     ? (process.env.WEB_BACKEND_URL || process.env.WEB_BACKEND_URL || "").replace(/\/+$/, "")
@@ -6,8 +8,13 @@ export const WEB_BACKEND_URL =
 export const getWebBackendUrl = (endpoint = "") => {
   const base = (WEB_BACKEND_URL || "").trim().replace(/\/+$/, "");
   if (!endpoint) return base;
+  if (typeof window !== "undefined") {
+    return `${base}/${encodeProxyPath(endpoint)}`;
+  }
   return `${base}${endpoint.startsWith("/") ? "" : "/"}${endpoint}`;
 };
+
+export const getProxyUrl = getWebBackendUrl;
 
 export async function webBackendFetch(endpoint, options = {}) {
   try {

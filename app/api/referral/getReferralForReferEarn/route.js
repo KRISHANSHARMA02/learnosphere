@@ -1,19 +1,19 @@
 import { NextResponse } from "next/server";
 import { webBackendFetch } from "@/src/helper/webbackend_api";
+import { requireSessionAuth } from "@/src/helper/apiAuth";
 
 export async function GET(request) {
   try {
-    const authHeader = request.headers.get("authorization");
-    
+    let authHeader = request.headers.get("authorization");
+
     if (!authHeader) {
-      return NextResponse.json(
-        { success: false, message: "Token missing" },
-        { status: 401 }
-      );
+      const authResult = await requireSessionAuth(request);
+      if (authResult.error) return authResult.error;
+      authHeader = authResult.authHeader;
     }
 
     // Forward to actual backend
-    const result = await webBackendFetch("api/route/getReferralForReferEarn", {
+    const result = await webBackendFetch("/api/route/getReferralForReferEarn", {
       headers: {
         "Authorization": authHeader,
       },
