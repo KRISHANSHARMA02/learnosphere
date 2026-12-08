@@ -1,6 +1,5 @@
 "use client";
 import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
-import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import Image from "next/image";
 import React, { useState, useEffect, useRef } from "react";
 import { trackEvent } from "@/src/lib/eventTracker";

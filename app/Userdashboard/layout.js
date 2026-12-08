@@ -265,7 +265,7 @@ export default function Layout({ children }) {
       if (status === "authenticated" && session?.user?.email) {
         try {
           const response = await axios.post(
-            `${WEB_BACKEND_URL}/api/route/getStudentByEmail`,
+            "/api/getStudentByEmail",
             { gmail: session.user.email }
           );
           setProfileData(response.data);
@@ -273,7 +273,12 @@ export default function Layout({ children }) {
         } catch (error) {
           console.error("Error fetching profile data:", error);
           setIsLoading(false);
-          window.location.href = "/StudentForm";
+          const statusCode = error?.response?.status;
+          if (statusCode === 404) {
+            window.location.href = "/StudentForm";
+          } else if (statusCode === 401) {
+            window.location.href = "/Student";
+          }
         }
       }
     };

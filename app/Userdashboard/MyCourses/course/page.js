@@ -1,7 +1,6 @@
 import { getCourseDetails, getSubjects } from "@/src/lib/actions/course_in_dashboard_api";
 import CoursePageClient from "@/components/client/DashboardCourseDetails";
-import { webBackendFetch } from "@/src/helper/webbackend_api";
-import { auth } from "@/src/auth";
+import { getStudentBySession } from "@/src/helper/getStudentServer";
 
 export const revalidate = 60; // ✅ re-fetch from backend every 60s
 
@@ -17,19 +16,9 @@ export default async function Page({ searchParams }) {
 
   if (!registrationNumber) {
     try {
-      const session = await auth();
-      if (session?.user?.email) {
-        const userData = await webBackendFetch(
-          "/api/route/getStudentByEmail",
-          {
-            method: "POST",
-            body: JSON.stringify({ gmail: session.user.email }),
-            cache: "no-store",
-          }
-        );
-        if (userData && !userData.message) {
-          registrationNumber = userData?.registrationNumber;
-        }
+      const userData = await getStudentBySession();
+      if (userData) {
+        registrationNumber = userData?.registrationNumber;
       }
     } catch (err) {
       console.error("Error fetching student profile for course details:", err);

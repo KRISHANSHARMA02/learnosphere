@@ -12,6 +12,21 @@ export async function POST(req) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
+    let bodyEmail;
+    try {
+      const body = await req.json();
+      bodyEmail = body?.gmail || body?.email;
+    } catch {
+      bodyEmail = undefined;
+    }
+
+    if (
+      bodyEmail &&
+      bodyEmail.trim().toLowerCase() !== sessionEmail.trim().toLowerCase()
+    ) {
+      return NextResponse.json({ message: "Forbidden" }, { status: 403 });
+    }
+
     const secret =
       process.env.JWT_SECRET ||
       process.env.JWT_SECRET_KEY ||
@@ -26,14 +41,21 @@ export async function POST(req) {
         "Content-Type": "application/json",
         ...(authHeader ? { Authorization: authHeader } : {}),
       },
-      body: JSON.stringify({ email: sessionEmail }),
+      body: JSON.stringify({ gmail: sessionEmail, email: sessionEmail }),
     });
+
+    if (data?.success === false || !data?.registrationNumber) {
+      return NextResponse.json(
+        { message: data?.error || data?.message || "Student not found" },
+        { status: 404 }
+      );
+    }
 
     return NextResponse.json(data, { status: 200 });
   } catch (error) {
-    return NextResponse.json(
-      { message: error.message || "Something went wrong" },
-      { status: 500 }
-    );
+    const msg = error?.message || "Something went wrong";
+    const statusMatch = msg.match(/^Backend error:\s*(\d{3})\b/);
+    const statusCode = statusMatch ? parseInt(statusMatch[1], 10) : 500;
+    return NextResponse.json({ message: msg }, { status: statusCode });
   }
 }
