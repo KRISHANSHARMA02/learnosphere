@@ -2,11 +2,11 @@ import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import HomePageClient from "@/components/HomePageClient";
 
 export const metadata = {
-    title: { absolute: "Home Tutors & Online Classes for Class 1-12 | Learnosphere" },
+  title: { absolute: "Home Tuition in India | Online & Offline Tutors | Learnosphere" },
   description:
-    "Learnosphere - Searching for personalized home tuition ? Our expert educators offer tailored solutions for students of all ages. Enroll today!",
+    "Find home tuition for Classes 1 to 12 with Learnosphere. Explore online tutoring and available in-person options by class, subject and educational board.",
   keywords:
-    "Home Tuition in Jaipur,Tuition,Home Tuition,Home tuition for exams, Home tuition services, teacher, student, tuition teacher, online education, tutor,Affordable home tuition, learning,Maths and english tutor near me ,maths tution near me, syllabus,english private tutor near me,IIT ,JEE MAIN ,JEE, science tution near me,online tutor,tuition in jaipur,home tutor near me,maths tutor near me ",
+    "Home Tuition in India, Online Tutors, Offline Tutors, Home Tuition for Classes 1 to 12, Learnosphere, CBSE, ICSE, State Boards",
 
   alternates: {
     canonical: "https://learnosphere.in/",
@@ -15,22 +15,15 @@ export const metadata = {
   openGraph: {
     type: "website",
     url: "https://learnosphere.in/",
-    title: "Book an Educator | Learnosphere | Home Tuition",
+    title: "Home Tuition in India | Online & Offline Tutors | Learnosphere",
     description:
-      "Learnosphere - Searching for personalized home tuition ? Our expert educators offer tailored solutions for students of all ages. Enroll today!",
+      "Find home tuition for Classes 1 to 12 with Learnosphere. Explore online tutoring and available in-person options by class, subject and educational board.",
     images: [
       {
         url: "https://learnosphere.s3.ap-south-1.amazonaws.com/public_images/slide1.jpg",
         width: 800,
         height: 600,
-        alt: "leanosphere hiring teacher Image Alt",
-      },
-    ],
-    additionalMetaTags: [
-      {
-        name: "keywords",
-        content:
-          "learnosphere,Home Tuition in Jaipur,Tuition,Home Tuition,Home tuition for exams, Home tuition services, teacher, student, tuition teacher, online education, tutor,Affordable home tuition, learning,Maths and english tutor near me ,maths tution near me, syllabus,english private tutor near me,IIT ,JEE MAIN ,JEE, science tution near me,online tutor,tuition in jaipur,home tutor near me,maths tutor near me, tuition near me, maths tuition, science tuition, English tuition, Hindi tuition, social science tuition, CBSE syllabus, class 10 syllabus, 2023-24 syllabus, CBSE Class 10 syllabus 2023-24, Class 10 board exam preparation, best tuition in Jaipur, maths tuition for Class 10, science tuition for Class 10, English tuition for Class 10, Hindi tuition for Class 10, social science tuition for Class 10, online tuition for Class 10, top tuition centers in Jaipur, CBSE exam tips, Class 10 study materials, CBSE sample papers, home tuition for Class 10 in Jaipur, Class 10 coaching near me, best tutors for Class 10, CBSE Class 10 updates, Class 10 tuition fees, tuition classes for Class 10, affordable tuition in Jaipur",
+        alt: "Learnosphere Home Tuition",
       },
     ],
   },
@@ -47,6 +40,7 @@ async function getSlides() {
         .map((slide) => ({
           id: slide.id,
           image: slide.imageUrl,
+          mobileImage: slide.mobileImageUrl || slide.imageUrl,
           alt: slide.title,
           link: slide.redirectUrl,
         }));

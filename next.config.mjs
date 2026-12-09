@@ -1,4 +1,11 @@
 /** @type {import('next').NextConfig} */
+if (
+  process.env.NODE_ENV === "development" &&
+  /^https:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(process.env.WEB_BACKEND_URL || "")
+) {
+  process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+}
+
 const nextConfig = {
     async redirects() {
     return [
@@ -93,8 +100,6 @@ const nextConfig = {
   reactStrictMode: true,
   env: {
     WEB_BACKEND_URL: process.env.WEB_BACKEND_URL || "http://127.0.0.1:5001",
-    APP_BACKEND_URL: process.env.APP_BACKEND_URL || "http://localhost:5000",
-    NEXT_PUBLIC_APP_BACKEND_URL: process.env.NEXT_PUBLIC_APP_BACKEND_URL || process.env.APP_BACKEND_URL || "http://localhost:5000",
   },
 };
 
