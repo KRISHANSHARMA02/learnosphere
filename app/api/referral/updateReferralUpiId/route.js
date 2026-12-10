@@ -1,14 +1,20 @@
 import { NextResponse } from "next/server";
 import { webBackendFetch } from "@/src/helper/webbackend_api";
+import { requireSessionAuth } from "@/src/helper/apiAuth";
 
 export async function POST(request) {
   try {
     const body = await request.json();
-    const { email, upiId } = body;
+    const { email: bodyEmail, upiId } = body;
 
-    if (!email || !upiId) {
+    const authResult = await requireSessionAuth(request, bodyEmail);
+    if (authResult.error) return authResult.error;
+
+    const email = authResult.sessionEmail;
+
+    if (!upiId) {
       return NextResponse.json(
-        { success: false, message: "Email and UPI ID are required" },
+        { success: false, message: "UPI ID is required" },
         { status: 400 },
       );
     }
@@ -25,7 +31,12 @@ export async function POST(request) {
     // Forward to actual backend
     const result = await webBackendFetch("/api/route/verify_and_save_vpa", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(authResult.authHeader
+          ? { Authorization: authResult.authHeader }
+          : {}),
+      },
       body: JSON.stringify({ email, upiId }),
     });
 

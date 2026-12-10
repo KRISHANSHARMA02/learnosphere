@@ -42,6 +42,7 @@ const RegistrationForm = () => {
 
 
   const [userdata, setuserdata] = useState({
+    identifier: "",
     name: "",
     email: "",
     password: "",
@@ -80,6 +81,8 @@ const RegistrationForm = () => {
         identifier,
         password,
         role: "teacher",
+        deviceInfo: { userAgent: typeof navigator !== "undefined" ? navigator.userAgent : "" },
+        callbackUrl: "/Teacherdashboard",
       });
 
       // Handle login errors
@@ -115,7 +118,6 @@ const RegistrationForm = () => {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              Authorization: `Bearer ${response.token}`, // Use the token from the login response
             },
             body: JSON.stringify({ identifier }), // Send the identifier in the request body
           }
@@ -225,6 +227,8 @@ const RegistrationForm = () => {
         identifier: email, // Use email as the identifier for login
         password, // Pass the same password used for signup
         role: "teacher",
+        deviceInfo: { userAgent: typeof navigator !== "undefined" ? navigator.userAgent : "" },
+        callbackUrl: "/Teacherdashboard",
       });
 
       if (loginResponse?.error) {

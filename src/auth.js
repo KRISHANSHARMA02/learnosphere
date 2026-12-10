@@ -41,7 +41,7 @@ export const {
           const response = await axios.post(endpoint, {
             identifier, // Use identifier instead of email
             password,
-            deviceInfo, // Send device info to the backend
+            ...(deviceInfo && deviceInfo !== "undefined" ? { deviceInfo } : {}),
           });
 
           if (response.data && response.data.user) {

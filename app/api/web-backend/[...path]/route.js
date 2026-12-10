@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { auth } from "@/src/auth";
+import { decodeProxyPath } from "@/src/helper/proxyEndpoint";
 
 const BACKEND_BASE_URL = (process.env.WEB_BACKEND_URL || "").replace(/\/+$/, "");
 
@@ -13,7 +14,14 @@ async function proxyRequest(req, context) {
   }
 
   const { path = [] } = await context.params;
-  const targetPath = Array.isArray(path) ? path.join("/") : path;
+  const decodedPath = decodeProxyPath(path);
+  const targetPath = decodedPath ?? (Array.isArray(path) ? path.join("/") : path);
+  if (!targetPath || targetPath.includes("..") || /^https?:\/\//i.test(targetPath)) {
+    return NextResponse.json(
+      { success: false, message: "Invalid proxy path" },
+      { status: 400 }
+    );
+  }
   const search = req.nextUrl?.search || "";
   const targetUrl = `${BACKEND_BASE_URL}/${targetPath}${search}`;
 

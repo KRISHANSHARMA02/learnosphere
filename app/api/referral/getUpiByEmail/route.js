@@ -1,21 +1,25 @@
 import { NextResponse } from "next/server";
 import { webBackendFetch } from "@/src/helper/webbackend_api";
+import { requireSessionAuth } from "@/src/helper/apiAuth";
 
 export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
-    const email = searchParams.get("email");
+    const queryEmail = searchParams.get("email");
 
-    if (!email) {
-      return NextResponse.json(
-        { success: false, message: "Email is required" },
-        { status: 400 }
-      );
-    }
+    const authResult = await requireSessionAuth(request, queryEmail);
+    if (authResult.error) return authResult.error;
+
+    const email = authResult.sessionEmail;
 
     // 🔁 Forward to backend (query param)
     const result = await webBackendFetch(
-      `/api/route/getUpiByEmail?email=${encodeURIComponent(email)}`
+      `/api/route/getUpiByEmail?email=${encodeURIComponent(email)}`,
+      {
+        headers: authResult.authHeader
+          ? { Authorization: authResult.authHeader }
+          : {},
+      }
     );
 
     // ❌ Backend error

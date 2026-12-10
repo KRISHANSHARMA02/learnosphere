@@ -1,13 +1,19 @@
 import { NextResponse } from "next/server";
 import { webBackendFetch } from "@/src/helper/webbackend_api";
+import { requireSessionAuth } from "@/src/helper/apiAuth";
 
 export async function POST(request) {
   try {
     const body = await request.json();
-    const { name, email, countrycode, mobilenumber, role, gender, address } = body;
+    const { name, email: bodyEmail, countrycode, mobilenumber, role, gender, address } = body;
+
+    const authResult = await requireSessionAuth(request, bodyEmail);
+    if (authResult.error) return authResult.error;
+
+    const email = authResult.sessionEmail;
 
     // Validate required fields
-    if (!name || !email || !countrycode || !mobilenumber || !role || !gender || !address) {
+    if (!name || !countrycode || !mobilenumber || !role || !gender || !address) {
       return NextResponse.json(
         {
           success: false,
@@ -22,6 +28,9 @@ export async function POST(request) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        ...(authResult.authHeader
+          ? { Authorization: authResult.authHeader }
+          : {}),
       },
       body: JSON.stringify({
         name,

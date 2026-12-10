@@ -41,9 +41,9 @@ export async function doCredentialLogin(credentials) {
       identifier: credentials.identifier, // Change 'email' to 'identifier'
       password: credentials.password,
       role: credentials.role,  // Keep the role field
-      deviceInfo: JSON.stringify(credentials.deviceInfo), // Convert deviceInfo to string
+      ...(credentials.deviceInfo !== undefined ? { deviceInfo: typeof credentials.deviceInfo === "string" ? credentials.deviceInfo : JSON.stringify(credentials.deviceInfo) } : {}),
       redirect: false,
-      callbackUrl: credentials.callbackUrl,
+      ...(credentials.callbackUrl ? { callbackUrl: credentials.callbackUrl } : {}),
     });
 
     if (response.error) {

@@ -14,7 +14,7 @@ const mapTeacherFromApi = (tutor) => ({
   BaseRate: tutor.price,
   currencySymbol: tutor.currency?.symbol || "₹",
   badge: tutor.position === "New" ? "New" : null,
-  isApproved: tutor.is_approved || tutor.isApproved || false,
+  isApproved: tutor.is_approved ?? tutor.isApproved ?? true,
   
 });
 
