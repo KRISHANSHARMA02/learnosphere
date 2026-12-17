@@ -24,16 +24,13 @@ const Quizbutton = () => {
           </h3>
           <ol className="text-gray-600 mt-0 md:mt-3 flex flex-col gap-2 list-decimal font-semibold text-[.5em] sm:text-[.7em] md:text-[.8em] lg:text-[.9em]">
             <li>
-              Offers a wide range of courses, quizzes, and interactive content
-              for learners of all levels
+              Practise different topics, revise concepts and test your understanding through available quizzes and learning resources.
             </li>
             <li>
-              Focuses on enhancing academic knowledge, professional skills, and
-              personal growth.
+              Focuses on strengthening school learning, academic knowledge, and concept clarity.
             </li>
             <li>
-              Connects you with like-minded individuals and experts, fostering
-              collaboration and knowledge sharing.
+              Explore courses, quizzes, and interactive resources through your Learnosphere account.
             </li>
           </ol>
           <Link href="/Online-Quiz">

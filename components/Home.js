@@ -23,9 +23,12 @@ const Home = ({ initialSlides }) => {
     const fetchSlides = async () => {
       try {
         const cachedSlides = localStorage.getItem("homepage_slides");
-        if (cachedSlides && !initialSlides) {
-          setSlides(JSON.parse(cachedSlides));
-          setIsLoading(false);
+        if (cachedSlides && (!initialSlides || initialSlides.length === 0)) {
+          const parsedCache = JSON.parse(cachedSlides);
+          if (Array.isArray(parsedCache) && parsedCache.length > 0) {
+            setSlides(parsedCache);
+            setIsLoading(false);
+          }
         }
 
         const response = await fetch(`${WEB_BACKEND_URL}/api/route/public`);
@@ -39,6 +42,7 @@ const Home = ({ initialSlides }) => {
             .map((slide) => ({
               id: slide.id,
               image: slide.imageUrl,
+              mobileImage: slide.mobileImageUrl || slide.imageUrl,
               alt: slide.title,
               link: slide.redirectUrl,
             }));
@@ -48,7 +52,7 @@ const Home = ({ initialSlides }) => {
           throw new Error("Invalid data format");
         }
       } catch (err) {
-        if (!localStorage.getItem("homepage_slides") && (!initialSlides || initialSlides.length === 0)) {
+        if ((!initialSlides || initialSlides.length === 0) && slides.length === 0) {
           setError(err.message);
         }
       } finally {
@@ -79,16 +83,15 @@ const Home = ({ initialSlides }) => {
     setCurrentIndex(index);
   };
 
+  if (!isLoading && slides.length === 0) {
+    return <div name="home" className="mt-16 md:mt-[84px]" />;
+  }
+
   return (
     <div name="home" className="mt-11 md:mt-[80px] bg-[#fff] relative w-full">
       <div className="relative  h-[34vh] sm:h-[60vh] md:h-[50vh] lg:h-[50vh] xl:h-[75vh] object-cover overflow-hidden  ">
         {isLoading && (
           <div className="w-full h-full bg-gray-200 animate-pulse"></div>
-        )}
-        {error && (
-          <div className="w-full h-full flex items-center justify-center bg-gray-100 text-red-500">
-            Error: {error}
-          </div>
         )}
         {!isLoading && !error && slides.map((slide, index) => (
           <div
@@ -120,19 +123,37 @@ const Home = ({ initialSlides }) => {
                       fill
                       priority={index === 0}
                       quality={100}
-                      className="object-contain md:object-fill"
+                      className="hidden md:block object-contain md:object-fill"
+                      alt={slide.alt || "slider image"}
+                    />
+                    <Image
+                      src={slide.mobileImage || slide.image || "/PlaceholderImage.png"}
+                      fill
+                      priority={index === 0}
+                      quality={100}
+                      className="block md:hidden object-contain"
                       alt={slide.alt || "slider image"}
                     />
                   </Link>
                 ) : (
-                  <Image
-                    src={slide.image || "/PlaceholderImage.png"}
-                    fill
-                    priority={index === 0}
-                    quality={100}
-                    className="object-contain md:object-fill"
-                    alt={slide.alt || "slider image"}
-                  />
+                  <>
+                    <Image
+                      src={slide.image || "/PlaceholderImage.png"}
+                      fill
+                      priority={index === 0}
+                      quality={100}
+                      className="hidden md:block object-contain md:object-fill"
+                      alt={slide.alt || "slider image"}
+                    />
+                    <Image
+                      src={slide.mobileImage || slide.image || "/PlaceholderImage.png"}
+                      fill
+                      priority={index === 0}
+                      quality={100}
+                      className="block md:hidden object-contain"
+                      alt={slide.alt || "slider image"}
+                    />
+                  </>
                 )}
               </div>
             </div>

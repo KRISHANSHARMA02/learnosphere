@@ -19,9 +19,19 @@ module.exports = {
           '0%': { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(-50%)' },
         },
+        'marquee-ltr': {
+          '0%': { transform: 'translateX(-50%)' },
+          '100%': { transform: 'translateX(0)' },
+        },
+        'marquee-rtl': {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
       },
       animation: {
         marquee: 'marquee 30s linear infinite',
+        'marquee-ltr': 'marquee-ltr 35s linear infinite',
+        'marquee-rtl': 'marquee-rtl 35s linear infinite',
       },
     },
   },

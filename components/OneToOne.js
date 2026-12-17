@@ -7,26 +7,26 @@ export default function OneToOneHomeSection() {
     const features = [
         {
             emoji: "🎯",
-            title: "Personalised Focus",
-            desc: "Every class is tailored to your learning speed & needs.",
+            title: "Ask Questions & Clear Doubts",
+            desc: "Ask questions and clear doubts during lessons while spending more time understanding difficult concepts.",
             buttonText: "1-on-1 Classes →"
         },
         {
             emoji: "🧠",
-            title: "Concept Clarity",
-            desc: "Understand topics deeply with 1-on-1 expert guidance.",
+            title: "Tailored to Your Class",
+            desc: "Learn according to your class and subject requirements with direct guidance from an educator.",
             buttonText: "Clear My Doubts →"
         },
         {
             emoji: "⚡",
-            title: "Fast Progress",
-            desc: "Track improvement and get instant feedback.",
+            title: "Practise School Topics",
+            desc: "Practise topics covered in school and focus on the areas where you need extra attention.",
             buttonText: "Prep for Exams →"
         },
         {
             emoji: "📚",
-            title: "Exam Ready",
-            desc: "Stay ahead with board-specific and competitive prep.",
+            title: "Focused Exam Guidance",
+            desc: "Prepare for tests and examinations with focused guidance through one-to-one tutoring.",
             buttonText: "Boost My Skills →"
         },
     ];
@@ -37,12 +37,12 @@ export default function OneToOneHomeSection() {
 
                 {/* Heading */}
                 <h2 className="text-3xl md:text-4xl font-bold text-gray-800 text-center mb-4">
-                    One-on-One Live Learning —{" "}
-                    <span className="text-orange-600">Made for Every Student</span>
+                    Individual Attention Through{" "}
+                    <span className="text-orange-600">One-to-One Tuition</span>
                 </h2>
 
-                <p className="text-gray-700 text-center max-w-2xl mx-auto mb-12 text-lg">
-                    Boost understanding, confidence, and performance with personalised 1-on-1 sessions.
+                <p className="text-gray-700 text-center max-w-3xl mx-auto mb-12 text-lg">
+                    Every student has different strengths, questions and areas that need attention. One-to-one tuition gives students the opportunity to work directly with an educator and focus on the topics they need help with.
                 </p>
 
                 {/* 4 Glass Cards */}

@@ -33,15 +33,15 @@ const Exam1 = () => {
   return (
     <div className="m-4 bg-white">
       <div className="flex flex-col justify-center items-center">
-        <h2 className="text-2xl md:text-3xl font-bold pt-8 font-Poppins">
-          Achieve Your Goals
+        <h2 className="text-2xl md:text-3xl font-bold pt-8 font-Poppins text-center">
+          Find Home Tutors for Classes 1 to 12
         </h2>
-        <p className="text-base md:text-xl pt-1 pl-3 sm:pl-0 md:pl-0 font-Poppins text-center">
-          Book certified and selected educators with{" "}
+        <p className="text-base md:text-xl pt-1 pl-3 sm:pl-0 md:pl-0 font-Poppins text-center max-w-3xl">
+          Explore academic tutoring options according to your child&apos;s current class with{" "}
           <span className="text-[1.5rem] md:text-2xl font-bold font-poppins">
             Learn<b className="text-orange-600">O</b>sphere.in
-          </span>{" "}
-          platform
+          </span>
+          . From foundational subjects to senior secondary academics, find educators based on the student&apos;s learning requirements.
         </p>
         <IoRemoveOutline size={70} />
       </div>
@@ -50,7 +50,7 @@ const Exam1 = () => {
           <div className="bg-slate-50 h-auto relative flex flex-col justify-center items-center border-2 rounded-xl shadow-lg m-3 md:m-0" onMouseEnter={hoverPrimary} onMouseLeave={leavePrimary}>
             <div className="bg-slate-900 rounded-br-xl rounded-bl-xl absolute top-0">
               <h2 className="text-white text-lg font-Poppins font-bold p-2">
-                Classes LKG - 3
+                Classes 1 to 5
               </h2>
             </div>
             <div className="flex flex-col md:flex-col lg:flex-row my-14">
@@ -58,32 +58,22 @@ const Exam1 = () => {
                 src={kids || '/PlaceholderImage.png'} 
                 height={300}
                 width={300}
-                alt="Kids learning in LKG to Class 3"
+                alt="Primary Classes (Classes 1 to 5)"
                 priority
                 className="rounded-xl p-2 mx-auto"
               />
               <div className="flex flex-col justify-center items-center p-3" >
                 <h2 className="text-xl font-bold font-poppins">
-                  Learn<b className="text-orange-600">O</b>sphere.in
+                  Primary Classes (Classes 1 to 5)
                 </h2>
-                <p className="text-lg font-semibold text-balance font-Poppins text-slate-700 p-2 text-center md:text-left">
-                  Specially crafted early learning program for young minds
+                <p className="text-base font-semibold text-balance font-Poppins text-slate-700 p-2 text-center md:text-left">
+                  Build a strong foundation in school subjects. Explore academic support for Mathematics, English, Environmental Studies and other primary-level subjects.
                 </p>
-                {/* <Link
-                  href="/Student"
-                  className="bg-orange-600 text-white py-2 font-Poppins font-bold flex gap-2 hover:bg-orange-500 px-4 rounded-md w-full md:w-48 items-center text-center"
-                >
-                  Book a Free Demo{" "}
-                  <IoIosArrowRoundForward
-                    size={25}
-                    className="text-white animate-ping"
-                  />
-                </Link> */}
                 <Link
   href="/Student"
-  className="flex items-center justify-center gap-2 w-full md:w-48 px-4 py-2 bg-orange-600 text-white font-Poppins font-bold rounded-md hover:bg-orange-500 transition duration-200"
+  className="flex items-center justify-center gap-2 w-full md:w-52 px-4 py-2 bg-orange-600 text-white font-Poppins font-bold rounded-md hover:bg-orange-500 transition duration-200"
 >
-  <span>Book a Free Demo</span>
+  <span>Find a Home Tutor</span>
   <IoIosArrowRoundForward size={25} className="text-white animate-ping" />
 </Link>
 
@@ -94,7 +84,7 @@ const Exam1 = () => {
           <div className="bg-slate-50 h-auto relative flex flex-col justify-center  items-center border-2 rounded-xl shadow-lg m-3 md:m-0" onMouseEnter={hoverClass} onMouseLeave={leaveClass}>
             <div className="bg-slate-900 rounded-br-xl rounded-bl-xl absolute top-0">
               <h2 className="text-white text-lg font-Poppins font-bold p-2">
-                Classes 4 - 12
+                Classes 6 to 8
               </h2>
             </div>
             <div className="flex flex-col md:flex-col  lg:flex-row  items-center my-14">
@@ -103,19 +93,81 @@ const Exam1 = () => {
                 height={300}
                 width={300}
                 priority
-                alt="Kids learning in Class-4 to Class - 12"
+                alt="Middle School (Classes 6 to 8)"
                 className="rounded-xl p-2 w-44 mx-auto"
               />
               <div className="flex flex-col justify-center items-center p-3">
                 <h2 className="text-xl font-bold font-poppins">
-                  Learn<b className="text-orange-600">O</b>sphere.in
+                  Middle School (Classes 6 to 8)
                 </h2>
-                <p className="text-lg font-semibold text-wrap font-Poppins text-slate-700 p-2 text-center md:text-left">
-                  Book educator for any Board class
+                <p className="text-base font-semibold text-wrap font-Poppins text-slate-700 p-2 text-center md:text-left">
+                  Develop a better understanding of school subjects with focused support in Mathematics, Science, English, Social Science and more.
                 </p>
                 <Link
                   href="/Student"
-                  className="bg-orange-600 text-white py-2 font-Poppins font-bold hover:bg-orange-500 px-3 rounded-md w-full md:w-40 text-center"
+                  className="bg-orange-600 text-white py-2 font-Poppins font-bold hover:bg-orange-500 px-3 rounded-md w-full md:w-44 text-center"
+                >
+                  Explore More
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-slate-50 h-auto relative flex flex-col justify-center items-center border-2 rounded-xl shadow-lg m-3 md:m-0">
+            <div className="bg-slate-900 rounded-br-xl rounded-bl-xl absolute top-0">
+              <h2 className="text-white text-lg font-Poppins font-bold p-2">
+                Classes 9 and 10
+              </h2>
+            </div>
+            <div className="flex flex-col md:flex-col lg:flex-row items-center my-14">
+              <Image
+                src={kids || '/PlaceholderImage.png'}
+                height={300}
+                width={300}
+                alt="Secondary School (Classes 9 and 10)"
+                className="rounded-xl p-2 mx-auto"
+              />
+              <div className="flex flex-col justify-center items-center p-3">
+                <h2 className="text-xl font-bold font-poppins">
+                  Secondary School (Classes 9 and 10)
+                </h2>
+                <p className="text-base font-semibold text-balance font-Poppins text-slate-700 p-2 text-center md:text-left">
+                  Strengthen subject understanding, clear chapter-wise doubts and prepare for school assessments and board examinations.
+                </p>
+                <Link
+                  href="/Student"
+                  className="bg-orange-600 text-white py-2 font-Poppins font-bold hover:bg-orange-500 px-4 rounded-md w-full md:w-52 text-center"
+                >
+                  Find Tutors for Classes 1 to 12
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-slate-50 h-auto relative flex flex-col justify-center items-center border-2 rounded-xl shadow-lg m-3 md:m-0">
+            <div className="bg-slate-900 rounded-br-xl rounded-bl-xl absolute top-0">
+              <h2 className="text-white text-lg font-Poppins font-bold p-2">
+                Classes 11 and 12
+              </h2>
+            </div>
+            <div className="flex flex-col md:flex-col lg:flex-row items-center my-14">
+              <Image
+                src={class12 || '/PlaceholderImage.png'}
+                height={300}
+                width={300}
+                alt="Senior Secondary (Classes 11 and 12)"
+                className="rounded-xl p-2 w-44 mx-auto"
+              />
+              <div className="flex flex-col justify-center items-center p-3">
+                <h2 className="text-xl font-bold font-poppins">
+                  Senior Secondary (Classes 11 and 12)
+                </h2>
+                <p className="text-base font-semibold text-wrap font-Poppins text-slate-700 p-2 text-center md:text-left">
+                  Explore subject-specific tutoring for Physics, Chemistry, Mathematics, Biology, Accountancy, Economics and other available subjects.
+                </p>
+                <Link
+                  href="/Student"
+                  className="bg-orange-600 text-white py-2 font-Poppins font-bold hover:bg-orange-500 px-3 rounded-md w-full md:w-44 text-center"
                 >
                   Explore More
                 </Link>

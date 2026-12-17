@@ -53,8 +53,11 @@ const Whyus = () => {
       {/* Header */}
       <div className="flex flex-col items-center justify-center text-center">
         <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-Poppins font-bold pt-5">
-          Learning has never been this easy!
+          Find and Connect with an Educator Through Learnosphere
         </h2>
+        <p className="text-sm sm:text-base text-gray-600 font-Poppins mt-2">
+          Getting started with Learnosphere involves three simple steps.
+        </p>
         <IoRemoveOutline size={60} className="text-orange-500 mt-2" />
       </div>
 
@@ -64,10 +67,10 @@ const Whyus = () => {
         <div className="flex flex-col justify-start bg-gradient-to-l from-orange-50 to-white rounded-xl p-5 shadow-md hover:shadow-xl transition-all duration-300">
           <IoCallOutline size={40} className="text-orange-500 mb-4 animate-bounce" />
           <h3 className="text-base sm:text-lg md:text-xl font-Poppins font-bold mb-2">
-            Find your perfect Educator match
+            1. Create Your Student Account
           </h3>
           <p className="text-sm sm:text-base text-gray-700 font-Poppins">
-            Search profiles of educators across all subjects. Everything from grades, prices, reviews, and more—checked and verified for your peace of mind.
+            Register on Learnosphere and complete your student profile with details such as your class, subjects and learning preferences.
           </p>
         </div>
 
@@ -75,10 +78,10 @@ const Whyus = () => {
         <div className="flex flex-col justify-start bg-gradient-to-l from-orange-50 to-white rounded-xl p-5 shadow-md hover:shadow-xl transition-all duration-300">
           <IoIosSearch size={40} className="text-orange-500 mb-4 animate-bounce" />
           <h3 className="text-base sm:text-lg md:text-xl font-Poppins font-bold mb-2">
-            Meet your perfect educator
+            2. Explore Educator Profiles
           </h3>
           <p className="text-sm sm:text-base text-gray-700 font-Poppins">
-            Shortlist your perfect match, then connect via the Learnosphere app or site. Booking is simple, secure, and convenient—online or in person!
+            Browse available educator profiles according to your class, subject and preferred learning format. Review the relevant profile information before making your choice.
           </p>
         </div>
 
@@ -86,13 +89,16 @@ const Whyus = () => {
         <div className="flex flex-col justify-start bg-gradient-to-l from-orange-50 to-white rounded-xl p-5 shadow-md hover:shadow-xl transition-all duration-300">
           <SlCalender size={40} className="text-orange-500 mb-4 animate-bounce" />
           <h3 className="text-base sm:text-lg md:text-xl font-Poppins font-bold mb-2">
-            Know you’re safeguarded
+            3. Connect with Your Selected Educator
           </h3>
           <p className="text-sm sm:text-base text-gray-700 font-Poppins">
-            You're backed by Learnosphere’s 100% money-back guarantee and platform protections. We focus on your safety, so you can focus on learning!
+            Follow the platform&apos;s process to access tutor contact details and connect with your selected educator. Discuss your learning requirements and arrange the next steps.
           </p>
         </div>
       </div>
+      <p className="mt-6 text-center text-xs sm:text-sm italic text-gray-600 font-Poppins">
+        Student registration is required before accessing tutor contact details through Learnosphere.
+      </p>
     </div>
   );
 };

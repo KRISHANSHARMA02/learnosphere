@@ -32,10 +32,8 @@ import Slider from "@/components/CourseSlider";
 import Popup from "@/components/Popup";
 import IconMarquee from "@/components/IconsSlider";
 import ParaCards from "@/components/Card2Para";
-import OneToOneHomeSection from "@/components/OneToOne"
+import OneToOneHomeSection from "@/components/OneToOne";
 import Chatbot from "@/components/Chatbot";
-
-// import Footer from "@/components/Footer";
 
 const Page = ({ initialSlides }) => {
   const [results, setResults] = useState([]);
@@ -60,12 +58,11 @@ const Page = ({ initialSlides }) => {
         <div data-aos="fade-up">
           <About />
         </div>
-        
-      <div data-aos="fade-up">
-        <OneToOneHomeSection />
-      </div>
-      
-        {/* ✅ Insert Popup here */}
+
+        <div data-aos="fade-up">
+          <OneToOneHomeSection />
+        </div>
+
         <Popup />
         <div data-aos="fade-up">
           <Exam1 />
@@ -120,8 +117,7 @@ const Page = ({ initialSlides }) => {
         </div>
       </div>
 
-       <Chatbot />
-      {/* <Uparrow2 /> */}
+      <Chatbot />
       <div data-aos="fade-up">
         <Footer1 />
       </div>
