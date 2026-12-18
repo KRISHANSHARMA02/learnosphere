@@ -46,7 +46,7 @@ async function safeFetchBlogs(url) {
 ---------------------------------- */
 export async function getAllBlogs() {
   return safeFetchBlogs(
-    `${BLOGS_URL}?_embed&per_page=100`
+    `${BLOGS_URL}?per_page=100&_embed=wp:featuredmedia,author`
   );
 }
 
@@ -55,7 +55,7 @@ export async function getAllBlogs() {
 ---------------------------------- */
 export async function getRecentBlogs() {
   const blogs = await safeFetchBlogs(
-    `${BLOGS_URL}?_embed&per_page=100`
+    `${BLOGS_URL}?per_page=100&_embed=wp:featuredmedia,author`
   );
 
   return blogs;

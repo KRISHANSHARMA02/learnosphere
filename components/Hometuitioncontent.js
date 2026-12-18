@@ -60,6 +60,7 @@ export default function HomeTuitionContent({
   headline,
   teachers = [],
   slug,
+  faqs = [],
 }) {
   useEffect(() => {
     AOS.init({ duration: 1000 });
@@ -70,53 +71,6 @@ export default function HomeTuitionContent({
   const cityKey = cityData?.city?.toLowerCase();
 
   const cityContent = cityContentMap[cityKey];
-
-  const defaultFaqs = [
-    {
-      question: " How does Learnosphere match the right tutor with a student?",
-
-      answer:
-        "Learnosphere uses a smart matching system that considers the student's grade, subject, learning style, and tutor expertise to ensure the perfect fit.",
-    },
-
-    {
-      question: "What subjects and exams do Learnosphere tutors cover?",
-
-      answer:
-        "Our tutors cover all school subjects (Math, Science, English, Hindi, Social Science, Accounts, Economics, Computer Science, etc.) and competitive exams like IIT-JEE, NEET, Olympiads, CUET, NDA, and CA Foundation.",
-    },
-
-    {
-      question: "Can parents track their child's progress?",
-
-      answer:
-        "Absolutely! Learnosphere provides regular assessments and progress updates so parents can monitor improvement.",
-    },
-
-    {
-      question: "How much does Learnosphere home tuition cost?",
-
-      answer:
-        " Learnosphere offers affordable and flexible plans, ensuring quality education at budget-friendly prices.",
-    },
-
-    {
-      question: "Can tutors earn well with Learnosphere?",
-
-      answer:
-        "Yes! Tutors enjoy flexible opportunities, good earning potential, and recognition as part of India's trusted education platform.",
-    },
-
-    {
-      question:
-        "Do you provide tuition for all boards like CBSE, ICSE, and State Boards?",
-
-      answer:
-        "Yes, we provide expert tutors for CBSE, ICSE, and all major State Boards across India.",
-    },
-  ];
-
-  const faqs = (cityContent?.faqs && cityContent.faqs.length > 0) ? cityContent.faqs : defaultFaqs;
 
   const FeatureCard = ({ title, desc }) => (
     <motion.div
@@ -279,6 +233,32 @@ export default function HomeTuitionContent({
                   ))}
                 </ol>
               )}
+              {section.table && section.table.headers && section.table.rows && (
+                <div className="overflow-x-auto mb-4 rounded-xl border border-gray-200 bg-white">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="bg-orange-50 border-b border-gray-200">
+                        {section.table.headers.map((header, hIdx) => (
+                          <th key={hIdx} className="px-4 py-3 text-sm font-semibold text-gray-900">
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-200">
+                      {section.table.rows.map((row, rIdx) => (
+                        <tr key={rIdx} className="hover:bg-orange-50/40">
+                          {row.map((cell, cIdx) => (
+                            <td key={cIdx} className="px-4 py-3 text-sm text-gray-700">
+                              {cIdx === 0 ? <strong className="text-gray-900">{cell}</strong> : cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
               {section.subsections && section.subsections.length > 0 && (
                 <div className="space-y-4 mt-4">
                   {section.subsections.map((sub, subIdx) => (
@@ -354,42 +334,46 @@ export default function HomeTuitionContent({
 
       {/* FAQ */}
 
-      <section className="max-w-5xl mx-auto mt-16 px-4">
-        <h2 className="mb-10 text-3xl font-semibold text-center text-gray-800">
-          Frequently Asked Questions
-        </h2>
+      {faqs.length > 0 && (
+        <>
+          <section className="max-w-5xl mx-auto mt-16 px-4">
+            <h2 className="mb-10 text-3xl font-semibold text-center text-gray-800">
+              Frequently Asked Questions
+            </h2>
 
-        {faqs.map(({ question, answer }) => (
-          <FaqItem key={question} question={question} answer={answer} />
-        ))}
-      </section>
+            {faqs.map(({ question, answer }) => (
+              <FaqItem key={question} question={question} answer={answer} />
+            ))}
+          </section>
 
-      {/* FAQ Schema */}
+          {/* FAQ Schema */}
 
-      <Script
-        id="faq-schema"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
+          <Script
+            id="faq-schema"
+            type="application/ld+json"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
 
-            "@type": "FAQPage",
+                "@type": "FAQPage",
 
-            mainEntity: faqs.map((faq) => ({
-              "@type": "Question",
+                mainEntity: faqs.map((faq) => ({
+                  "@type": "Question",
 
-              name: faq.question,
+                  name: faq.question,
 
-              acceptedAnswer: {
-                "@type": "Answer",
+                  acceptedAnswer: {
+                    "@type": "Answer",
 
-                text: faq.answer,
-              },
-            })),
-          }),
-        }}
-      />
+                    text: faq.answer,
+                  },
+                })),
+              }),
+            }}
+          />
+        </>
+      )}
     </div>
   );
 }
