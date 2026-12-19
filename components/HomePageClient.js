@@ -10,7 +10,7 @@ import Benifits from "@/components/Benifits";
 import Footer1 from "@/components/Footer1";
 import Sociallinks2 from "@/components/Sociallinks2";
 import Uparrow2 from "@/components/Uparrow";
-import Guaranty from "@/components/Guaranty";
+// import Guaranty from "@/components/Guaranty";
 import Whyus from "@/components/Whyus";
 import Buttoncard from "@/components/Buttoncard";
 import Card1 from "@/components/Card1";
@@ -106,9 +106,9 @@ const Page = ({ initialSlides }) => {
         <div data-aos="fade-up">
           <ParaCards />
         </div>
-        <div data-aos="fade-up">
+        {/* <div data-aos="fade-up">
           <Guaranty />
-        </div>
+        </div> */}
         <div data-aos="fade-up">
           <IconMarquee />
         </div>

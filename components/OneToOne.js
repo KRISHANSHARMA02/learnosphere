@@ -32,25 +32,25 @@ export default function OneToOneHomeSection() {
     ];
 
     return (
-        <section className="w-full py-16 bg-gradient-to-br from-orange-50 via-orange-100 to-red-50 rounded-3xl my-20 shadow-xl">
-            <div className="max-w-6xl mx-auto px-6">
+        <section className="w-full py-10 sm:py-16 bg-gradient-to-br from-orange-50 via-orange-100 to-red-50 rounded-3xl my-10 sm:my-20 shadow-xl">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
                 {/* Heading */}
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-800 text-center mb-4">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 text-center mb-4">
                     Individual Attention Through{" "}
                     <span className="text-orange-600">One-to-One Tuition</span>
                 </h2>
 
-                <p className="text-gray-700 text-center max-w-3xl mx-auto mb-12 text-lg">
+                <p className="text-gray-700 text-center max-w-3xl mx-auto mb-8 sm:mb-12 text-base sm:text-lg">
                     Every student has different strengths, questions and areas that need attention. One-to-one tuition gives students the opportunity to work directly with an educator and focus on the topics they need help with.
                 </p>
 
                 {/* 4 Glass Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mt-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8 items-stretch">
                     {features.map((item, index) => (
                         <div
                             key={index}
-                            className="backdrop-blur-xl bg-white/30 border border-white/40 rounded-2xl shadow-xl
+                            className="flex flex-col h-full backdrop-blur-xl bg-white/30 border border-white/40 rounded-2xl shadow-xl
                                p-6 text-center hover:-translate-y-2 transition-all duration-300"
                         >
                             <div className="text-5xl mb-4">{item.emoji}</div>
@@ -59,12 +59,12 @@ export default function OneToOneHomeSection() {
                                 {item.title}
                             </h3>
 
-                            <p className="text-gray-700 text-sm">{item.desc}</p>
-                            <div className="text-center text-md mt-12">
+                            <p className="text-gray-700 text-sm leading-relaxed flex-grow">{item.desc}</p>
+                            <div className="text-center mt-auto pt-8">
                                 <button
                                     onClick={() => router.push("/live-one-to-one")}
-                                    className="px-6 py-2 rounded-xl bg-orange-50 backdrop-blur-lg border border-orange-700
-                                     text-orange-700 hover:text-white shadow-lg hover:bg-orange-700 hover:shadow-xl transition-all duration-300"
+                                    className="px-5 py-2 rounded-xl bg-orange-50 backdrop-blur-lg border border-orange-700
+                                     text-orange-700 text-sm sm:text-base font-medium whitespace-nowrap hover:text-white shadow-lg hover:bg-orange-700 hover:shadow-xl transition-all duration-300"
                                 >
                                     {item.buttonText}
                                 </button>

@@ -42,53 +42,54 @@ const About = () => {
   ];
 
   return (
-    <div name="about" className="px-6 lg:px-0 py-12 bg-[#fff] w-full font-Poppins lg:m-4">
-      <div className="flex flex-col bg-transparent justify-center items-center text-center">
-        <p className="text-sm md:text-lg leading-relaxed">
-          Looking for the right tutor for your child? Explore home tuition through Learnosphere.
-          <span className="block md:inline">
-            {" "}Find online tutoring and available in-person home tuition options
-          </span>{" "}
-          based on your child&apos;s class, subject and learning requirements.
-        </p>
+    <div name="about" className="px-4 sm:px-6 lg:px-8 py-8 sm:py-12 bg-[#fff] w-full font-Poppins">
+      <div className="w-full flex flex-col justify-center items-center text-center">
+        <h1 className="w-full text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-gray-900 leading-tight">
+          Learn<span className="text-orange-600">O</span>sphere.in - Find Home Tuition
+          for Classes 1 to 12
+        </h1>
 
-        <p className="text-sm md:text-lg leading-relaxed mt-3">
-          Choose a learning format that suits your needs, explore educator profiles and find academic support for school subjects.
-        </p>
+        <div className="w-full mt-4 sm:mt-5 space-y-3 text-gray-700">
+          <p className="w-full text-sm sm:text-base md:text-lg leading-relaxed">
+            Looking for the right tutor for your child? Explore home tuition through Learnosphere.{" "}
+            Find online tutoring and available in-person home tuition options based on your child&apos;s class, subject and learning requirements.
+          </p>
 
-        <p className="text-xs md:text-sm italic text-gray-600 leading-relaxed mt-3">
-          In-person tutor availability depends on your location and available educators.
-        </p>
+          <p className="w-full text-sm sm:text-base md:text-lg leading-relaxed">
+            Choose a learning format that suits your needs, explore educator profiles and find academic support for school subjects.
+          </p>
 
-        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <p className="w-full text-xs sm:text-sm italic text-gray-500 leading-relaxed pt-1">
+            In-person tutor availability depends on your location and available educators.
+          </p>
+        </div>
+
+        <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row w-full sm:w-auto justify-center items-center gap-3">
           <Link
             href="/Student"
-            className="bg-orange-600 text-white py-2 px-5 font-Poppins font-bold hover:bg-orange-500 rounded-md transition duration-200"
+            className="w-full sm:w-auto bg-orange-600 text-white py-2.5 px-6 font-Poppins font-bold hover:bg-orange-500 rounded-md transition duration-200 shadow-sm text-center"
           >
             Find a Home Tutor
           </Link>
           <Link
             href="/home-tuition"
-            className="border border-orange-600 text-orange-700 py-2 px-5 font-Poppins font-bold hover:bg-orange-600 hover:text-white rounded-md transition duration-200"
+            className="w-full sm:w-auto border border-orange-600 text-orange-700 py-2.5 px-6 font-Poppins font-bold hover:bg-orange-600 hover:text-white rounded-md transition duration-200 text-center"
           >
             Explore Tuition Options
           </Link>
         </div>
       </div>
-      <div className="flex justify-center items-center text-center flex-col py-7">
-        <h1 className="text-xl md:text-4xl font-extrabold">
-          Learn<b className="text-orange-600">O</b>sphere.in - Find Home Tuition
-          for Classes 1 to 12
-        </h1>
-        <h2 className="text-base md:text-xl font-bold text-gray-800 mt-3">
+
+      <div className="flex justify-center items-center text-center flex-col pt-8 sm:pt-10 pb-6 sm:pb-7">
+        <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900">
           Explore Home Tuition Options That Suit Your Needs
         </h2>
-        <p className="text-sm md:text-base text-gray-600 mt-2 max-w-2xl">
+        <p className="text-sm sm:text-base text-gray-600 mt-2 w-full max-w-3xl leading-relaxed">
           Every student has different learning requirements. Explore available tutoring formats and choose the option that works best for your child.
         </p>
-        <IoRemoveOutline size={50} className="mt-2 md:mt-4" />
+        <IoRemoveOutline size={50} className="mt-2 md:mt-4 text-orange-600" />
       </div>
-      <div className="grid gird-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 ">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {Success.map(({ id, src, heading, paragraph, href, cta }) => (
           <div
             key={id}

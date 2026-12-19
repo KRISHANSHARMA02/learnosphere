@@ -2,10 +2,14 @@ import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
+const BACKEND_BASE_URL = (
+  process.env.WEB_BACKEND_URL || "https://dev-backend.learnosphere.in"
+).replace(/\/+$/, "");
+
 export async function GET(req) {
   try {
     const response = await fetch(
-      `https://dev-backend.learnosphere.in/api/route/getActivePopup`,
+      `${BACKEND_BASE_URL}/api/route/getActivePopup`,
       {
         method: "GET",
         cache: "no-store",

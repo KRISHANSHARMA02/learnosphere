@@ -23,7 +23,11 @@ const mathTopicTitles = {
   "singular-matrix-example": "Singular Matrix Example – Definition, Properties & Solved Examples | Learnosphere",
   "hexagon-lines-of-symmetry": "Hexagon Lines of Symmetry – Diagram, Properties & Examples | Learnosphere",
   "missing-numbers": "Missing Numbers in Maths – Rules, Examples & Practice",
-  "maths-formulas-for-class-6": "Class 6 Maths Formulas – Important Formulas & Examples"
+  "maths-formulas-for-class-6": "Class 6 Maths Formulas – Important Formulas & Examples",
+  "area-of-rectangle-formula": "Area of a Rectangle: Formula, Examples & Practice",
+  "divisibility-rules-for-4": "Divisibility Rule of 4 Test, Examples & Practice",
+  "metric-system-chart": "Metric System Chart Units, Prefixes & Conversions | Learnosphere",
+  "volume-of-a-circle": "Volume of a Circle: Why It Has None & What to Use"
 };
 
 const mathTopicsDescriptions = {
@@ -53,7 +57,11 @@ const mathTopicsDescriptions = {
   "singular-matrix-example": "Learn singular matrix definition, properties, determinant formula and solved examples. Understand how to identify singular matrices in linear algebra.",
   "hexagon-lines-of-symmetry": "Learn the 6 lines of symmetry of a regular hexagon, with geometric properties, interior angle formulas, examples and easy explanations.",
   "missing-numbers": "Learn how to find missing numbers in maths using number sequences, patterns and simple examples. Practise missing number questions with LearnOsphere.",
-  "maths-formulas-for-class-6": "Explore important Class 6 Maths formulas for geometry, fractions, perimeter, area and basic mathematics with examples and explanations."
+  "maths-formulas-for-class-6": "Explore important Class 6 Maths formulas for geometry, fractions, perimeter, area and basic mathematics with examples and explanations.",
+  "area-of-rectangle-formula": "Learn the area of a rectangle formula (A = l × w) with solved examples, unit conversions, word problems and practice questions with solutions.",
+  "divisibility-rules-for-4": "Learn the divisibility rule of 4 check the last two digits. Includes examples, a multiples-of-4 chart, leap year tips and practice questions.",
+  "metric-system-chart": "Metric system chart with prefixes (kilo to milli), units of length, mass and capacity, conversion tables, examples and a free printable PDF.",
+  "volume-of-a-circle": "A circle has no volume because it is 2D. Get the circle area and the sphere, cylinder, cone and hemisphere volume formulas with examples."
 };
 
 import { buildCanonicalUrl } from "@/src/utils/canonicalHelper";
