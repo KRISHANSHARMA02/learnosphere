@@ -1,4 +1,5 @@
 "use client";
+import { openSafePdfViewer } from "@/src/helper/openSafePdfViewer";
 import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import React, { useState, useEffect, Suspense } from "react";
 import { useSession } from "next-auth/react";
@@ -86,18 +87,7 @@ const DDPContent = () => {
   // Handle PDF Preview in a new window/tab
   const handlePreviewPdf = (pdfUrl) => {
     if (!pdfUrl) return;
-    const newWindow = window.open();
-    if (newWindow) {
-      newWindow.document.write(`
-        <html>
-          <head><title>DDP PDF Viewer</title></head>
-          <body style="margin:0;padding:0;overflow:hidden;">
-            <iframe src="${pdfUrl}#toolbar=0&navpanes=0&scrollbar=0" width="100%" height="100%" style="border:none;"></iframe>
-          </body>
-        </html>
-      `);
-      newWindow.document.close();
-    }
+    openSafePdfViewer(pdfUrl);
   };
 
   // Helper to get styling for subject tags

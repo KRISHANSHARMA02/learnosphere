@@ -1,4 +1,5 @@
 "use client";
+import { openSafePdfViewer } from "@/src/helper/openSafePdfViewer";
 import { WEB_BACKEND_URL } from "@/src/helper/webbackend_api";
 import { useEffect, useState } from "react";
 import axios from "axios";
@@ -146,18 +147,7 @@ const Pdfdata = () => {
     
     setSelectedFile(resourceId);
 
-    const newWindow = window.open();
-    newWindow.document.write(`
-      <html>
-      <head><title>PDF Viewer</title></head>
-      <body style = "margin:0,padding:0,overflow:hidden;">
-      <iframe src = "${pdfUrl}#toolbar=0&navpanes=0&scrollbar=0" width = "100%" height = "100%" style="border:none;"></iframe>
-      </body>
-      </html>
-      `)
- 
-
-    try {
+    openSafePdfViewer(pdfUrl);try {
       const response = await axios.post(
         `${WEB_BACKEND_URL}/api/route/start-learning-activity`,
         {

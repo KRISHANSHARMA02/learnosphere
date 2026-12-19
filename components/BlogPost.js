@@ -92,12 +92,9 @@ const BlogsPage = ({ blogs } ) => {
                   <p className="text-gray-500 text-sm mb-4">
                     <RenderDate dateString={blog.date} />
                   </p>
-                  <p
-                    className="text-gray-700"
-                    dangerouslySetInnerHTML={{
-                      __html: he.decode(blog.excerpt.rendered),
-                    }}
-                  ></p>
+                  <p className="text-gray-700">
+                    {he.decode(blog.excerpt.rendered || "").replace(/<[^>]*>/g, "")}
+                  </p>
                   <Link
                     href={`/Blog/${blog.slug}`}
                     className="text-orange-600 font-semibold flex gap-1 items-center"
