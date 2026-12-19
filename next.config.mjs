@@ -99,7 +99,7 @@ const nextConfig = {
 
   reactStrictMode: true,
   env: {
-    WEB_BACKEND_URL: process.env.WEB_BACKEND_URL || "http://127.0.0.1:5001",
+    WEB_BACKEND_URL: process.env.WEB_BACKEND_URL,
   },
 };
 
