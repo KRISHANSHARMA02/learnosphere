@@ -21,6 +21,7 @@ import { IoRemoveOutline } from "react-icons/io5";
 import axios from "axios";
 import Swal from "sweetalert2";
 import Education from "@/public/education.jpg";
+import DynamicFAQSection from "@/components/DynamicFAQSection";
 
 const JoinAsTeacher = () => {
   const [name, setName] = useState("");
@@ -143,24 +144,7 @@ const JoinAsTeacher = () => {
     }
   };
 
-  const faqs = [
-    {
-      question:
-        "How much time does it take to become a listed tutor on LearnOsphere?",
-      answer:
-        "Getting listed on LearnOsphere is a quick and straightforward process. Simply complete the required assessments and provide a teaching demo for our experts. On average, the entire process takes about a week to ensure quality and suitability.",
-    },
-    {
-      question: "What Subjects Can You Teach at LearnOsphere?",
-      answer:
-        "LearnOsphere allows teachers to offer a variety of subjects, including Mathematics, Science, English, Social Studies, and more. Tutors can also teach specialized courses like coding, competitive exams, and skill-based learning",
-    },
-    {
-      question: "What is the earning potential for teachers on LearnOsphere?",
-      answer:
-        "On LearnOsphere, teachers can earn a minimum of ₹500 per hour and up to ₹4000 per hour depending on their expertise and subject demand. In addition to live teaching, tutors can also earn by uploading content and through the Refer & Earn program, providing multiple income opportunities.",
-    },
-  ];
+  // FAQs loaded dynamically from PostgreSQL via DynamicFAQSection
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -179,25 +163,26 @@ const JoinAsTeacher = () => {
     <div className="font-poppins">
      
       <Navbar />
-      <div className=" flex flex-col-reverse sm:flex-row gap-20 mt-20 bg-orange-100 rounded-2xl w-[98vw] m-auto p-8">
+      <div className="flex flex-col-reverse md:flex-row gap-8 lg:gap-12 mt-20 bg-orange-100 rounded-2xl w-full px-4 sm:px-6 lg:px-10 py-8">
         <div className="p-1 lg:p-5 flex flex-col gap-4">
-          <h1 className="font-bold text-[1.1em] lg:text-[1.5em] mt-2 lg:mt-4 ">
-            Why Be a Tutor at Learn<span className=" text-orange-600">O</span>
-            sphere
+          <h1 className="font-bold text-[1.2em] lg:text-[1.7em] mt-2 lg:mt-4 ">
+            Join Learn<span className="text-orange-600">O</span>sphere as an Educator
           </h1>
-          <p className="font-semibold text-[.8em] lg:text-[1em] mt-1 lg:mt-2">
-            Join LearnOsphere as a tutor to inspire learners, share knowledge,
-            and grow your teaching career.
+          <p className="font-semibold text-[.85em] lg:text-[1em] mt-1 lg:mt-2 text-gray-800">
+            Learnosphere provides educators with a platform to share their knowledge, offer teaching services and connect with students. Whether you prefer online teaching, home tutoring, part-time tutoring or sharing educational content, you can create your educator profile and choose the options that suit your interests and availability.
           </p>
-          <p className="font-semibold text-[.8em] lg:text-[1em] mt-1 lg:mt-2">
-            Teach at LearnOsphere to impact lives, gain recognition, and enjoy
-            flexible earning opportunities.
-          </p>
-          <Link href="/jobs-for-home-tutors">
-            <button className="bg-orange-500 text-white font-bold p-3 w-60 mt-5 rounded-full">
-              Join as a Tutor
-            </button>
-          </Link>
+          <div className="flex flex-wrap gap-3 mt-4">
+            <a href="https://educator.learnosphere.in/" target="_blank" rel="noopener noreferrer">
+              <button className="bg-orange-600 hover:bg-orange-500 text-white font-bold py-3 px-6 rounded-full transition">
+                Download Learnosphere App
+              </button>
+            </a>
+            <Link href="/become-a-tutor">
+              <button className="border border-orange-600 text-orange-700 hover:bg-orange-600 hover:text-white font-bold py-3 px-6 rounded-full transition">
+                Become a Tutor
+              </button>
+            </Link>
+          </div>
         </div>
         <div>
           <Image
@@ -207,7 +192,7 @@ const JoinAsTeacher = () => {
           />
         </div>
       </div>
-      <div className="mt-8 flex flex-col w-[95vw] m-auto p-8 justify-center items-center">
+      <div className="mt-8 flex flex-col w-full px-4 sm:px-6 lg:px-10 py-6 justify-center items-center">
         <h2 className="font-bold text-[1.2em] md:text-[1.5em] text-center ">
           Why Teach With Learn
           <span className="font-bold text-orange-600">O</span>sphere ?
@@ -636,27 +621,7 @@ const JoinAsTeacher = () => {
           </div>
         </div>
       </div>
-      <div className="mt-6 flex flex-col justify-center items-center gap-4 p-4">
-        <h2 className="font-bold text-[1em] md:text-[1.3em] lg:text-[1.5em] ">
-          Frequently Asked Questions
-        </h2>
-        <IoRemoveOutline size={50} className="mt-2" />
-        <div className="w-full md:w-[60vw] m-auto mt-6">
-          {faqs.map((faq, index) => (
-            <div
-              className="flex flex-col gap-2 border-b border-gray-300 p-2 md:p-6"
-              key={index}
-            >
-              <h3 className="font-semibold text-[1em] md:text-[1.1em] lg:text-[1.3em] mt-3">
-                {faq.question}
-              </h3>
-              <p className="text-gray-800 text-[.8em] md:text-[1em] lg:text-[1.1em] ">
-                {faq.answer}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
+      <DynamicFAQSection slug="join-as-teacher" />
       <Footer1 />
       <Footer />
     </div>

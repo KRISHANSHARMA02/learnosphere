@@ -69,7 +69,7 @@ export default function DynamicFAQSection({ slug }) {
 
   if (loading) {
     return (
-      <section className="w-full max-w-5xl mx-auto my-12 px-4 md:px-0 animate-pulse" aria-label="Loading FAQs">
+      <section className="w-full my-12 px-4 sm:px-6 lg:px-10 animate-pulse" aria-label="Loading FAQs">
         <div className="h-8 bg-gray-200 rounded w-1/3 mx-auto mb-8"></div>
         <div className="space-y-4">
           <div className="h-12 bg-gray-100 rounded-lg"></div>

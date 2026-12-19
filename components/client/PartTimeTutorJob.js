@@ -18,6 +18,7 @@ import { trackEvent } from "@/src/lib/eventTracker";
 import Swal from "sweetalert2";
 import Education from "@/public/education.jpg";
 import Image from "next/image";
+import DynamicFAQSection from "@/components/DynamicFAQSection";
 
 const PartTime = () => {
   const [name, setName] = useState("");
@@ -117,161 +118,102 @@ const PartTime = () => {
     <div>
       <Navbar />
       <div className=" flex flex-col gap-2 justify-center items-center bg-gradient-to-r  mt-20 from-red-200 h-[40vh] md:h-[55vh] w-[95vw] m-auto rounded-br-2xl rounded-bl-2xl to-yellow-200">
-        <h1 className="font-bold text-[1em] sm:text-[1.3em] lg:text-[1.8em] text-center">
-          Teach part-time, educate in hours! –{" "}
-          <span className="text-orange-600">Earn While You Grow</span>
+        <h1 className="font-bold text-[1.2em] sm:text-[1.5em] lg:text-[1.9em] text-center">
+          Join Learn<span className="text-orange-600">O</span>sphere as a Part-Time Tutor
         </h1>
-        <p className="mt-2 lg:mt-4 text-gray-900 font-semibold text-center text-[.6em] sm:text-[.8em] lg:text-[1em] w-[95vw] sm:w-[70vw]">
-          flexible and rewarding{" "}
-          <a href="/Signin" className="text-orange-600 hover:underline">
-            part-time tutoring job?
-          </a>{" "}
-          Whether you’re a teacher, student, or professional,{" "}
-          <a href="/" className="text-orange-600 hover:underline">
+        <p className="mt-2 lg:mt-4 text-gray-900 font-semibold text-center text-sm sm:text-base lg:text-lg w-full max-w-5xl">
+          Looking for part-time tutoring opportunities?{" "}
+          <Link href="/" className="text-orange-600 hover:underline">
             Learnosphere
-          </a>{" "}
-          offers a seamless way to earn from home by teaching online.
+          </Link>{" "}
+          allows teachers and tutors to create their teaching profiles, select the subjects and educational levels they can teach, choose their preferred teaching modes, and set their own base rates.
         </p>
-        <p className="mt-2 lg:mt-4 text-gray-900 font-semibold text-center text-[.6em] sm:text-[.8em] lg:text-[1em] w-[95vw] sm:w-[70vw]">
-          With a rising demand for online education, tutoring has become a great
-          opportunity for those who want to share their expertise while earning
-          a stable income.
+        <p className="mt-2 lg:mt-4 text-gray-900 font-semibold text-center text-sm sm:text-base lg:text-lg w-full max-w-5xl">
+          To get started, download the Learnosphere app and complete your teacher registration by following these simple steps.
         </p>
       </div>
-      <div className="w-[95vw] mt-8 flex flex-col justify-center items-center  m-auto">
-        <h2 className="font-bold text-[1em] sm:text-[1.2em] lg:text-[1.4em]">
-          Benefits of a Flexible Part-Time Job
+      <div className="w-full px-4 sm:px-6 lg:px-10 mt-8 flex flex-col justify-center items-center">
+        <h2 className="font-bold text-[1.1em] sm:text-[1.3em] lg:text-[1.5em] text-center">
+          How to Register as a Part-Time Tutor on Learnosphere
         </h2>
         <IoRemoveOutline size={50} className="mt-2" />
-        <ol className="list-decimal mt-2 p-4 flex flex-col gap-2">
-          <li className="text-[.6em] sm:text-[.7em] lg:text-[.9em] mt-2  font-semibold">
-            <span className="text-orange-600">Flexible Work Hours-</span>Set
-            your own schedule and work at your convenience. This allows you to
-            balance studies, personal tasks, or other jobs effortlessly.
-          </li>
-          <li className="text-[.6em] sm:text-[.7em] lg:text-[.9em] mt-2  font-semibold">
-            <span className="text-orange-600">Earn While You Learn –</span>Make
-            money while continuing your education or other commitments. This
-            financial support helps you stay independent and secure.
-          </li>
-          <li className="text-[.6em] sm:text-[.7em] lg:text-[.9em] mt-2  font-semibold">
-            <span className="text-orange-600">Skill Development –</span>Improve
-            communication, time management, and problem-solving skills. These
-            abilities enhance both your personal and professional growth.
-          </li>
-          <li className="text-[.6em] sm:text-[.7em] lg:text-[.9em] mt-2  font-semibold">
-            <span className="text-orange-600">Work-Life Balance –</span>Easily
-            manage your job without affecting other responsibilities. Enjoy a
-            stress-free work routine that fits your lifestyle.
-          </li>
-          <li className="text-[.6em] sm:text-[.7em] lg:text-[.9em] mt-2  font-semibold">
-            <span className="text-orange-600">Career Growth –</span> Gain
-            hands-on experience that strengthens your resume. This exposure
-            opens doors to better job opportunities in the future.
-          </li>
-          <li className="text-[.6em] sm:text-[.7em] lg:text-[.9em] mt-2  font-semibold">
-            <span className="text-orange-600">No Fixed Location –</span>Work
-            from home or any place that suits you. This eliminates travel time
-            and makes your job more convenient.
-          </li>
-          <li className="text-[.6em] sm:text-[.7em] lg:text-[.9em] mt-2  font-semibold">
-            <span className="text-orange-600">Build Your Network –</span>Connect
-            with students, parents, and professionals in the education industry.
-            These connections can lead to more career opportunities and personal
-            growth.
-          </li>
-        </ol>
-      </div>
-      <div className="w-[95vw] m-auto  flex flex-col justify-center items-center mt-4">
-        <h2 className="font-bold text-black text-[1.4em]">
-          How to Join and Start Your Journey
-        </h2>
-        <IoRemoveOutline size={50} className="mt-2" />
-        <div className="grid sm:grid-cols-2 grid-cols-1 lg:grid-cols-3 mt-8 gap-4 rounded-2xl bg-gradient-to-r from-red-100 to-yellow-200 w-[95%] p-6 m-auto">
-          <div className="bg-white flex flex-col justify-center gap-3 items-center p-8 rounded-lg">
-            <SiSimplelogin
-              className="bg-orange-600 p-2 rounded-2xl text-white"
-              size={75}
-            />
-            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.3em] text-center font-bold">
-              Sign Up on Our Platform
+        <p className="text-gray-700 text-center text-sm sm:text-base mb-6">
+          Follow these five steps to create your teacher profile on Learnosphere.
+        </p>
+        <div className="grid sm:grid-cols-2 grid-cols-1 lg:grid-cols-3 gap-5 w-full">
+          <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+            <h3 className="text-base sm:text-lg font-bold text-orange-600 mb-2">
+              Step 1: Download the Learnosphere App
             </h3>
-            <p className="text-center text-[.8em] md:text-[.9em] lg:text-[1em] font-semibold mt-3">
-              Visit our website and create an account by providing basic details
-              like your name, contact information, and teaching preferences.
+            <p className="text-sm text-gray-700 leading-relaxed">
+              Start by downloading the{" "}
+              <a href="https://educator.learnosphere.in" target="_blank" rel="noopener noreferrer" className="text-orange-600 font-semibold hover:underline">
+                Learnosphere app
+              </a>{" "}
+              on your device. You will use the app to register as a teacher and create your teaching profile.
             </p>
           </div>
-          <div className="bg-white flex flex-col justify-center gap-3 items-center p-8 rounded-lg">
-            <AiOutlineFileDone
-              className="bg-purple-600 p-2 rounded-2xl text-white"
-              size={75}
-            />
-            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.3em] text-center font-bold">
-              Complete Your Profile
+          <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+            <h3 className="text-base sm:text-lg font-bold text-orange-600 mb-2">
+              Step 2: Register Your Account
             </h3>
-            <p className="text-center text-[.8em] md:text-[.9em] lg:text-[1em] font-semibold mt-3">
-              Add your qualifications, skills, and experience. Highlight your
-              expertise and preferred subjects to match with the right students.
+            <p className="text-sm text-gray-700 leading-relaxed mb-2">
+              Open the app and complete the teacher registration process by providing your basic details (Name, Age and date of birth, Country, and other required personal details).
+            </p>
+            <p className="text-sm text-gray-700 leading-relaxed">
+              You can also add your professional information, expertise level and optional social profile links.
             </p>
           </div>
-          <div className="bg-white flex flex-col justify-center gap-3 items-center p-8 rounded-lg">
-            <GiPathDistance
-              className="bg-yellow-500 p-2 rounded-2xl text-white"
-              size={75}
-            />
-            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.3em] text-center font-bold">
-              Browse Available Opportunities
+          <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+            <h3 className="text-base sm:text-lg font-bold text-orange-600 mb-2">
+              Step 3: Complete Your Teaching Profile
             </h3>
-            <p className="text-center text-[.8em] md:text-[.9em] lg:text-[1em] font-semibold mt-3">
-              Explore a variety of teaching jobs, including online tutoring or
-              home tutoring roles, based on your preferences.
+            <p className="text-sm text-gray-700 leading-relaxed">
+              Go to the <strong>Teaching Profile Format</strong> section, select your categories (Academics, Colleges, Competitive, Non-Academics), and fill in Educational Level, Subjects and Skills, Teaching Language, and Target Audience.
             </p>
           </div>
-          <div className="bg-white flex flex-col justify-center gap-3 items-center p-8 rounded-lg">
-            <VscGitStashApply
-              className="bg-blue-600 p-2 rounded-2xl text-white"
-              size={75}
-            />
-            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.3em] text-center font-bold">
-              Apply for Jobs
+          <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+            <h3 className="text-base sm:text-lg font-bold text-orange-600 mb-2">
+              Step 4: Select Your Teaching Modes
             </h3>
-            <p className="text-center text-[.8em] md:text-[.9em] lg:text-[1em] font-semibold mt-3">
-              Select the jobs that fit your skills and schedule, then submit
-              your application for review.
+            <p className="text-sm text-gray-700 leading-relaxed">
+              Choose how you prefer to provide your teaching services: <strong>Online</strong> (online classes), <strong>Offline</strong> (face-to-face teaching), or <strong>Part-Time</strong> (part-time teaching).
             </p>
           </div>
-          <div className="bg-white flex flex-col justify-center gap-3 items-center p-8 rounded-lg">
-            <RiVerifiedBadgeFill
-              className="bg-rose-600 p-2 rounded-2xl text-white"
-              size={75}
-            />
-            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.3em] text-center font-bold">
-              Get Verified and Start Teaching
+          <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm sm:col-span-2 lg:col-span-2">
+            <h3 className="text-base sm:text-lg font-bold text-orange-600 mb-2">
+              Step 5: Set Your Base Rate
             </h3>
-            <p className="text-center text-[.8em] md:text-[.9em] lg:text-[1em] font-semibold mt-3">
-              Once your application is accepted, complete any necessary
-              verification, and start teaching your first students!
-            </p>
-          </div>
-          <div className="bg-white flex flex-col justify-center gap-3 items-center p-8 rounded-lg">
-            <FaHandHoldingUsd
-              className="bg-green-600 p-2 rounded-2xl text-white"
-              size={75}
-            />
-            <h3 className="text-[.9em] md:text-[1.1em] lg:text-[1.3em] text-center font-bold">
-              Earn and Grow
-            </h3>
-            <p className="text-center text-[.8em] md:text-[.9em] lg:text-[1em] font-semibold mt-3">
-              Once you begin tutoring, earn money and develop your teaching
-              skills while enjoying the flexibility of your job.
+            <p className="text-sm text-gray-700 leading-relaxed">
+              Enter your <strong>Base Rate</strong> based on your expertise, subject, teaching experience and preferred charging method (hourly or monthly). Review your details and complete your teaching profile.
             </p>
           </div>
         </div>
-        <Link href="/Signin">
-          <button className="bg-green-500 animate-bounce p-3 w-40 text-white font-bold rounded-xl mt-4">
-            Join us
-          </button>
-        </Link>
+      </div>
+      <div className="w-full px-4 sm:px-6 lg:px-10 flex flex-col justify-center items-center mt-10 text-center">
+        <h2 className="font-bold text-black text-[1.2em] sm:text-[1.4em]">
+          What Happens After You Complete Your Teacher Profile?
+        </h2>
+        <IoRemoveOutline size={50} className="mt-2" />
+        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mt-2">
+          Once you have successfully completed your registration and teaching profile, you can receive notifications about students who are interested in learning from you and may want to hire you. Keep your teaching categories, subjects, educational levels, teaching modes and base rate accurate and updated.
+        </p>
+        <div className="mt-6 bg-orange-50 border border-orange-200 rounded-xl p-6 w-full">
+          <h2 className="font-bold text-gray-900 text-lg sm:text-xl mb-2">
+            Start Your Part-Time Tutoring Journey with Learnosphere
+          </h2>
+          <p className="text-sm sm:text-base text-gray-700 mb-4">
+            Create your teacher profile, showcase your teaching expertise and connect with students looking for learning support.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link href="/become-a-tutor" className="text-orange-600 font-semibold hover:underline">
+              Become a Tutor page →
+            </Link>
+            <Link href="/join-as-teacher" className="text-orange-600 font-semibold hover:underline">
+              Join as a Teacher page →
+            </Link>
+          </div>
+        </div>
       </div>
 
       <div className=" flex flex-col sm:flex-row  mx-6 rounded-xl  p-3 md:p-8 bg-gradient-to-r from-blue-200 to-purple-300 mt-6 ">
@@ -481,6 +423,7 @@ const PartTime = () => {
           </div>
         </div>
       </div>
+      <DynamicFAQSection slug="part-time-tutor-jobs" />
       <Footer1 />
       <Footer />
     </div>

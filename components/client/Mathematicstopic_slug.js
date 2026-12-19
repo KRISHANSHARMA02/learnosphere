@@ -141,8 +141,8 @@ const DataTable = ({ params, initialData = [] }) => {
   return (
     <>
       <Navbar />
-      <div className="bg-gray-100 font-Poppins">
-        <div className="px-4 md:px-28 container mx-auto pt-24">
+      <div className="bg-gray-100 font-Poppins w-full overflow-x-hidden">
+        <div className="px-4 sm:px-6 lg:px-10 w-full pt-24">
           <nav className="text-gray-600 text-sm mb-4" aria-label="Breadcrumb">
             <ul className="flex items-center space-x-2 flex-wrap">
               <li>

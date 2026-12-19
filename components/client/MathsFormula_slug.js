@@ -16,6 +16,7 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import FormSection from "@/components/FormGeneral";
 import PageNotFound from "@/app/not-found";
+import DynamicFAQSection from "@/components/DynamicFAQSection";
 // 
 
 const DataTable = props => {
@@ -105,8 +106,8 @@ const DataTable = props => {
   return (
     <>
       <Navbar />
-      <div className="bg-gray-100 font-Poppins">
-        <div className=" px-4 md:px-28 flex flex-col md:flex-row gap-6 bg-gray-100 container mx-auto pt-24">
+      <div className="bg-gray-100 font-Poppins w-full overflow-x-hidden">
+        <div className="px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row gap-6 bg-gray-100 w-full pt-24">
           <div className="flex flex-col gap-5 w-full md:w-[65%]">
             <div className="fixed right-8 top-[650px] md:top-[550px] flex flex-col items-center space-y-4">
               {/* WhatsApp Modal */}
@@ -474,7 +475,7 @@ const DataTable = props => {
                       )}
 
                       {/* Frequently Asked Questions Section */}
-                      {item.heading16 && (
+                      {item.heading16 ? (
                         <div className="mt-8 bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
                           <h2 className="text-xl font-bold text-slate-800 mb-4 pb-2 border-b border-gray-200">
                             {item.heading16}
@@ -503,6 +504,8 @@ const DataTable = props => {
                             </div>
                           )}
                         </div>
+                      ) : (
+                        <DynamicFAQSection slug={slug} />
                       )}
                     </>
                   ) : (

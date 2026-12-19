@@ -1,109 +1,21 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Footer1 from "@/components/Footer1";
-import { ImBook } from "react-icons/im";
 import DownloadFormModal from "@/components/DownloadFormModal";
-import { MdDownload } from "react-icons/md";
-import { FiPlus, FiMinus } from "react-icons/fi";
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": " What is included in the CBSE Class 10 English syllabus?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": " It covers reading comprehension, writing skills, grammar, and literature from First Flight and Footprints Without Feet."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": " How can I score well in Class 10 English?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": " Understand the syllabus, practice writing daily, revise grammar, and read all literature chapters with previous-year questions."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": " Is grammar important for the Class 10 English exam?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, grammar carries major weightage and strengthens writing skills, making it essential for scoring high."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": " Where can I get the complete CBSE syllabus from Class 1 to 12?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": " You can find structured, easy-to-read syllabus details for Classes 1–12 on Learnosphere."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which books are used for Class 10 English?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": " CBSE uses two books: First Flight (main reader) and Footprints Without Feet (supplementary reader)."
-      }
-    }
-  ]
-};
-
-export const FaqItem = ({ question, answer }) => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <div className="mb-6">
-      <button
-        className="flex items-center justify-between w-full px-4 py-3 bg-white rounded-lg shadow-md hover:shadow-lg focus:outline-none"
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        <span className="text-[.8em] md:text-lg font-semibold font-Poppins">
-          {question}
-        </span>
-        <span>
-          {isOpen ? (
-            <FiMinus className="text-gray-600 text-2xl" />
-          ) : (
-            <FiPlus className="text-gray-600 text-2xl" />
-          )}
-        </span>
-      </button>
-      {isOpen && (
-        <p className="mt-2 px-4 py-3 text-gray-900 bg-gray-100 rounded-lg font-Poppins shadow-md">
-          {answer}
-        </p>
-      )}
-    </div>
-  );
-};
-
+import DynamicFAQSection from "@/components/DynamicFAQSection";
 
 export default function English() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPdf, setSelectedPdf] = useState("");
-  const [hasDownloaded, setHasDownloaded] = useState(false); // Track if a PDF has been downloaded
+  const [hasDownloaded, setHasDownloaded] = useState(false);
 
   useEffect(() => {
-    // Check session storage to see if the form has been filled
     const hasFilledForm = sessionStorage.getItem("hasFilledForm") === "true";
     setHasDownloaded(hasFilledForm);
   }, []);
-
-  const handleDownloadClick = async (pdfUrl) => {
-    setSelectedPdf(pdfUrl);
-    if (!hasDownloaded) {
-      setIsModalOpen(true);
-    } else {
-      await downloadPdf(pdfUrl); // Download directly
-    }
-  };
 
   const downloadPdf = async (url) => {
     try {
@@ -122,792 +34,204 @@ export default function English() {
     }
   };
 
-  const handleFormSubmit = (formData) => {
+  const handleFormSubmit = () => {
     setIsModalOpen(false);
-    setHasDownloaded(true); // Update state
-
-    // Set session storage to indicate form has been filled
+    setHasDownloaded(true);
     sessionStorage.setItem("hasFilledForm", "true");
-
-    // Trigger PDF download
-    downloadPdf(selectedPdf);
+    if (selectedPdf) {
+      downloadPdf(selectedPdf);
+    }
   };
 
   return (
     <div>
       <Navbar />
-      <div className=" p-0 md:p-12 flex flex-col font-Poppins justify-center mt-12">
-        <div className="">
-          <h1 className="p-4 md:text-4xl font-bold mt-8 bg-black text-orange-500 shadow-orange-900 shadow-2xl  w-full md:w-[55%] rounded-lg text-center m-auto">
-            CBSE Syllabus for Class 10 English{" "}
+      <div className="p-4 sm:p-6 lg:p-10 flex flex-col font-Poppins justify-center mt-16 w-full overflow-x-hidden">
+        <div className="w-full">
+          <h1 className="p-4 text-2xl sm:text-3xl md:text-4xl font-bold mt-4 bg-black text-orange-500 shadow-orange-900 shadow-xl w-full rounded-lg text-center">
+            CBSE Class 10 English Syllabus
           </h1>
         </div>
-        <div className="flex flex-col md:flex-row w-ull gap-3">
-          <div className=" pt-6 text-center md:text-start  w-full md:w-[50%]">
-            <p className="p-4">
-              English is one of the most scoring subjects to overall increase
-              your percentage in Class 10th Boards. The CBSE Class 10 board exam
-              is an easy subject and students can easily higher scores. They
-              need to have a clear knowledge of the CBSE Class 10 English
-              syllabus. The Class 10 English syllabus of the CBSE board is
-              divided into two parts: Communicative English and Language and
-              Literature. In this article, we will provide you with a detailed
-              CBSE Class 10 syllabus for English. <br /> <br />Students must go through the
-              entire syllabus to learn more about the chapters and topics to be
-              prepared this year. In your first board exams, having a good
-              understanding of the CBSE Curriculum will help you achieve success
-              <br /> <br />
-              Understanding the CBSE Class 10 syllabus for English is one of the
-              most important steps for students preparing for the board exams. Since
-              English is a high-scoring subject and forms the base of communication skills,
-              many students and parents search for a clear, simplified breakdown of the chapters,
-              grammar concepts, writing tasks, and marking scheme.
-              <br /> <br /> If you also feel confused about what
-              exactly is included in the Class 10 English curriculum, this guide will help you find
-              every detail in an easy-to-understand way.
-            </p>
-          </div>
-          {/* <p className='text-start p-4'>For those on the lookout for the Class 10 Science syllabus, it's readily available in a PDF format online. This document is not just a list of topics but a comprehensive guide that details the chapters, their weightage in the exam, and even includes the practicals, assignments, and projects that are part of the curriculum. Such detailed planning helps students understand what to expect and how to allocate their study time effectively.</p> */}
 
-          <div className="pt-6 w-full md:w-[50%] ">
-            <table className="table-auto  border-collapse border font-Poppins border-gray-500">
-              <thead>
-                <tr className="bg-orange-500">
-                  <th className="border  border-gray-500 pt-2 mt-3  p-0 md:p-2">
-                    units
-                  </th>
-                  <th className="border  border-gray-500 pt-2 mt-3  p-0 md:p-2">
-                    units Name
-                  </th>
-                  <th className="border  border-gray-500 pt-2 mt-3  p-0 md:p-2">
-                    Chapter Name
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className="border border-gray-500 pt-2 mt-3  p-0 md:p-2">
-                    I
-                  </td>
-                  <td className="border border-gray-500 pt-2 mt-3  p-0 md:p-2">
-                    Reading Skills{" "}
-                  </td>
-                  <td className="border border-gray-500 pt-2 mt-3  p-0 md:p-2">
-                    Two unseen passages with a maximum word limit of 750 words
-                    <br />
-                    Objective Type Questions (including Multiple Choice
-                    Questions), Very Short Answer Type Questions (one word/ one
-                    phrase / one sentence) and Short Answer Type Questions
-                    (30-40 words each){" "}
-                  </td>
-                </tr>
-
-                <tr>
-                  <td className="border border-gray-500 pt-2 mt-3  p-0 md:p-2">
-                    II
-                  </td>
-                  <td className="border border-gray-500 pt-2 mt-3  p-0 md:p-2">
-                    {" "}
-                    Writing Skills
-                  </td>
-                  <td className="border border-gray-500 pt-2 mt-3  p-0 md:p-2">
-                    {" "}
-                    Email to school authorities (Application for leave/ change
-                    of subject /change of section/ bus-timings or similar
-                    topics) in maximum 50 words.
-                    <br />
-                    Factual Description of a person/object in maximum 100 words
-                    <br />
-                    One out of two formal letters, in maximum 120 words,
-                    thematically aligned to topics in MCB.
-                    <br />
-                    One out of two articles based on verbal cues, in maximum 150
-                    words, thematically aligned to MCB topics.
-                  </td>
-                </tr>
-                <tr>
-                  <td className="border border-gray-500 pt-2 mt-3  p-0 md:p-2">
-                    III
-                  </td>
-                  <td className="border border-gray-500 pt-2 mt-3  p-0 md:p-2">
-                    Grammar{" "}
-                  </td>
-                  <td className="border border-gray-500 pt-2 mt-3  p-0 md:p-2">
-                    {" "}
-                    Tenses Modals
-                    <b />
-                    Subject–verb concord
-                    <b />
-                    Reported speech
-                    <b />
-                    Clauses
-                    <b />
-                    Determiners
-                  </td>
-                </tr>
-                <tr>
-                  <td className="border border-gray-500 pt-2 mt-3  p-0 md:p-2">
-                    IV
-                  </td>
-                  <td className="border border-gray-500 pt-2 mt-3  p-0 md:p-2">
-                    Literature Textbook{" "}
-                  </td>
-                  <td className="border border-gray-500 pt-2 mt-3  p-0 md:p-2">
-                    {" "}
-                    Two out of three extracts from prose/poetry for reference to
-                    the context. Very Short Answer Questions will be asked to
-                    assess global comprehension, interpretation, inference and
-                    evaluation.
-                    <br />
-                    Five Short Answer type Questions out of six from the
-                    Literature Reader to test local and global comprehension of
-                    theme and ideas, analysis, evaluation and appreciation
-                    (30-40 words each)
-                    <br />
-                    One out of two Long Answer type Questions to assess how the
-                    values inherent in the text have been brought out.
-                    Creativity, evaluation and extrapolation beyond the text and
-                    across the texts will be assessed. This can also be a
-                    passage-based question taken from a situation/plot from the
-                    texts. (150 words).
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div className="mt-12 px-4 md:px-20">
-          {/* Heading */}
-          <h2 className="text-2xl md:text-3xl font-bold text-black mb-4 text-center md:text-start">
-            What Does the CBSE Class 10 English Syllabus Include?
-          </h2>
-
-          {/* Intro Paragraph */}
-          <p className="text-[1em] md:text-[1.05em] mb-6">
-            The CBSE Class 10 syllabus for English mainly focuses on developing reading, grammar, writing, comprehension, and literature-based skills. It includes Reading Skills, Writing Skills, English Grammar concepts, and two literature books prescribed by the CBSE Board—<strong>First Flight</strong> and <strong>Footprints Without Feet</strong>. The board has specially designed the curriculum to improve accuracy, vocabulary, creativity, and real-life communication skills.
+        <div className="w-full mt-6 space-y-4 text-gray-800 text-sm sm:text-base leading-relaxed">
+          <p>
+            The <strong>CBSE Class 10 English syllabus</strong> helps students develop reading comprehension, writing, grammar and literature skills. The subject is not limited to memorising textbook answers. Students are expected to understand passages, express ideas clearly, use correct grammar and explain the meaning of literary texts.
           </p>
-
-          {/* Grid for cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
-            {/* Card 1: Reading Section */}
-            <div className="p-6 border-2 border-gray-200 rounded-xl shadow-lg shadow-orange-200">
-              <p className="font-bold text-orange-500 text-lg mb-2">1. Reading Section</p>
-              <p className="mb-2">
-                The reading part tests a student’s ability to understand passages, extract key information, and answer questions logically. It includes:
-              </p>
-              <ul className="list-disc list-inside space-y-1 mb-2">
-                <li>Unseen passage (factual or discursive)</li>
-                <li>Discursive passage (analytical or opinion-based)</li>
-              </ul>
-              <p className="text-gray-700 text-[.95em]">
-                This strengthens interpretation skills and builds confidence for board-level questions.
-              </p>
-            </div>
-
-            {/* Card 2: Writing & Grammar */}
-            <div className="p-6 border-2 border-gray-200 rounded-xl shadow-lg shadow-orange-200">
-              <p className="font-bold text-orange-500 text-lg mb-2">2. Writing & Grammar Section</p>
-              <p className="mb-2">
-                The English grammar syllabus for Class 10 CBSE Board includes the most essential grammar rules and writing formats used in everyday communication:
-              </p>
-
-              <p className="font-semibold mb-1">Grammar Topics:</p>
-              <ul className="list-disc list-inside space-y-1 mb-2">
-                <li>Tenses</li>
-                <li>Modals</li>
-                <li>Determiners</li>
-                <li>Subject–Verb Agreement</li>
-                <li>Reported Speech</li>
-                <li>Editing & Omission</li>
-              </ul>
-
-              <p className="font-semibold mb-1">Writing Tasks:</p>
-              <ul className="list-disc list-inside space-y-1 mb-2">
-                <li>Formal letter writing</li>
-                <li>Analytical paragraph writing</li>
-                <li>Descriptive writing based on clues or data</li>
-              </ul>
-
-              <p className="text-gray-700 text-[.95em]">
-                These topics help students improve accuracy, presentation, vocabulary, and examination-style writing.
-              </p>
-            </div>
-
-            {/* Card 3: Literature Section */}
-            <div className="p-6 border-2 border-gray-200 rounded-xl shadow-lg shadow-orange-200">
-              <p className="font-bold text-orange-500 text-lg mb-2">3. Literature Section</p>
-              <p className="mb-2">
-                CBSE Class 10 English uses two textbooks:
-              </p>
-              <ul className="list-disc list-inside space-y-2">
-                <li>
-                  <strong>First Flight (Main Book)</strong> – Contains prose and poems focusing on themes like humanity, experiences, values, and real-life situations. Students learn narrative style, character understanding, and moral learning.
-                </li>
-                <li>
-                  <strong>Footprints Without Feet (Supplementary Reader)</strong> – Focuses on simple but meaningful stories that teach imagination, reasoning, and ethics through engaging tales.
-                </li>
-              </ul>
-              <p className="mt-2 text-gray-700 text-[.95em]">
-                Together, these books help improve comprehension, critical thinking, and the ability to form well-structured answers.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div className=" pt-10 text-center md:text-start  max-w-7xl mx-auto ">
-          <p className="mb-2 p-4 ">At Learnosphere, we provide the CBSE syllabus for Class 1 to 12 with complete clarity, helping students access the right structured content for exam preparation. So if you are looking for a reliable and updated breakdown of the Class 10 English syllabus, you are in the right place.
-          </p></div>
-        <div className="flex flex-wrap gap-8 px-7 md:px-20 mt-8">
-          <div className="list-disc text-[.9em] flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-            <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6 text-slate-800 text-center  ">
-              <ImBook className="text-orange-600" /> First Flight
-            </p>
-
-            <p className="font-bold  ml-6">[Prose]</p>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/A Letter to God And Dust of Snow And Fire and Ice.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 1 :</span> A
-              Letter to God
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/Nelson Mandela Long Walk to Freedom And A Tiger in the Zoo.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 2 :</span>Nelson
-              Mandela: Long Walk to Freedom
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/Two Stories about Flying And How to Tell Wild Animals And The Ball Poem.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 3 :</span>Two
-              Stories about Flying
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/From the Diary of Anne Frank And Amanda.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 4 :</span> From
-              the Diary of Anne Frank
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/Glimpses of India And The Trees.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 5 :</span>
-              Glimpses of India
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/Mijbil the Otter And Fog.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 6 :</span> Mijbil
-              the Otter
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/Madam Rides the Bus And The Tale Of Custard The Dragon.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 7 :</span> Madam
-              Rides the Bus
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/The Sermon at Benares And For Anne Gregory.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 8 :</span> The
-              Sermon at Benares
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick("https://learnosphere.in/public_pdf/Class-10 English/Part-1/The Proposal.pdf")
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 9 :</span>The
-              Proposal
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-
-            <p className="font-bold  ml-6">[Poem]</p>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/A Letter to God And Dust of Snow And Fire and Ice.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 1 :</span> Dust
-              of Snow
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/A Letter to God And Dust of Snow And Fire and Ice.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 2 :</span>Fire
-              and Ice
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/Nelson Mandela Long Walk to Freedom And A Tiger in the Zoo.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 3 :</span>A Tiger
-              in the Zoo
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/Two Stories about Flying And How to Tell Wild Animals And The Ball Poem.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 4 :</span>How to
-              Tell Wild Animals
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-          </div>
-          <div className="list-disc text-[.9em] flex flex-col gap-4  w-[300px] md:w-[500px] p-6 border-2 border-gray-200 rounded-xl shadow-2xl shadow-orange-200">
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/Two Stories about Flying And How to Tell Wild Animals And The Ball Poem.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 5 :</span>The
-              Ball Poem
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/From the Diary of Anne Frank And Amanda.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 6 :</span>Amanda
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/Glimpses of India And The Trees.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 7 :</span>The
-              Trees
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/Mijbil the Otter And Fog.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 8 :</span>Fog
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/Madam Rides the Bus And The Tale Of Custard The Dragon.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 9 :</span>The
-              Tale of Custard the Dragon
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-1/The Sermon at Benares And For Anne Gregory.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 10 :</span>For
-              Anne Gregory
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-
-            <p className="font-bold text-[1.1em] flex items-center gap-2  ml-6 text-slate-800 text-center  ">
-              <ImBook className="text-orange-600" /> Reader Footprints without
-              Feet
-            </p>
-
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-2/A Triumph of Surgery.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 1 :</span> A
-              Triumph of Surgery
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-2/The Thief’s Story.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 2 :</span>The
-              Thief’s Story
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-2/The Midnight Visitor.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 3 :</span>The
-              Midnight Visitor
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-2/A Question of Trust.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 4 :</span> A
-              Question of Trust
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-2/Footprints without Feet.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 5 :</span>
-              Footprints without Feet
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-2/The Making of a Scientist.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 6 :</span>The
-              Making of a Scientist
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick("https://learnosphere.in/public_pdf/Class-10 English/Part-2/The Necklace.pdf")
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 7 :</span>The
-              Necklace
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick("https://learnosphere.in/public_pdf/Class-10 English/Part-2/Bholi.pdf")
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 8 :</span>Bholi
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-            <a
-              className="text-[.9em] flex gap-2 hover:underline cursor-pointer"
-              onClick={() =>
-                handleDownloadClick(
-                  "https://learnosphere.in/public_pdf/Class-10 English/Part-2/The Book that Saved the Earth.pdf"
-                )
-              }
-            >
-              <span className="font-bold text-[1em]">Chapter - 9 :</span>The
-              Book that Saved the Earth
-              <MdDownload
-                className="text-orange-600 transition-all ease-in-out hover:scale-110 duration-300"
-                size={22}
-              />
-            </a>
-          </div>
+          <p>
+            This page explains the main areas of <strong>CBSE Class 10 English Language and Literature (Code 184)</strong>. The exact chapter list, question format and marks distribution can change between academic sessions, so students should also check the syllabus prescribed for their examination session.
+          </p>
+          <p>
+            For other subjects and classes, explore the{" "}
+            <Link href="/CBSE" className="text-orange-600 font-semibold hover:underline">
+              CBSE syllabus for Classes 1 to 12
+            </Link>
+            .
+          </p>
         </div>
 
-        <div className="flex flex-col md:flex-row  gap-14 mt-10">
-          <div className="pt-6 items-center justify-center md:ml-12">
-            <table className="table-auto  border-collapse border border-gray-500">
-              <thead>
-                <tr className="bg-orange-500">
-                  <th className="border border-gray-500 p-3">sl no.</th>
-                  <th className="border border-gray-500 p-3">
-                    Topics with Number of Periods{" "}
-                  </th>
-                  {/* <th className="border border-gray-500 p-3">No. of Periods	</th> */}
-                  <th className="border border-gray-500 p-3">Weightage</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className="border border-gray-500 p-3">I</td>
-                  <td className="border border-gray-500 p-3">
-                    Reading Skills (50 Periods){" "}
-                  </td>
-                  {/* <td className="border border-gray-500 p-3">60</td> */}
-                  <td className="border border-gray-500 p-3">22</td>
-                </tr>
-                <tr>
-                  <td className="border border-gray-500 p-3">II</td>
-                  <td className="border border-gray-500 p-3">
-                    {" "}
-                    Writing Skills and Grammar (50 Periods)
-                  </td>
-                  {/* <td className="border border-gray-500 p-3">55</td> */}
-                  <td className="border border-gray-500 p-3">22</td>
-                </tr>
-                <tr>
-                  <td className="border border-gray-500 p-3">III</td>
-                  <td className="border border-gray-500 p-3">
-                    Grammar (50 Periods){" "}
-                  </td>
-                  {/* <td className="border border-gray-500 p-3">10</td> */}
-                  <td className="border border-gray-500 p-3">10</td>
-                </tr>
-                <tr>
-                  <td className="border border-gray-500 p-3">IV</td>
-                  <td className="border border-gray-500 p-3">
-                    Literature Textbook (50 Periods){" "}
-                  </td>
-                  {/* <td className="border border-gray-500 p-3">50</td> */}
-                  <td className="border border-gray-500 p-3">26</td>
-                </tr>
-                <tr>
-                  <th className="border border-gray-500 p-3"></th>
-                  <th className="border border-gray-500 p-3">
-                    Internal Assessment
-                  </th>
-                  <th className="border border-gray-500 p-3">20</th>
-                </tr>
+        {/* Section 1 */}
+        <section className="w-full mt-10 space-y-6">
+          <div>
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+              What Does the CBSE Class 10 English Syllabus Include?
+            </h2>
+            <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+              The Class 10 English Language and Literature course is organised around three main learning areas:
+            </p>
+          </div>
 
-                <tr>
-                  <th className="border border-gray-500 p-3"></th>
-                  <th className="border border-gray-500 p-3">Total</th>
-                  {/* <td className="border border-gray-500 p-3">215</td> */}
-                  <th className="border border-gray-500 p-3">80</th>
-                </tr>
-                {/* <tr>
-                                <th className="border border-gray-500 p-3"></th>
-                                <th className="border border-gray-500 p-3">Internal Assessment</th>
-                                <th className="border border-gray-500 p-3">20</th>
-                            </tr>
-                            <tr>
-                                <th className="border border-gray-500 p-3"></th>
-                                <th className="border border-gray-500 p-3">Grand Total</th>
-                                <th className="border border-gray-500 p-3">100</th>
-                            </tr> */}
-              </tbody>
-            </table>
+          <div className="bg-white border border-gray-200 rounded-xl p-5 sm:p-6 shadow-sm space-y-3">
+            <h3 className="text-lg sm:text-xl font-bold text-orange-600">
+              1. Reading Comprehension
+            </h3>
+            <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+              The reading section tests how well students understand and interpret unseen passages. Questions may require students to:
+            </p>
+            <ul className="list-disc pl-6 text-gray-700 text-sm sm:text-base space-y-1">
+              <li>Identify the main idea and supporting details.</li>
+              <li>Find specific information from a passage.</li>
+              <li>Understand words and phrases in context.</li>
+              <li>Draw conclusions and make logical inferences.</li>
+              <li>Interpret facts, arguments and opinions.</li>
+            </ul>
+            <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+              The best way to improve this skill is to read different types of passages and answer questions based on the information given, rather than relying on guesswork.
+            </p>
           </div>
-          <div className=" w-[340px] md:w-[50%] text-center md:text-start mt-6">
-            <p className="">
-              In the CBSE (Central Board of Secondary Education) system, the
-              evaluation process for Class 10 includes both formative and
-              summative assessments to ensure a comprehensive assessment of the
-              students' learning. Here’s an outline of the marks distribution
-              for Class 10 subjects, including English:
+
+          <div className="bg-white border border-gray-200 rounded-xl p-5 sm:p-6 shadow-sm space-y-3">
+            <h3 className="text-lg sm:text-xl font-bold text-orange-600">
+              2. Writing Skills and Grammar
+            </h3>
+            <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+              This section checks whether students can communicate their ideas in a clear, organised and grammatically correct way.
             </p>
-            <p className="font-bold mt-3 text-[1.2em]">
-              Theory Examination (Board Exam)
+            <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+              <strong>Writing skills</strong> may include formal letters, analytical paragraphs and other structured writing tasks prescribed by CBSE. Students should understand the purpose, format, tone and word limit of each task.
             </p>
-            <ol className=" flex flex-col gap-1  list-disc text-start px-12  mt-3 md:mt-1  ">
-              <li>Total Marks: 80</li>
-              <li>Duration: 3 hours</li>
-            </ol>
-            <p className="font-bold mt-3 text-[1.2em]">Internal Assessment</p>
-            <ol className=" flex flex-col gap-1  list-disc text-start px-12  mt-3 md:mt-1 ">
-              <li>Total Marks: 20</li>
-            </ol>
-            <p className="font-bold mt-3 text-[1.2em]">
-              The internal assessment is further divided into:
+            <p className="font-semibold text-gray-800 text-sm sm:text-base">
+              Important grammar areas to practise include:
             </p>
-            <ol className=" flex flex-col gap-1  list-disc text-start px-12  mt-3 md:mt-1 ">
-              <li>Periodic Tests: 10 marks</li>
-              <li>Notebook Submission: 5 marks</li>
-              <li>
-                Subject Enrichment Activities (Practical
-                Work/Experiments/Projects): 5 marks
-              </li>
-            </ol>
+            <ul className="list-disc pl-6 text-gray-700 text-sm sm:text-base space-y-1">
+              <li>Tenses</li>
+              <li>Modals</li>
+              <li>Determiners</li>
+              <li>Subject-verb agreement</li>
+              <li>Reported speech</li>
+              <li>Clauses</li>
+              <li>Sentence structure and correct usage</li>
+            </ul>
+            <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+              Grammar questions are often assessed through application. Students should practise editing, gap filling and sentence transformation instead of learning rules without using them.
+            </p>
+            <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+              The exact writing formats and grammar topics should always be checked against the syllabus for the relevant examination session.
+            </p>
           </div>
-        </div>
+
+          <div className="bg-white border border-gray-200 rounded-xl p-5 sm:p-6 shadow-sm space-y-3">
+            <h3 className="text-lg sm:text-xl font-bold text-orange-600">
+              3. Literature
+            </h3>
+            <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+              The literature section assesses students&apos; understanding of prescribed prose, poetry and other literary texts. It tests more than memory of the story or poem.
+            </p>
+            <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+              Students should be able to:
+            </p>
+            <ul className="list-disc pl-6 text-gray-700 text-sm sm:text-base space-y-1">
+              <li>Explain the central idea and theme of a text.</li>
+              <li>Describe characters and their actions.</li>
+              <li>Understand the meaning of important lines and extracts.</li>
+              <li>Identify the writer&apos;s message or point of view.</li>
+              <li>Support answers with relevant details from the text.</li>
+              <li>Write clear answers that explain rather than simply retell events.</li>
+            </ul>
+            <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+              The commonly used literature books for English Language and Literature include <strong>First Flight</strong> and <strong>Footprints Without Feet</strong>. However, students should follow the prescribed chapter and poem list for their own examination session. An older textbook list may contain content that is not included in the current examination syllabus.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 2 */}
+        <section className="w-full mt-10 space-y-3">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">
+            How Many Chapters Are There in Class 10 English?
+          </h2>
+          <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+            There is no permanent chapter count that should be used for every academic session. The total depends on the prescribed prose, poems and supplementary reading chapters included in that session&apos;s syllabus.
+          </p>
+          <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+            When checking the Class 10 English chapter list, students should count these separately:
+          </p>
+          <ul className="list-disc pl-6 text-gray-700 text-sm sm:text-base space-y-1">
+            <li>Prose and drama chapters</li>
+            <li>Poems</li>
+            <li>Supplementary reader chapters</li>
+          </ul>
+          <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+            Use the official prescribed-text list for your examination session before deciding how many chapters you need to prepare. This avoids studying removed or excluded chapters and missing newly prescribed content.
+          </p>
+        </section>
+
+        {/* Section 3 */}
+        <section className="w-full mt-10 space-y-3">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">
+            What Is the English Grammar Syllabus for Class 10?
+          </h2>
+          <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+            The Class 10 English grammar syllabus focuses on using language accurately in sentences and written responses. Topics commonly studied include tenses, modals, determiners, subject-verb agreement, reported speech and clauses.
+          </p>
+          <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+            Students should practise grammar in context. For example, while studying reported speech, learn how statements, questions and commands change when reported. While practising tenses, focus on selecting the correct tense according to the meaning of the sentence.
+          </p>
+          <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+            Always compare your preparation list with the grammar topics specified in the relevant CBSE session syllabus.
+          </p>
+        </section>
+
+        {/* Section 4 */}
+        <section className="w-full mt-10 space-y-3">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">
+            Is English Communicative the Same as English Language and Literature?
+          </h2>
+          <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+            No. <strong>English Communicative (Code 101)</strong> and <strong>English Language and Literature (Code 184)</strong> are separate CBSE subject options. They are not two sections of one English syllabus.
+          </p>
+          <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+            This page covers English Language and Literature (Code 184). Students studying English Communicative should follow its separate syllabus because its writing tasks, grammar coverage, literature content and assessment structure are different.
+          </p>
+        </section>
+
+        {/* Section 5 */}
+        <section className="w-full mt-10 space-y-3 bg-orange-50 border border-orange-200 rounded-xl p-5 sm:p-6">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">
+            How Should You Prepare for Class 10 English?
+          </h2>
+          <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+            A practical preparation routine should cover all three parts of the subject:
+          </p>
+          <ul className="list-disc pl-6 text-gray-700 text-sm sm:text-base space-y-1">
+            <li>
+              <strong>Reading:</strong> Practise unseen passages and answer questions using information from the text.
+            </li>
+            <li>
+              <strong>Writing and grammar:</strong> Revise writing formats, practise grammar questions and check sentence accuracy.
+            </li>
+            <li>
+              <strong>Literature:</strong> Read the prescribed texts, understand their themes and practise short and long answers.
+            </li>
+          </ul>
+          <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+            Do not prepare literature only by memorising summaries. Understanding the characters, central ideas and important events makes it easier to answer extract-based and analytical questions.
+          </p>
+          <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+            Before the examination, compare your preparation with the prescribed session-wise syllabus and practise using the relevant sample paper.
+          </p>
+        </section>
       </div>
-      <div className="max-w-5xl mx-auto mt-14 px-4 md:px-0">
-        <h2 className="mb-8 text-[1.2em] md:text-3xl font-semibold font-Poppins text-center text-gray-800">
-          Frequently Asked Questions
-        </h2>
-        <div>
-          {faqSchema.mainEntity.map((item, index) => (
-            <FaqItem
-              key={index}
-              question={item.name}
-              answer={item.acceptedAnswer.text}
-            />
-          ))}
-        </div>
-      </div>
+
+      <DynamicFAQSection slug="class-10-english" />
       <Footer1 />
       <Footer />
       <DownloadFormModal
